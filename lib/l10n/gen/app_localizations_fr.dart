@@ -9,6 +9,31 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get winaiTutorsHeading => 'Répétiteurs recommandés';
+
+  @override
+  String winaiTutorsFrom(String price) {
+    return 'à partir de $price / h';
+  }
+
+  @override
+  String get winaiTutorsNoReview => 'pas encore d\'avis';
+
+  @override
+  String get winaiTutorsDiploma => 'diplôme vérifié';
+
+  @override
+  String get winaiTutorsOnline => 'en ligne';
+
+  @override
+  String winaiTutorsNextSlot(String when) {
+    return 'prochain créneau : $when';
+  }
+
+  @override
+  String get winaiTutorsOpen => 'Voir la fiche et réserver';
+
+  @override
   String get aiAskHint => 'Écrire une question…';
 
   @override

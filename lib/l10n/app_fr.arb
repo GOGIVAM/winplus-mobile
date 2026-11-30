@@ -1,4 +1,13 @@
 {
+  "winaiTutorsHeading": "Répétiteurs recommandés",
+  "winaiTutorsFrom": "à partir de {price} / h",
+  "@winaiTutorsFrom": {"placeholders": {"price": {"type": "String"}}},
+  "winaiTutorsNoReview": "pas encore d'avis",
+  "winaiTutorsDiploma": "diplôme vérifié",
+  "winaiTutorsOnline": "en ligne",
+  "winaiTutorsNextSlot": "prochain créneau : {when}",
+  "@winaiTutorsNextSlot": {"placeholders": {"when": {"type": "String"}}},
+  "winaiTutorsOpen": "Voir la fiche et réserver",
   "@@locale": "fr",
   "aiAskHint": "Écrire une question…",
   "authAccountActive": "Le compte WinPlus est maintenant actif.",

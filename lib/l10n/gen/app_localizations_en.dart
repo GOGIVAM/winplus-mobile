@@ -9,6 +9,31 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get winaiTutorsHeading => 'Recommended tutors';
+
+  @override
+  String winaiTutorsFrom(String price) {
+    return 'from $price / h';
+  }
+
+  @override
+  String get winaiTutorsNoReview => 'no reviews yet';
+
+  @override
+  String get winaiTutorsDiploma => 'verified diploma';
+
+  @override
+  String get winaiTutorsOnline => 'online';
+
+  @override
+  String winaiTutorsNextSlot(String when) {
+    return 'next slot: $when';
+  }
+
+  @override
+  String get winaiTutorsOpen => 'View profile and book';
+
+  @override
   String get aiAskHint => 'Type your question…';
 
   @override

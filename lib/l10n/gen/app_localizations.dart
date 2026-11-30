@@ -98,6 +98,48 @@ abstract class AppLocalizations {
     Locale('fr')
   ];
 
+  /// No description provided for @winaiTutorsHeading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétiteurs recommandés'**
+  String get winaiTutorsHeading;
+
+  /// No description provided for @winaiTutorsFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'à partir de {price} / h'**
+  String winaiTutorsFrom(String price);
+
+  /// No description provided for @winaiTutorsNoReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'pas encore d\'avis'**
+  String get winaiTutorsNoReview;
+
+  /// No description provided for @winaiTutorsDiploma.
+  ///
+  /// In fr, this message translates to:
+  /// **'diplôme vérifié'**
+  String get winaiTutorsDiploma;
+
+  /// No description provided for @winaiTutorsOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'en ligne'**
+  String get winaiTutorsOnline;
+
+  /// No description provided for @winaiTutorsNextSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'prochain créneau : {when}'**
+  String winaiTutorsNextSlot(String when);
+
+  /// No description provided for @winaiTutorsOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la fiche et réserver'**
+  String get winaiTutorsOpen;
+
   /// No description provided for @aiAskHint.
   ///
   /// In fr, this message translates to:

@@ -31,6 +31,7 @@ import '../../services/quiz_service.dart';
 import '../../services/winai_studio_service.dart';
 import '../../student/quiz_screen.dart';
 import 'winai_creations.dart';
+import 'winai_tutor_cards.dart';
 import 'winai_tools.dart';
 import 'winai_exam.dart';
 import '../../services/institution_service.dart';
@@ -55,7 +56,7 @@ class WinAIScreen extends StatefulWidget {
   State<WinAIScreen> createState() => _WinAIScreenState();
 }
 
-typedef _Msg = ({bool me, String text, List<WinAICitation> cites});
+typedef _Msg = ({bool me, String text, List<WinAICitation> cites, List<WinAITutorCard> tutors});
 
 class _WinAIScreenState extends State<WinAIScreen>
     with SingleTickerProviderStateMixin {
@@ -147,7 +148,7 @@ class _WinAIScreenState extends State<WinAIScreen>
     final t = (preset ?? _ctrl.text).trim();
     if (t.isEmpty) return;
     setState(() {
-      _msgs.add((me: true, text: t, cites: const []));
+      _msgs.add((me: true, text: t, cites: const [], tutors: const []));
       _ctrl.clear();
       _thinking = true;
     });
@@ -155,13 +156,14 @@ class _WinAIScreenState extends State<WinAIScreen>
     // précédents : WinAI garde le contexte.
     var started = false;
     var cites = const <WinAICitation>[];
+    var tutors = const <WinAITutorCard>[];
     void show(String text) {
       if (!started) {
         started = true;
         _thinking = false;
-        _msgs.add((me: false, text: text, cites: cites));
+        _msgs.add((me: false, text: text, cites: cites, tutors: tutors));
       } else {
-        _msgs[_msgs.length - 1] = (me: false, text: text, cites: cites);
+        _msgs[_msgs.length - 1] = (me: false, text: text, cites: cites, tutors: tutors);
       }
     }
 
@@ -171,6 +173,7 @@ class _WinAIScreenState extends State<WinAIScreen>
       onConversation: (id) => _conversationId = id,
       sources: _sources.values.toList(),
       onCitations: (c) => cites = c,
+      onTutors: (t) => tutors = t,
       onText: (text) {
         if (mounted) setState(() => show(text));
       },
@@ -219,7 +222,7 @@ class _WinAIScreenState extends State<WinAIScreen>
         _msgs.addAll(history
             .where((m) => m.content.trim().isNotEmpty)
             .map((m) =>
-                (me: m.role == 'user', text: m.content, cites: const <WinAICitation>[])));
+                (me: m.role == 'user', text: m.content, cites: const <WinAICitation>[], tutors: m.tutors)));
       });
     } catch (_) {
       if (!mounted) return;
@@ -403,6 +406,8 @@ class _WinAIScreenState extends State<WinAIScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                         WinAIMarkdown(m.text, color: s.onSurface),
+                        // Répétiteurs recommandés par WinAI : cartes vers leur fiche.
+                        WinAITutorCards(m.tutors),
                         if (m.cites.isNotEmpty) ...[
                           const SizedBox(height: 8),
                           for (final c in m.cites)

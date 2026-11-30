@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../shared/winai/winai_tutor_cards.dart';
 import 'api_client.dart';
 import 'connectivity_service.dart';
 import '../l10n/l10n.dart';
@@ -35,10 +36,15 @@ class ApiChatMessage {
   final String role;
   final String content;
   final DateTime createdAt;
+
+  /// Répétiteurs recommandés par WinAI avec ce message (pièce jointe
+  /// « tutors » enregistrée par le service WinAI).
+  final List<WinAITutorCard> tutors;
   const ApiChatMessage({
     required this.role,
     required this.content,
     required this.createdAt,
+    this.tutors = const [],
   });
 
   factory ApiChatMessage.fromJson(Map<String, dynamic> j) => ApiChatMessage(
@@ -46,6 +52,7 @@ class ApiChatMessage {
         content: j['content'] as String? ?? '',
         createdAt: DateTime.tryParse(j['createdAt'] as String? ?? '') ??
             DateTime.now(),
+        tutors: WinAITutorCard.fromAttachments(j['attachments']),
       );
 }
 
@@ -231,6 +238,7 @@ class ChatbotService {
     void Function(int conversationId)? onConversation,
     List<WinAISourceRef> sources = const [],
     void Function(List<WinAICitation> citations)? onCitations,
+    void Function(List<WinAITutorCard> tutors)? onTutors,
   }) async {
     if (!ConnectivityService.instance.isOnline) {
       return OfflineActionException().message;
@@ -282,6 +290,12 @@ class ChatbotService {
             if (id is num) onConversation?.call(id.toInt());
             // Citations envoyées juste avant la fin du flux.
             _emitCitations(parsed['sources'], onCitations);
+            // Répétiteurs recommandés (30/11/2026), envoyés avant la réponse.
+            if (parsed['tutors'] is List) {
+              final tutors = WinAITutorCard.listFrom(parsed['tutors']);
+              if (tutors.isNotEmpty) onTutors?.call(tutors);
+              continue;
+            }
             if (parsed['error'] != null && !gotToken) return fallback();
             token = (parsed['delta'] ?? parsed['content'] ?? parsed['token'] ?? '')
                 .toString();

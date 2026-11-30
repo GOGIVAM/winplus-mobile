@@ -1,4 +1,11 @@
 {
+  "winaiTutorsHeading": "Recommended tutors",
+  "winaiTutorsFrom": "from {price} / h",
+  "winaiTutorsNoReview": "no reviews yet",
+  "winaiTutorsDiploma": "verified diploma",
+  "winaiTutorsOnline": "online",
+  "winaiTutorsNextSlot": "next slot: {when}",
+  "winaiTutorsOpen": "View profile and book",
   "@@locale": "en",
   "aiAskHint": "Type your question…",
   "authAccountActive": "Your WinPlus account is now active.",
