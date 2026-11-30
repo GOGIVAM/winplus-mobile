@@ -14,12 +14,17 @@ enum VisioType {
   /// Entretien de vérification d'un répétiteur avec un agent WinPlus
   /// (30/11/2026) : jamais enregistré.
   entretien,
+
+  /// Rendez-vous parent-professeur en visio (30/11/2026) : l'enseignant et
+  /// le parent seulement ; jamais enregistré.
+  rdv,
 }
 
 VisioType? visioTypeFrom(String value) => switch (value) {
       'seance' => VisioType.seance,
       'tutorat' => VisioType.tutorat,
       'entretien' => VisioType.entretien,
+      'rdv' => VisioType.rdv,
       _ => null,
     };
 
