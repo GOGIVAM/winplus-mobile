@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../services/tutor_verification_service.dart';
+import '../services/visio_service.dart';
+import '../shared/visio/visio_screen.dart';
 import '../theme/win_colors.dart';
 import '../theme/win_theme.dart';
 import '../theme/win_typography.dart';
@@ -334,10 +336,20 @@ class _TutorVerificationScreenState extends State<TutorVerificationScreen> {
         if (open) ...[
           if (it.status == 'scheduled')
             Text(
-                '${context.l10n.teacherVerifScheduledOn(_fmt(it.scheduledAt))}${it.meetingUrl != null ? '\n${context.l10n.teacherVerifLink(it.meetingUrl!)}' : ''}${it.location != null ? '\n${context.l10n.teacherVerifPlace(it.location!)}' : ''}',
+                '${context.l10n.teacherVerifScheduledOn(_fmt(it.scheduledAt))}${it.meetingUrl != null && it.visioPath == null ? '\n${context.l10n.teacherVerifLink(it.meetingUrl!)}' : ''}${it.location != null ? '\n${context.l10n.teacherVerifPlace(it.location!)}' : ''}',
                 style: WinType.bodyM(s.onStrong))
           else
             Text(context.l10n.teacherVerifRequestedOn(_fmt(it.requestedAt)), style: WinType.labelM(s.onMuted)),
+          if (it.status == 'scheduled' && it.visioPath != null) ...[
+            const SizedBox(height: 10),
+            WinButton(context.l10n.teacherVerifJoinInterview,
+                small: true,
+                icon: PhosphorIconsRegular.videoCamera,
+                onTap: () => VisioScreen.open(context, VisioType.entretien, it.id,
+                    title: context.l10n.teacherVerifInterviewTitle)),
+            const SizedBox(height: 4),
+            Text(context.l10n.teacherVerifJoinInterviewHint, style: WinType.labelM(s.onMuted)),
+          ],
           if (!it.hasIdentityAttached && !st.hasApprovedIdentity && st.latestIdentity?.status != 'pending') ...[
             const SizedBox(height: 10),
             Text(context.l10n.teacherVerifAttach, style: WinType.labelM(s.onStrong)),

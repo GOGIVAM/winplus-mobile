@@ -6131,6 +6131,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get teacherVerifJoinInterview => 'Rejoindre l\'entretien';
+
+  @override
+  String get teacherVerifJoinInterviewHint =>
+      'La salle de visio WinPlus ouvre 15 minutes avant l\'heure prévue. Garde ta pièce d\'identité à portée de main.';
+
+  @override
   String teacherVerifLink(Object url) {
     return 'Lien : $url';
   }

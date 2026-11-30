@@ -10,11 +10,16 @@ enum VisioType {
 
   /// Réservation de répétiteur en ligne (individuelle ou de groupe).
   tutorat,
+
+  /// Entretien de vérification d'un répétiteur avec un agent WinPlus
+  /// (30/11/2026) : jamais enregistré.
+  entretien,
 }
 
 VisioType? visioTypeFrom(String value) => switch (value) {
       'seance' => VisioType.seance,
       'tutorat' => VisioType.tutorat,
+      'entretien' => VisioType.entretien,
       _ => null,
     };
 

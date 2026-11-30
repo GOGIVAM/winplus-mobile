@@ -1741,6 +1741,8 @@
   "teacherVerifInterviewTitle": "Interview with an agent",
   "teacherVerifIntro": "Sessions at the student's home, at your home or in a neutral place are reserved for verified tutors. Choose one of the three routes: one is enough. The diploma remains an optional badge.",
   "teacherVerifLastInterview": "Last interview: {reason}",
+  "teacherVerifJoinInterview": "Join the interview",
+  "teacherVerifJoinInterviewHint": "The WinPlus video room opens 15 minutes before the scheduled time. Keep your ID document at hand.",
   "teacherVerifLink": "Link: {url}",
   "teacherVerifMeeting": "In person",
   "teacherVerifMeetingCity": "Meeting city",

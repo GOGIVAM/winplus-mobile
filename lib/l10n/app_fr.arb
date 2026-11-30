@@ -3601,6 +3601,8 @@
       }
     }
   },
+  "teacherVerifJoinInterview": "Rejoindre l'entretien",
+  "teacherVerifJoinInterviewHint": "La salle de visio WinPlus ouvre 15 minutes avant l'heure prévue. Garde ta pièce d'identité à portée de main.",
   "teacherVerifLink": "Lien : {url}",
   "@teacherVerifLink": {
     "placeholders": {

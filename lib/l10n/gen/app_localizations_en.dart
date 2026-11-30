@@ -6084,6 +6084,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get teacherVerifJoinInterview => 'Join the interview';
+
+  @override
+  String get teacherVerifJoinInterviewHint =>
+      'The WinPlus video room opens 15 minutes before the scheduled time. Keep your ID document at hand.';
+
+  @override
   String teacherVerifLink(Object url) {
     return 'Link: $url';
   }

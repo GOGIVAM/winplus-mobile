@@ -98,6 +98,13 @@ class TutorInterviewSummary {
   final String? availability;
   final String? city;
   final DateTime? scheduledAt;
+
+  /// Salle de la visio WinPlus (entretien planifié en visio), ex.
+  /// /visio/entretien/12 ; null sinon.
+  final String? visioPath;
+
+  /// Ancien lien externe, seulement pour un entretien planifié avant la
+  /// visio WinPlus.
   final String? meetingUrl;
   final String? location;
   final String? outcomeReason;
@@ -110,6 +117,7 @@ class TutorInterviewSummary {
     this.availability,
     this.city,
     this.scheduledAt,
+    this.visioPath,
     this.meetingUrl,
     this.location,
     this.outcomeReason,
@@ -124,6 +132,7 @@ class TutorInterviewSummary {
         availability: j['availability'] as String?,
         city: j['city'] as String?,
         scheduledAt: _date(j['scheduledAt']),
+        visioPath: j['visioPath'] as String?,
         meetingUrl: j['meetingUrl'] as String?,
         location: j['location'] as String?,
         outcomeReason: j['outcomeReason'] as String?,

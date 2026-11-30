@@ -10548,6 +10548,18 @@ abstract class AppLocalizations {
   /// **'Dernier entretien : {reason}'**
   String teacherVerifLastInterview(Object reason);
 
+  /// No description provided for @teacherVerifJoinInterview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre l\'entretien'**
+  String get teacherVerifJoinInterview;
+
+  /// No description provided for @teacherVerifJoinInterviewHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La salle de visio WinPlus ouvre 15 minutes avant l\'heure prévue. Garde ta pièce d\'identité à portée de main.'**
+  String get teacherVerifJoinInterviewHint;
+
   /// No description provided for @teacherVerifLink.
   ///
   /// In fr, this message translates to:
