@@ -31,6 +31,7 @@ import 'dart:async';
 import '../services/tutor_profile_service.dart';
 import 'teacher_students_view.dart';
 import '../l10n/class_levels.dart';
+import '../shared/meetings_screen.dart';
 
 BadgeColor _statusColor(String s) => switch (s) {
       'Publié' => BadgeColor.success,
@@ -694,6 +695,13 @@ class _TeacherStudentsTabState extends State<TeacherStudentsTab> {
             block: true,
             icon: PhosphorIconsRegular.calendarCheck,
             onTap: () => Navigator.push(context, WinPageRoute(builder: (_) => const TutorBookingsScreen()))),
+        const SizedBox(height: 10),
+        // Rendez-vous parent-professeur (01/12/2026).
+        WinButton(context.l10n.meetingsTeacherEntry,
+            variant: WinButtonVariant.outline,
+            block: true,
+            icon: PhosphorIconsRegular.usersThree,
+            onTap: () => Navigator.push(context, WinPageRoute(builder: (_) => const MeetingsScreen(teacher: true)))),
         const SizedBox(height: 10),
         WinButton(context.l10n.teacherProfileTitle,
             variant: WinButtonVariant.ghost,

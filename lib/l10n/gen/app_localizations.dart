@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @winaiTutorsHeading.
   ///
   /// In fr, this message translates to:
-  /// **'Répétiteurs recommandés'**
+  /// **'Tuteurs recommandés'**
   String get winaiTutorsHeading;
 
   /// No description provided for @winaiTutorsFrom.
@@ -887,7 +887,7 @@ abstract class AppLocalizations {
   /// No description provided for @authWelcomeSlide1Title.
   ///
   /// In fr, this message translates to:
-  /// **'WinAI, ton répétiteur à toute heure'**
+  /// **'WinAI, ton tuteur à toute heure'**
   String get authWelcomeSlide1Title;
 
   /// No description provided for @authWelcomeSlide2Subtitle.
@@ -21795,6 +21795,300 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Plus tard'**
   String get twoFaReminderLater;
+
+  /// No description provided for @meetingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get meetingsTitle;
+
+  /// No description provided for @meetingsTeacherEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous avec les parents'**
+  String get meetingsTeacherEntry;
+
+  /// No description provided for @meetingsParentIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontrez les enseignants de vos enfants : choisissez un créneau libre, sur place, par téléphone ou dans la visio WinPlus.'**
+  String get meetingsParentIntro;
+
+  /// No description provided for @meetingsTeacherIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez vos créneaux de rencontre : les parents de vos élèves réservent eux-mêmes et vous êtes prévenu.'**
+  String get meetingsTeacherIntro;
+
+  /// No description provided for @meetingsUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous à venir'**
+  String get meetingsUpcoming;
+
+  /// No description provided for @meetingsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rendez-vous à venir.'**
+  String get meetingsNone;
+
+  /// No description provided for @meetingsParentOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{parent}, parent de {child}'**
+  String meetingsParentOf(String parent, String child);
+
+  /// No description provided for @meetingsTeacherFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'{teacher}, pour {child}'**
+  String meetingsTeacherFor(String teacher, String child);
+
+  /// No description provided for @meetingsModePresentiel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur place'**
+  String get meetingsModePresentiel;
+
+  /// No description provided for @meetingsModeVisio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visio'**
+  String get meetingsModeVisio;
+
+  /// No description provided for @meetingsModeTelephone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get meetingsModeTelephone;
+
+  /// No description provided for @meetingsJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre la visio'**
+  String get meetingsJoin;
+
+  /// No description provided for @meetingsJoinHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La salle WinPlus ouvre 15 minutes avant le rendez-vous.'**
+  String get meetingsJoinHint;
+
+  /// No description provided for @meetingsCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le rendez-vous'**
+  String get meetingsCancel;
+
+  /// No description provided for @meetingsCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce rendez-vous ?'**
+  String get meetingsCancelTitle;
+
+  /// No description provided for @meetingsCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rendez-vous du {when} sera annulé et l\'autre personne prévenue.'**
+  String meetingsCancelBody(String when);
+
+  /// No description provided for @meetingsCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous annulé.'**
+  String get meetingsCancelled;
+
+  /// No description provided for @meetingsKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder'**
+  String get meetingsKeep;
+
+  /// No description provided for @meetingsError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'opération n\'a pas abouti. Réessayez.'**
+  String get meetingsError;
+
+  /// No description provided for @meetingsPublishTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier des créneaux'**
+  String get meetingsPublishTitle;
+
+  /// No description provided for @meetingsDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get meetingsDuration;
+
+  /// No description provided for @meetingsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de créneaux'**
+  String get meetingsCount;
+
+  /// No description provided for @meetingsPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get meetingsPlace;
+
+  /// No description provided for @meetingsPlaceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salle 12, bâtiment B'**
+  String get meetingsPlaceHint;
+
+  /// No description provided for @meetingsPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro à appeler'**
+  String get meetingsPhone;
+
+  /// No description provided for @meetingsVisioNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La rencontre se tient dans la visio WinPlus : aucun lien à fournir.'**
+  String get meetingsVisioNote;
+
+  /// No description provided for @meetingsRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} × {duration} min, de {from} à {to}'**
+  String meetingsRange(int count, int duration, String from, String to);
+
+  /// No description provided for @meetingsPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get meetingsPublish;
+
+  /// No description provided for @meetingsPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créneaux publiés.'**
+  String get meetingsPublished;
+
+  /// No description provided for @meetingsMySlots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes créneaux'**
+  String get meetingsMySlots;
+
+  /// No description provided for @meetingsNoSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun créneau publié.'**
+  String get meetingsNoSlot;
+
+  /// No description provided for @meetingsFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libre'**
+  String get meetingsFree;
+
+  /// No description provided for @meetingsRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get meetingsRemove;
+
+  /// No description provided for @meetingsRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce créneau ?'**
+  String get meetingsRemoveTitle;
+
+  /// No description provided for @meetingsRemoveBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'{parent} a réservé ce créneau : le rendez-vous sera annulé et le parent prévenu.'**
+  String meetingsRemoveBooked(String parent);
+
+  /// No description provided for @meetingsChildTeachers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enseignants de mes enfants'**
+  String get meetingsChildTeachers;
+
+  /// No description provided for @meetingsNoTeacher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun enseignant trouvé'**
+  String get meetingsNoTeacher;
+
+  /// No description provided for @meetingsNoTeacherText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les enseignants apparaissent quand votre enfant est inscrit dans une classe de son établissement sur WinPlus.'**
+  String get meetingsNoTeacherText;
+
+  /// No description provided for @meetingsFreeSlots.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun créneau libre} =1{1 créneau libre} other{{count} créneaux libres}}'**
+  String meetingsFreeSlots(int count);
+
+  /// No description provided for @meetingsFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **', dès le {day}'**
+  String meetingsFrom(String day);
+
+  /// No description provided for @meetingsWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous avec {name}'**
+  String meetingsWith(String name);
+
+  /// No description provided for @meetingsChooseSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un créneau.'**
+  String get meetingsChooseSlot;
+
+  /// No description provided for @meetingsNoFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun créneau libre pour l\'instant'**
+  String get meetingsNoFree;
+
+  /// No description provided for @meetingsNoFreeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenez plus tard ou écrivez à l\'enseignant.'**
+  String get meetingsNoFreeText;
+
+  /// No description provided for @meetingsFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour'**
+  String get meetingsFor;
+
+  /// No description provided for @meetingsTopic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujet (facultatif)'**
+  String get meetingsTopic;
+
+  /// No description provided for @meetingsTopicHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats du trimestre, comportement…'**
+  String get meetingsTopicHint;
+
+  /// No description provided for @meetingsBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get meetingsBook;
+
+  /// No description provided for @meetingsBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous réservé le {when}.'**
+  String meetingsBooked(String when);
 }
 
 class _AppLocalizationsDelegate

@@ -38,6 +38,7 @@ import '../student/student_home.dart' show ContentCard;
 import '../widgets/win_screen.dart';
 import '../shared/winai/winai_screen.dart';
 import '../shell/sign_out.dart';
+import '../shared/meetings_screen.dart';
 
 /// ===================== ACCUEIL PARENT =====================
 
@@ -1187,6 +1188,10 @@ class _ParentProfileTabState extends State<ParentProfileTab> {
         _Row(PhosphorIconsRegular.graduationCap, context.l10n.parentProfileTutoring,
             onTap: () => Navigator.push(context,
                 WinPageRoute(builder: (_) => const TutoringForStudentsScreen()))),
+        // Rendez-vous avec les enseignants des enfants (01/12/2026).
+        _Row(PhosphorIconsRegular.calendarCheck, context.l10n.meetingsTitle,
+            onTap: () => Navigator.push(context,
+                WinPageRoute(builder: (_) => const MeetingsScreen(teacher: false)))),
         // Lot 9.7b : choix des enfants couverts par le plan (catalogue, bonus WinAI, alertes).
         _Row(PhosphorIconsRegular.shieldCheck, context.l10n.parentProfileCovered,
             onTap: () => Navigator.push(context,

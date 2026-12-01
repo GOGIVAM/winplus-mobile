@@ -12934,4 +12934,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get twoFaReminderLater => 'Later';
+
+  @override
+  String get meetingsTitle => 'Appointments';
+
+  @override
+  String get meetingsTeacherEntry => 'Parent appointments';
+
+  @override
+  String get meetingsParentIntro =>
+      'Meet your children\'s teachers: pick a free slot, in person, by phone or in the WinPlus video room.';
+
+  @override
+  String get meetingsTeacherIntro =>
+      'Publish your meeting slots: your students\' parents book them and you are notified.';
+
+  @override
+  String get meetingsUpcoming => 'Upcoming appointments';
+
+  @override
+  String get meetingsNone => 'No upcoming appointments.';
+
+  @override
+  String meetingsParentOf(String parent, String child) {
+    return '$parent, parent of $child';
+  }
+
+  @override
+  String meetingsTeacherFor(String teacher, String child) {
+    return '$teacher, for $child';
+  }
+
+  @override
+  String get meetingsModePresentiel => 'In person';
+
+  @override
+  String get meetingsModeVisio => 'Video';
+
+  @override
+  String get meetingsModeTelephone => 'Phone';
+
+  @override
+  String get meetingsJoin => 'Join the video call';
+
+  @override
+  String get meetingsJoinHint =>
+      'The WinPlus room opens 15 minutes before the appointment.';
+
+  @override
+  String get meetingsCancel => 'Cancel appointment';
+
+  @override
+  String get meetingsCancelTitle => 'Cancel this appointment?';
+
+  @override
+  String meetingsCancelBody(String when) {
+    return 'The appointment on $when will be cancelled and the other person notified.';
+  }
+
+  @override
+  String get meetingsCancelled => 'Appointment cancelled.';
+
+  @override
+  String get meetingsKeep => 'Keep';
+
+  @override
+  String get meetingsError => 'The action did not go through. Try again.';
+
+  @override
+  String get meetingsPublishTitle => 'Publish slots';
+
+  @override
+  String get meetingsDuration => 'Duration';
+
+  @override
+  String get meetingsCount => 'Number of slots';
+
+  @override
+  String get meetingsPlace => 'Place';
+
+  @override
+  String get meetingsPlaceHint => 'Room 12, building B';
+
+  @override
+  String get meetingsPhone => 'Number to call';
+
+  @override
+  String get meetingsVisioNote =>
+      'The meeting takes place in the WinPlus video room: no link needed.';
+
+  @override
+  String meetingsRange(int count, int duration, String from, String to) {
+    return '$count × $duration min, from $from to $to';
+  }
+
+  @override
+  String get meetingsPublish => 'Publish';
+
+  @override
+  String get meetingsPublished => 'Slots published.';
+
+  @override
+  String get meetingsMySlots => 'My slots';
+
+  @override
+  String get meetingsNoSlot => 'No slots published.';
+
+  @override
+  String get meetingsFree => 'Free';
+
+  @override
+  String get meetingsRemove => 'Remove';
+
+  @override
+  String get meetingsRemoveTitle => 'Remove this slot?';
+
+  @override
+  String meetingsRemoveBooked(String parent) {
+    return '$parent has booked this slot: the appointment will be cancelled and the parent notified.';
+  }
+
+  @override
+  String get meetingsChildTeachers => 'My children\'s teachers';
+
+  @override
+  String get meetingsNoTeacher => 'No teachers found';
+
+  @override
+  String get meetingsNoTeacherText =>
+      'Teachers appear once your child is enrolled in a class of their school on WinPlus.';
+
+  @override
+  String meetingsFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free slots',
+      one: '1 free slot',
+      zero: 'No free slot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meetingsFrom(String day) {
+    return ', from $day';
+  }
+
+  @override
+  String meetingsWith(String name) {
+    return 'Appointment with $name';
+  }
+
+  @override
+  String get meetingsChooseSlot => 'Choose a slot.';
+
+  @override
+  String get meetingsNoFree => 'No free slots for now';
+
+  @override
+  String get meetingsNoFreeText => 'Come back later or message the teacher.';
+
+  @override
+  String get meetingsFor => 'For';
+
+  @override
+  String get meetingsTopic => 'Topic (optional)';
+
+  @override
+  String get meetingsTopicHint => 'Term results, behaviour…';
+
+  @override
+  String get meetingsBook => 'Book';
+
+  @override
+  String meetingsBooked(String when) {
+    return 'Appointment booked for $when.';
+  }
 }

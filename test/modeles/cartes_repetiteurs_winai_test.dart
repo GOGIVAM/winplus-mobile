@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:winplus/services/chatbot_service.dart';
 import 'package:winplus/shared/winai/winai_tutor_cards.dart';
 
+import '../helpers/faux_reseau.dart';
+
 /// Repetiteurs recommandes par WinAI (30/11/2026) : cartes du flux (camelCase)
 /// et cartes enregistrees avec le message (piece jointe « tutors », snake_case).
 void main() {
@@ -52,5 +54,23 @@ void main() {
     });
     expect(m.tutors.single.userId, 13);
     expect(ApiChatMessage.fromJson({'role': 'assistant', 'content': 'x'}).tutors, isEmpty);
+  });
+
+  test('repli REST (/chatbot/message) : les cartes jointes a la reponse sont relayees (01/12/2026)', () async {
+    final faux = preparerEnvironnement();
+    faux.repond('POST', '/chatbot/message', {
+      'conversationId': 7,
+      'assistantMessage': {
+        'role': 'assistant',
+        'content': 'Voici un tuteur.',
+        'attachments': [
+          {'type': 'tutors', 'data': jsonEncode([enregistree])},
+        ],
+      },
+    });
+    var cartes = <WinAITutorCard>[];
+    final reponse = await ChatbotService.instance.sendMessage(message: 'un tuteur de physique', onTutors: (t) => cartes = t);
+    expect(reponse, 'Voici un tuteur.');
+    expect(cartes.single.userId, 13);
   });
 }

@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get winaiTutorsHeading => 'Répétiteurs recommandés';
+  String get winaiTutorsHeading => 'Tuteurs recommandés';
 
   @override
   String winaiTutorsFrom(String price) {
@@ -445,7 +445,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'WinAI explique chaque exercice étape par étape, génère des quiz, repère tes lacunes et construit ton plan de révision jusqu\'au jour de l\'examen.';
 
   @override
-  String get authWelcomeSlide1Title => 'WinAI, ton répétiteur à toute heure';
+  String get authWelcomeSlide1Title => 'WinAI, ton tuteur à toute heure';
 
   @override
   String get authWelcomeSlide2Subtitle =>
@@ -13028,4 +13028,182 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get twoFaReminderLater => 'Plus tard';
+
+  @override
+  String get meetingsTitle => 'Rendez-vous';
+
+  @override
+  String get meetingsTeacherEntry => 'Rendez-vous avec les parents';
+
+  @override
+  String get meetingsParentIntro =>
+      'Rencontrez les enseignants de vos enfants : choisissez un créneau libre, sur place, par téléphone ou dans la visio WinPlus.';
+
+  @override
+  String get meetingsTeacherIntro =>
+      'Publiez vos créneaux de rencontre : les parents de vos élèves réservent eux-mêmes et vous êtes prévenu.';
+
+  @override
+  String get meetingsUpcoming => 'Rendez-vous à venir';
+
+  @override
+  String get meetingsNone => 'Aucun rendez-vous à venir.';
+
+  @override
+  String meetingsParentOf(String parent, String child) {
+    return '$parent, parent de $child';
+  }
+
+  @override
+  String meetingsTeacherFor(String teacher, String child) {
+    return '$teacher, pour $child';
+  }
+
+  @override
+  String get meetingsModePresentiel => 'Sur place';
+
+  @override
+  String get meetingsModeVisio => 'Visio';
+
+  @override
+  String get meetingsModeTelephone => 'Téléphone';
+
+  @override
+  String get meetingsJoin => 'Rejoindre la visio';
+
+  @override
+  String get meetingsJoinHint =>
+      'La salle WinPlus ouvre 15 minutes avant le rendez-vous.';
+
+  @override
+  String get meetingsCancel => 'Annuler le rendez-vous';
+
+  @override
+  String get meetingsCancelTitle => 'Annuler ce rendez-vous ?';
+
+  @override
+  String meetingsCancelBody(String when) {
+    return 'Le rendez-vous du $when sera annulé et l\'autre personne prévenue.';
+  }
+
+  @override
+  String get meetingsCancelled => 'Rendez-vous annulé.';
+
+  @override
+  String get meetingsKeep => 'Garder';
+
+  @override
+  String get meetingsError => 'L\'opération n\'a pas abouti. Réessayez.';
+
+  @override
+  String get meetingsPublishTitle => 'Publier des créneaux';
+
+  @override
+  String get meetingsDuration => 'Durée';
+
+  @override
+  String get meetingsCount => 'Nombre de créneaux';
+
+  @override
+  String get meetingsPlace => 'Lieu';
+
+  @override
+  String get meetingsPlaceHint => 'Salle 12, bâtiment B';
+
+  @override
+  String get meetingsPhone => 'Numéro à appeler';
+
+  @override
+  String get meetingsVisioNote =>
+      'La rencontre se tient dans la visio WinPlus : aucun lien à fournir.';
+
+  @override
+  String meetingsRange(int count, int duration, String from, String to) {
+    return '$count × $duration min, de $from à $to';
+  }
+
+  @override
+  String get meetingsPublish => 'Publier';
+
+  @override
+  String get meetingsPublished => 'Créneaux publiés.';
+
+  @override
+  String get meetingsMySlots => 'Mes créneaux';
+
+  @override
+  String get meetingsNoSlot => 'Aucun créneau publié.';
+
+  @override
+  String get meetingsFree => 'Libre';
+
+  @override
+  String get meetingsRemove => 'Retirer';
+
+  @override
+  String get meetingsRemoveTitle => 'Retirer ce créneau ?';
+
+  @override
+  String meetingsRemoveBooked(String parent) {
+    return '$parent a réservé ce créneau : le rendez-vous sera annulé et le parent prévenu.';
+  }
+
+  @override
+  String get meetingsChildTeachers => 'Enseignants de mes enfants';
+
+  @override
+  String get meetingsNoTeacher => 'Aucun enseignant trouvé';
+
+  @override
+  String get meetingsNoTeacherText =>
+      'Les enseignants apparaissent quand votre enfant est inscrit dans une classe de son établissement sur WinPlus.';
+
+  @override
+  String meetingsFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créneaux libres',
+      one: '1 créneau libre',
+      zero: 'Aucun créneau libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meetingsFrom(String day) {
+    return ', dès le $day';
+  }
+
+  @override
+  String meetingsWith(String name) {
+    return 'Rendez-vous avec $name';
+  }
+
+  @override
+  String get meetingsChooseSlot => 'Choisissez un créneau.';
+
+  @override
+  String get meetingsNoFree => 'Aucun créneau libre pour l\'instant';
+
+  @override
+  String get meetingsNoFreeText =>
+      'Revenez plus tard ou écrivez à l\'enseignant.';
+
+  @override
+  String get meetingsFor => 'Pour';
+
+  @override
+  String get meetingsTopic => 'Sujet (facultatif)';
+
+  @override
+  String get meetingsTopicHint => 'Résultats du trimestre, comportement…';
+
+  @override
+  String get meetingsBook => 'Réserver';
+
+  @override
+  String meetingsBooked(String when) {
+    return 'Rendez-vous réservé le $when.';
+  }
 }

@@ -133,6 +133,7 @@ class ChatbotService {
     String? context,
     List<WinAISourceRef> sources = const [],
     void Function(List<WinAICitation> citations)? onCitations,
+    void Function(List<WinAITutorCard> tutors)? onTutors,
   }) async {
     if (!ConnectivityService.instance.isOnline) {
       return OfflineActionException().message;
@@ -151,6 +152,9 @@ class ChatbotService {
       final d = res.data as Map<String, dynamic>?;
       _emitCitations(d?['sources'], onCitations);
       final assistant = d?['assistantMessage'] as Map<String, dynamic>?;
+      // Tuteurs recommandés par WinAI : cartes jointes au message (01/12/2026).
+      final tutors = WinAITutorCard.fromAttachments(assistant?['attachments']);
+      if (tutors.isNotEmpty) onTutors?.call(tutors);
       return assistant?['content'] as String? ??
           d?['reply'] as String? ??
           d?['message'] as String?;
@@ -250,7 +254,8 @@ class ChatbotService {
         message: message,
         sessionId: conversationId,
         sources: sources,
-        onCitations: onCitations);
+        onCitations: onCitations,
+        onTutors: onTutors);
     try {
       final res = await _api.dio.post<ResponseBody>(
         '/chatbot/stream',
