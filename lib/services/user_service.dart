@@ -188,6 +188,19 @@ class UserService {
     }
   }
 
+  /// Classe suivie dans « Mon programme » (PUT /curriculum/me/selection) :
+  /// identifiant de classe du site (tle, l2, ing1…) et série éventuelle.
+  /// Le site ne redemande alors pas la classe à la première connexion.
+  Future<bool> setCurriculumSelection(String level, String? series) async {
+    try {
+      await _api.dio.put('/curriculum/me/selection',
+          data: {'level': level, 'series': series});
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<bool> changePassword(String current, String next) async {
     try {
       await _api.dio.post('/auth/change-password', data: {
