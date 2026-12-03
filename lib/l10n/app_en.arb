@@ -3873,5 +3873,22 @@
   "instCodeSubmit": "Confirm the code",
   "instCodeError": "Code not recognised. Check it with your school.",
   "instCodeStudentDone": "Welcome to {institution}! You are enrolled in {group}.",
-  "instCodeParentDone": "You are now linked to {student} ({institution})."
+  "instCodeParentDone": "You are now linked to {student} ({institution}).",
+  "instStartTitleSchool": "Get started with your school",
+  "instStartTitlePrepa": "Get started with your exam preparation centre",
+  "instStartTitleTutoring": "Get started with your tutoring group",
+  "instStartProfile": "Complete your organisation profile",
+  "instStartGroupsSchool": "Create your classes",
+  "instStartGroupsPrepa": "Create your sessions (one per exam)",
+  "instStartGroupsTutoring": "Create your groups",
+  "instStartStudents": "Enrol your students",
+  "instStartStudentsPrepa": "Enrol your candidates",
+  "instStartTeachers": "Invite your teachers",
+  "instStartTeachersPrepa": "Invite your trainers",
+  "instStartTimetable": "Build the timetable (on the website)",
+  "instStartTimetableTutoring": "Schedule the sessions (on the website)",
+  "instStartHomework": "Give a first homework",
+  "instStartMockExams": "Schedule a mock exam",
+  "instStartLicense": "Start the trial or the licence",
+  "instStartProgress": "{done} of {total} step(s)"
 }

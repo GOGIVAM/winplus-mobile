@@ -13197,4 +13197,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String instCodeParentDone(String student, String institution) {
     return 'You are now linked to $student ($institution).';
   }
+
+  @override
+  String get instStartTitleSchool => 'Get started with your school';
+
+  @override
+  String get instStartTitlePrepa =>
+      'Get started with your exam preparation centre';
+
+  @override
+  String get instStartTitleTutoring => 'Get started with your tutoring group';
+
+  @override
+  String get instStartProfile => 'Complete your organisation profile';
+
+  @override
+  String get instStartGroupsSchool => 'Create your classes';
+
+  @override
+  String get instStartGroupsPrepa => 'Create your sessions (one per exam)';
+
+  @override
+  String get instStartGroupsTutoring => 'Create your groups';
+
+  @override
+  String get instStartStudents => 'Enrol your students';
+
+  @override
+  String get instStartStudentsPrepa => 'Enrol your candidates';
+
+  @override
+  String get instStartTeachers => 'Invite your teachers';
+
+  @override
+  String get instStartTeachersPrepa => 'Invite your trainers';
+
+  @override
+  String get instStartTimetable => 'Build the timetable (on the website)';
+
+  @override
+  String get instStartTimetableTutoring =>
+      'Schedule the sessions (on the website)';
+
+  @override
+  String get instStartHomework => 'Give a first homework';
+
+  @override
+  String get instStartMockExams => 'Schedule a mock exam';
+
+  @override
+  String get instStartLicense => 'Start the trial or the licence';
+
+  @override
+  String instStartProgress(int done, int total) {
+    return '$done of $total step(s)';
+  }
 }

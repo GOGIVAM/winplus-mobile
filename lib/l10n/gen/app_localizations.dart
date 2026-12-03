@@ -22239,6 +22239,108 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous êtes relié(e) à {student} ({institution}).'**
   String instCodeParentDone(String student, String institution);
+
+  /// No description provided for @instStartTitleSchool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer avec votre école'**
+  String get instStartTitleSchool;
+
+  /// No description provided for @instStartTitlePrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer avec votre prépa'**
+  String get instStartTitlePrepa;
+
+  /// No description provided for @instStartTitleTutoring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer avec votre groupe de tutorat'**
+  String get instStartTitleTutoring;
+
+  /// No description provided for @instStartProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter la fiche de l\'établissement'**
+  String get instStartProfile;
+
+  /// No description provided for @instStartGroupsSchool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer vos classes'**
+  String get instStartGroupsSchool;
+
+  /// No description provided for @instStartGroupsPrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer vos sessions (une par examen ou concours)'**
+  String get instStartGroupsPrepa;
+
+  /// No description provided for @instStartGroupsTutoring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer vos groupes'**
+  String get instStartGroupsTutoring;
+
+  /// No description provided for @instStartStudents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrire vos élèves'**
+  String get instStartStudents;
+
+  /// No description provided for @instStartStudentsPrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrire vos candidats'**
+  String get instStartStudentsPrepa;
+
+  /// No description provided for @instStartTeachers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter vos enseignants'**
+  String get instStartTeachers;
+
+  /// No description provided for @instStartTeachersPrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter vos formateurs'**
+  String get instStartTeachersPrepa;
+
+  /// No description provided for @instStartTimetable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire l\'emploi du temps (sur le site)'**
+  String get instStartTimetable;
+
+  /// No description provided for @instStartTimetableTutoring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier les séances (sur le site)'**
+  String get instStartTimetableTutoring;
+
+  /// No description provided for @instStartHomework.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner un premier devoir'**
+  String get instStartHomework;
+
+  /// No description provided for @instStartMockExams.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer un examen blanc'**
+  String get instStartMockExams;
+
+  /// No description provided for @instStartLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer l\'essai ou la licence'**
+  String get instStartLicense;
+
+  /// No description provided for @instStartProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} étape(s) sur {total}'**
+  String instStartProgress(int done, int total);
 }
 
 class _AppLocalizationsDelegate

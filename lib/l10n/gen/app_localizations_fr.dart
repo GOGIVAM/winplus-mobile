@@ -13292,4 +13292,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String instCodeParentDone(String student, String institution) {
     return 'Vous êtes relié(e) à $student ($institution).';
   }
+
+  @override
+  String get instStartTitleSchool => 'Démarrer avec votre école';
+
+  @override
+  String get instStartTitlePrepa => 'Démarrer avec votre prépa';
+
+  @override
+  String get instStartTitleTutoring => 'Démarrer avec votre groupe de tutorat';
+
+  @override
+  String get instStartProfile => 'Compléter la fiche de l\'établissement';
+
+  @override
+  String get instStartGroupsSchool => 'Créer vos classes';
+
+  @override
+  String get instStartGroupsPrepa =>
+      'Créer vos sessions (une par examen ou concours)';
+
+  @override
+  String get instStartGroupsTutoring => 'Créer vos groupes';
+
+  @override
+  String get instStartStudents => 'Inscrire vos élèves';
+
+  @override
+  String get instStartStudentsPrepa => 'Inscrire vos candidats';
+
+  @override
+  String get instStartTeachers => 'Inviter vos enseignants';
+
+  @override
+  String get instStartTeachersPrepa => 'Inviter vos formateurs';
+
+  @override
+  String get instStartTimetable => 'Faire l\'emploi du temps (sur le site)';
+
+  @override
+  String get instStartTimetableTutoring =>
+      'Planifier les séances (sur le site)';
+
+  @override
+  String get instStartHomework => 'Donner un premier devoir';
+
+  @override
+  String get instStartMockExams => 'Programmer un examen blanc';
+
+  @override
+  String get instStartLicense => 'Démarrer l\'essai ou la licence';
+
+  @override
+  String instStartProgress(int done, int total) {
+    return '$done étape(s) sur $total';
+  }
 }

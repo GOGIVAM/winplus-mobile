@@ -28,6 +28,7 @@ import '../shell/more_screen.dart';
 import '../shared/net_image.dart';
 import 'institution_profile_screen.dart';
 import '../services/institution_profile_service.dart';
+import 'getting_started_card.dart';
 import 'institution_analytics_view.dart';
 
 class _GroupRow extends StatelessWidget {
@@ -283,6 +284,11 @@ class _InstitutionDashTabState extends State<InstitutionDashTab> {
         ],
       ),
       top: [
+        const Padding(
+          key: ValueKey('getting-started'),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: InstitutionGettingStartedCard(),
+        ),
         if (_unverified)
           Padding(
             key: const ValueKey('unverified'),
