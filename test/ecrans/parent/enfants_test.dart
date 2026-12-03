@@ -40,7 +40,7 @@ void main() {
 
     testWidgets('adresse invalide : message et aucun appel', (tester) async {
       await monterEcran(tester, const AddChildScreen());
-      await tester.enterText(find.byType(TextField), 'pas-une-adresse');
+      await tester.enterText(find.byType(TextField).last, 'pas-une-adresse');
       await tester.tap(_bouton(L10n.current.parentAddChildLink));
       await reseau(tester);
       expect(find.text(L10n.current.parentAddChildInvalidEmail), findsOneWidget);
@@ -52,7 +52,7 @@ void main() {
       await tester.tap(_bouton(L10n.current.parentAddChildLink));
       await reseau(tester);
       expect(find.text(L10n.current.parentAddChildInvalidEmail), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'a');
+      await tester.enterText(find.byType(TextField).last, 'a');
       await pomper(tester);
       expect(find.text(L10n.current.parentAddChildInvalidEmail), findsNothing);
     });
@@ -60,7 +60,7 @@ void main() {
     testWidgets('refus du serveur : son message (limite du plan) est affiche', (tester) async {
       faux.repond('POST', '/parent/children', {'error': 'Limite de 1 enfant atteinte'}, statut: 403);
       await monterEcran(tester, const AddChildScreen());
-      await tester.enterText(find.byType(TextField), 'enfant@x.cm');
+      await tester.enterText(find.byType(TextField).last, 'enfant@x.cm');
       await tester.tap(_bouton(L10n.current.parentAddChildLink));
       await reseau(tester);
       expect(find.text('Limite de 1 enfant atteinte'), findsOneWidget);
@@ -69,7 +69,7 @@ void main() {
     testWidgets('refus sans message : « enfant introuvable »', (tester) async {
       faux.repond('POST', '/parent/children', {}, statut: 404);
       await monterEcran(tester, const AddChildScreen());
-      await tester.enterText(find.byType(TextField), 'enfant@x.cm');
+      await tester.enterText(find.byType(TextField).last, 'enfant@x.cm');
       await tester.tap(_bouton(L10n.current.parentAddChildLink));
       await reseau(tester);
       expect(find.text(L10n.current.parentAddChildNotFound), findsOneWidget);
@@ -80,7 +80,7 @@ void main() {
       Object? resultat;
       await monterEcran(tester, lanceur(const AddChildScreen(), surResultat: (r) => resultat = r));
       await ouvrir(tester);
-      await tester.enterText(find.byType(TextField), ' enfant@x.cm ');
+      await tester.enterText(find.byType(TextField).last, ' enfant@x.cm ');
       await tester.tap(_bouton(L10n.current.parentAddChildLink));
       await reseau(tester);
       expect(faux.requetes.single.data, {'email': 'enfant@x.cm'});

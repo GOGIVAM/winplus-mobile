@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr'),
+    Locale('fr')
   ];
 
   /// No description provided for @winaiTutorsHeading.
@@ -1051,11 +1051,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'J’ai échoué {failures} fois à l’examen « {exam} » de la formation « {course} ». Les points qui me posent problème :\n{points}\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.'**
   String studentExamPlanPrompt(
-    int failures,
-    String exam,
-    String course,
-    String points,
-  );
+      int failures, String exam, String course, String points);
 
   /// No description provided for @studentExamPracticePrompt.
   ///
@@ -4848,10 +4844,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons · {duration}'**
   String studentCourseCurriculumSummary(
-    Object sections,
-    Object lessons,
-    Object duration,
-  );
+      Object sections, Object lessons, Object duration);
 
   /// No description provided for @studentCourseEnrolError.
   ///
@@ -9963,14 +9956,8 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'Limites fixées par WinPlus : remboursement total entre {fullMin} h et {fullMax} h avant, part remboursée de {partialMin} à {partialMax} %, aucun remboursement en dessous de {noMin} à {noMax} h.'**
-  String teacherProfilePolicyBounds(
-    Object fullMin,
-    Object fullMax,
-    Object partialMin,
-    Object partialMax,
-    Object noMin,
-    Object noMax,
-  );
+  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
+      Object partialMin, Object partialMax, Object noMin, Object noMax);
 
   /// No description provided for @teacherProfilePolicyIntro.
   ///
@@ -10013,11 +10000,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{rate} XAF/h suggéré ({low}-{high}). {explanation}'**
   String teacherProfileRateSuggested(
-    Object rate,
-    Object low,
-    Object high,
-    Object explanation,
-  );
+      Object rate, Object low, Object high, Object explanation);
 
   /// No description provided for @teacherProfileRating.
   ///
@@ -14398,11 +14381,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} envoyés vers {operator} {phone}{date}.'**
   String walletWithdrawalDoneDetail(
-    String amount,
-    String operator,
-    String phone,
-    String date,
-  );
+      String amount, String operator, String phone, String date);
 
   /// No description provided for @walletOnDate.
   ///
@@ -14427,10 +14406,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} vers {operator} {phone}. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.'**
   String walletWithdrawalProgressDetail(
-    String amount,
-    String operator,
-    String phone,
-  );
+      String amount, String operator, String phone);
 
   /// No description provided for @walletClose.
   ///
@@ -17239,11 +17215,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rédige un résumé à écouter en {subject}, niveau {level}. Chapitre ou notion : {topic}. Longueur : environ {words} mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.'**
   String winaiPromptAudio(
-    String subject,
-    String level,
-    String topic,
-    int words,
-  );
+      String subject, String level, String topic, int words);
 
   /// No description provided for @winaiPromptExercises.
   ///
@@ -20844,9 +20816,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons'**
   String studentCourseCurriculumSummaryNoDuration(
-    Object lessons,
-    Object sections,
-  );
+      Object lessons, Object sections);
 
   /// No description provided for @studentSessionHistoryLineNoDuration.
   ///
@@ -22227,6 +22197,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L\'équipe WinPlus vérifie votre établissement, en général sous 24 h. Tout fonctionne déjà ; il apparaîtra dans le réseau WinPlus une fois vérifié.'**
   String get instUnverifiedText;
+
+  /// No description provided for @instCodeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai un code d\'établissement'**
+  String get instCodeTitle;
+
+  /// No description provided for @instCodeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez le code personnel remis par votre école, votre prépa ou votre groupe de tutorat.'**
+  String get instCodeHint;
+
+  /// No description provided for @instCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code d\'établissement'**
+  String get instCodeLabel;
+
+  /// No description provided for @instCodeSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider le code'**
+  String get instCodeSubmit;
+
+  /// No description provided for @instCodeError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code non reconnu. Vérifiez-le auprès de votre établissement.'**
+  String get instCodeError;
+
+  /// No description provided for @instCodeStudentDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue chez {institution} ! Vous êtes inscrit(e) dans {group}.'**
+  String instCodeStudentDone(String institution, String group);
+
+  /// No description provided for @instCodeParentDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes relié(e) à {student} ({institution}).'**
+  String instCodeParentDone(String student, String institution);
 }
 
 class _AppLocalizationsDelegate
@@ -22256,9 +22268,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

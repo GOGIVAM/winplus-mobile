@@ -1,3 +1,4 @@
+import '../shared/institution_code_card.dart';
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/linking_service.dart';
@@ -122,6 +123,8 @@ class _MyLinksScreenState extends State<MyLinksScreen> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        InstitutionCodeCard(onClaimed: _load),
+                        const SizedBox(height: 16),
                         if (_pending.isNotEmpty) ...[
                           Row(children: [
                             Text(context.l10n.studentLinksInvitations,

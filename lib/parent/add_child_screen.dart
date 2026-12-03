@@ -1,3 +1,4 @@
+import '../shared/institution_code_card.dart';
 import 'package:flutter/material.dart';
 import '../services/connectivity_service.dart';
 import '../services/parent_service.dart';
@@ -89,6 +90,9 @@ class _AddChildScreenState extends State<AddChildScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // 03/12/2026 : code personnel remis par l'établissement de l'enfant.
+          const InstitutionCodeCard(),
+          const SizedBox(height: 20),
           if (!sub.has(EntitlementKeys.childrenCatalog))
             Padding(
               padding: const EdgeInsets.only(bottom: 16),

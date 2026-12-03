@@ -3866,5 +3866,12 @@
   "instOnbCreated": "Your space is created. The WinPlus team checks your organisation, usually within 24 h: meanwhile everything works, but it does not appear in the WinPlus network yet.",
   "instOnbExists": "An organisation with this name already exists in this city: the WinPlus team checks that it is yours and links your account, usually within 24 h.",
   "instUnverifiedTitle": "Organisation being checked",
-  "instUnverifiedText": "The WinPlus team is checking your organisation, usually within 24 h. Everything already works; it will appear in the WinPlus network once checked."
+  "instUnverifiedText": "The WinPlus team is checking your organisation, usually within 24 h. Everything already works; it will appear in the WinPlus network once checked.",
+  "instCodeTitle": "I have a school code",
+  "instCodeHint": "Enter the personal code given by your school, exam preparation centre or tutoring group.",
+  "instCodeLabel": "School code",
+  "instCodeSubmit": "Confirm the code",
+  "instCodeError": "Code not recognised. Check it with your school.",
+  "instCodeStudentDone": "Welcome to {institution}! You are enrolled in {group}.",
+  "instCodeParentDone": "You are now linked to {student} ({institution})."
 }

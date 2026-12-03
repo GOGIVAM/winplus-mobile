@@ -6753,5 +6753,14 @@
   "instOnbCreated": "Votre espace est créé. L'équipe WinPlus vérifie votre établissement, en général sous 24 h : en attendant, tout fonctionne, mais il n'apparaît pas encore dans le réseau WinPlus.",
   "instOnbExists": "Un établissement de ce nom existe déjà dans cette ville : l'équipe WinPlus vérifie qu'il s'agit bien du vôtre et rattache votre compte, en général sous 24 h.",
   "instUnverifiedTitle": "Établissement en cours de vérification",
-  "instUnverifiedText": "L'équipe WinPlus vérifie votre établissement, en général sous 24 h. Tout fonctionne déjà ; il apparaîtra dans le réseau WinPlus une fois vérifié."
+  "instUnverifiedText": "L'équipe WinPlus vérifie votre établissement, en général sous 24 h. Tout fonctionne déjà ; il apparaîtra dans le réseau WinPlus une fois vérifié.",
+  "instCodeTitle": "J'ai un code d'établissement",
+  "instCodeHint": "Saisissez le code personnel remis par votre école, votre prépa ou votre groupe de tutorat.",
+  "instCodeLabel": "Code d'établissement",
+  "instCodeSubmit": "Valider le code",
+  "instCodeError": "Code non reconnu. Vérifiez-le auprès de votre établissement.",
+  "instCodeStudentDone": "Bienvenue chez {institution} ! Vous êtes inscrit(e) dans {group}.",
+  "@instCodeStudentDone": {"placeholders": {"institution": {"type": "String"}, "group": {"type": "String"}}},
+  "instCodeParentDone": "Vous êtes relié(e) à {student} ({institution}).",
+  "@instCodeParentDone": {"placeholders": {"student": {"type": "String"}, "institution": {"type": "String"}}}
 }
