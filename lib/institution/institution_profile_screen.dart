@@ -23,6 +23,7 @@ String institutionTypeLabel(BuildContext context, String v) {
     'grande_ecole' => l.instTypeGrandeEcole,
     'centre_formation' => l.instTypeTraining,
     'centre_concours' => l.instTypeExamPrep,
+    'groupe_tutorat' => l.instTypeTutoringGroup,
     _ => v,
   };
 }

@@ -152,11 +152,16 @@ class _InstitutionDashTabState extends State<InstitutionDashTab> {
   // Identité et licence réelles (GET /institution/me, /institution/license),
   // à la place de WinData.institutionStats (nom, plan, licences fictifs).
   ApiInstitutionLicenseSummary? _license;
+  // 03/12/2026 : établissement créé par son compte, pas encore vérifié par l'équipe WinPlus.
+  bool _unverified = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+    InstitutionProfileService.instance.onboardingStatus().then((st) {
+      if (mounted && st.attached && !st.verified) setState(() => _unverified = true);
+    }).catchError((_) {});
     InstitutionService.instance.getLicenseSummary().then((l) {
       if (mounted) setState(() => _license = l);
     });
@@ -277,6 +282,26 @@ class _InstitutionDashTabState extends State<InstitutionDashTab> {
               onTap: () => ShellNav.go(context, 4)),
         ],
       ),
+      top: [
+        if (_unverified)
+          Padding(
+            key: const ValueKey('unverified'),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: WinCard(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(PhosphorIconsDuotone.hourglassMedium, color: s.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(l.instUnverifiedTitle, style: WinType.labelM(s.onStrong)),
+                    const SizedBox(height: 4),
+                    Text(l.instUnverifiedText, style: WinType.bodyS(s.onMuted)),
+                  ])),
+            ])),
+          ),
+      ],
       stats: MobileStatsStrip(items: [
         MobileStat(
             label: l.mobileHomeStatActive,

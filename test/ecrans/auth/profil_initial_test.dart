@@ -80,8 +80,12 @@ void main() {
   });
 
   group('Autres roles', () {
-    testWidgets('etablissement : pas de questionnaire, ecran de succes directement', (tester) async {
+    testWidgets('etablissement deja rattache : pas de questionnaire, ecran de succes directement', (tester) async {
       sessionRole('institution');
+      faux.repond('GET', '/institution/onboarding', {
+        'data': {'attached': true, 'institution': {'id': 4, 'name': 'Lycée X', 'mode': 'ecole', 'verified': true}},
+        'success': true,
+      });
       await monterEcran(tester, const CompleteProfileScreen());
       expect(find.byType(OnboardingSuccessScreen), findsOneWidget);
       expect(find.text(L10n.current.authSuccessInstitution), findsOneWidget);

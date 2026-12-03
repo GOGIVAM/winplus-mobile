@@ -14,6 +14,8 @@ import '../theme/win_typography.dart';
 import '../widgets/win_widgets.dart';
 import '../widgets/win_mascot.dart';
 import 'onboarding_success_screen.dart';
+import '../services/institution_profile_service.dart';
+import '../institution/institution_profile_screen.dart' show institutionTypeLabel;
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Complétion de profil après vérification d'email. Le contenu s'adapte au
@@ -60,10 +62,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       );
     }
 
-    // Institution : pas de données d'onboarding dédiées  on va directement
-    // à l'écran de succès (déjà adapté au rôle).
+    // Établissement (03/12/2026) : inscription autonome avec choix du mode ;
+    // un compte déjà rattaché va directement à l'écran de succès.
     if (_role == WinRole.institution) {
-      return OnboardingSuccessScreen(role: _role!);
+      return const _InstitutionProfileWizard();
     }
 
     // Module 15 (lot 6) : le parent a désormais son propre onboarding
@@ -1166,6 +1168,276 @@ class _ParentProfileWizardState extends State<_ParentProfileWizard> {
           ),
         );
       }).toList(),
+    );
+  }
+}
+
+/// Inscription d'un établissement (03/12/2026), comme le site : un compte non
+/// rattaché choisit son mode (établissement scolaire, cours de prépa, groupe
+/// de tutorat), le type pour une école, son nom, sa ville, puis ses cycles ;
+/// l'espace est créé tout de suite et vérifié ensuite par l'équipe WinPlus.
+/// Un compte déjà rattaché va directement à l'écran de succès.
+class _InstitutionProfileWizard extends StatefulWidget {
+  const _InstitutionProfileWizard();
+  @override
+  State<_InstitutionProfileWizard> createState() =>
+      _InstitutionProfileWizardState();
+}
+
+class _InstitutionProfileWizardState extends State<_InstitutionProfileWizard> {
+  bool _loading = true;
+  int _step = 0;
+  String? _mode;
+  String? _type;
+  final _nameCtrl = TextEditingController();
+  final _cityCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
+  final Set<String> _cycles = {};
+  String _subsystem = 'fr';
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final st = await InstitutionProfileService.instance.onboardingStatus();
+      if (!mounted) return;
+      if (st.attached) {
+        _done(null);
+        return;
+      }
+    } catch (_) {
+      // Statut illisible : on propose l'inscription, le serveur tranchera.
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  void _done(String? note) {
+    Navigator.pushReplacement(
+        context,
+        WinPageRoute(
+            builder: (_) => OnboardingSuccessScreen(
+                role: WinRole.institution, note: note)));
+  }
+
+  void _setMode(String m) {
+    final allowed = InstitutionChoices.typesByMode[m] ?? const <String>[];
+    setState(() {
+      _mode = m;
+      if (!allowed.contains(_type)) {
+        _type = allowed.length == 1 ? allowed.first : null;
+      }
+    });
+  }
+
+  bool get _canContinue => _step == 0
+      ? _mode != null &&
+          _type != null &&
+          _nameCtrl.text.trim().length >= 3 &&
+          _cityCtrl.text.trim().length >= 2
+      : _cycles.isNotEmpty;
+
+  Future<void> _next() async {
+    if (_step == 0) {
+      setState(() => _step = 1);
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final r = await InstitutionProfileService.instance.createOnboarding(
+        mode: _mode!,
+        type: _type!,
+        name: _nameCtrl.text.trim(),
+        city: _cityCtrl.text.trim(),
+        phone: _phoneCtrl.text.trim().isEmpty ? null : _phoneCtrl.text.trim(),
+        cycles: InstitutionChoices.cycles.where(_cycles.contains).toList(),
+        subsystem: _subsystem,
+      );
+      if (!mounted) return;
+      final l10n = context.l10n;
+      _done(r.attached ? l10n.instOnbCreated : l10n.instOnbExists);
+    } on InstitutionProfileException catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _cityCtrl.dispose();
+    _phoneCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = WinTheme.of(context);
+    final l10n = context.l10n;
+    if (_loading) {
+      return Scaffold(
+          backgroundColor: s.bg,
+          body: const Center(child: WinLoadingState()));
+    }
+    final steps = [l10n.instOnbStepSchool, l10n.instOnbStepTeaching];
+    return WinAuthFrame(showBack: false, centered: false, children: [
+      const SizedBox(height: 32),
+      Row(children: [
+        for (int i = 0; i < 2; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              WinProgressBar(i <= _step ? 100 : 0,
+                  height: 3, color: i <= _step ? s.primary : s.outline),
+              const SizedBox(height: 4),
+              Text(steps[i],
+                  style: WinType.labelS(i == _step ? s.primary : s.onFaint)
+                      .copyWith(
+                          fontWeight:
+                              i == _step ? FontWeight.w700 : FontWeight.w500)),
+            ]),
+          ),
+        ],
+      ]),
+      const SizedBox(height: 24),
+      Text(_step == 0 ? l10n.instModeTitle : l10n.instOnbCyclesTitle,
+          style: WinType.archivo(
+              size: 27, weight: FontWeight.w600, color: s.onStrong)),
+      const SizedBox(height: 8),
+      Text(_step == 0 ? l10n.instModeHint : l10n.instOnbCyclesHint,
+          style: WinType.bodyM(s.onMuted)),
+      const SizedBox(height: 24),
+      if (_step == 0) ..._schoolStep(s, l10n) else ..._teachingStep(l10n),
+      const SizedBox(height: 24),
+      Row(children: [
+        if (_step == 1)
+          Expanded(
+            child: TextButton(
+              onPressed: _saving ? null : () => setState(() => _step = 0),
+              child: Text(l10n.commonBack),
+            ),
+          ),
+        if (_step == 1) const SizedBox(width: 12),
+        Expanded(
+          child: WinButton(
+            _step == 0 ? l10n.commonContinue : l10n.authFinish,
+            block: true,
+            loading: _saving,
+            onTap: _canContinue && !_saving ? _next : null,
+          ),
+        ),
+      ]),
+      const SizedBox(height: 24),
+    ]);
+  }
+
+  List<Widget> _schoolStep(WinScheme s, AppLocalizations l10n) {
+    final modes = [
+      ('ecole', l10n.instModeSchool, l10n.instModeSchoolHint),
+      ('prepa', l10n.instModePrepa, l10n.instModePrepaHint),
+      ('tutorat', l10n.instModeTutoring, l10n.instModeTutoringHint),
+    ];
+    final types = InstitutionChoices.typesByMode[_mode] ?? const <String>[];
+    return [
+      for (final (value, label, hint) in modes)
+        _choice(s, label, hint, _mode == value, () => _setMode(value)),
+      if (types.length > 1) ...[
+        const SizedBox(height: 8),
+        Text(l10n.instOnbTypeLabel, style: WinType.labelS(s.onMuted)),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final t in types)
+            WinChip(institutionTypeLabel(context, t),
+                active: _type == t, onTap: () => setState(() => _type = t)),
+        ]),
+      ],
+      const SizedBox(height: 16),
+      WinTextField(
+          label: l10n.instProfileName,
+          controller: _nameCtrl,
+          onChanged: (_) => setState(() {})),
+      const SizedBox(height: 12),
+      WinTextField(
+          label: l10n.instProfileCity,
+          controller: _cityCtrl,
+          onChanged: (_) => setState(() {})),
+      const SizedBox(height: 12),
+      WinTextField(
+          label: l10n.instProfilePhone,
+          controller: _phoneCtrl,
+          keyboardType: TextInputType.phone),
+    ];
+  }
+
+  List<Widget> _teachingStep(AppLocalizations l10n) {
+    final cycles = {
+      'primaire': l10n.instCyclePrimary,
+      'secondaire': l10n.instCycleSecondary,
+      'superieur': l10n.instCycleHigher,
+      'concours': l10n.instCycleExams,
+    };
+    final subsystems = {
+      'fr': l10n.instSubsystemFr,
+      'en': l10n.instSubsystemEn,
+      'bilingue': l10n.instSubsystemBilingual,
+    };
+    return [
+      Text(l10n.instProfileCycles, style: WinType.labelS(WinTheme.of(context).onMuted)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final e in cycles.entries)
+          WinChip(e.value,
+              active: _cycles.contains(e.key),
+              onTap: () => setState(() => _cycles.contains(e.key)
+                  ? _cycles.remove(e.key)
+                  : _cycles.add(e.key))),
+      ]),
+      const SizedBox(height: 20),
+      Text(l10n.instProfileSubsystem, style: WinType.labelS(WinTheme.of(context).onMuted)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final e in subsystems.entries)
+          WinChip(e.value,
+              active: _subsystem == e.key,
+              onTap: () => setState(() => _subsystem = e.key)),
+      ]),
+    ];
+  }
+
+  Widget _choice(WinScheme s, String label, String hint, bool active,
+      VoidCallback onTap) {
+    return Semantics(
+      selected: active,
+      button: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: active ? WinColors.ink800 : s.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+                color: active ? WinColors.ink800 : s.outline, width: 1),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label,
+                style: WinType.labelM(active ? WinColors.cream50 : s.onSurface)),
+            const SizedBox(height: 4),
+            Text(hint,
+                style: WinType.bodyS(active
+                    ? WinColors.cream50.withValues(alpha: 0.85)
+                    : s.onMuted)),
+          ]),
+        ),
+      ),
     );
   }
 }

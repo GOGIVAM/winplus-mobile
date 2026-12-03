@@ -544,7 +544,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points) {
+    int failures,
+    String exam,
+    String course,
+    String points,
+  ) {
     return 'J’ai échoué $failures fois à l’examen « $exam » de la formation « $course ». Les points qui me posent problème :\n$points\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.';
   }
 
@@ -2801,7 +2805,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration) {
+    Object sections,
+    Object lessons,
+    Object duration,
+  ) {
     return '$sections sections · $lessons leçons · $duration';
   }
 
@@ -5799,8 +5806,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get teacherProfilePartialRefund => 'Ensuite, part remboursée';
 
   @override
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax) {
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  ) {
     return 'Limites fixées par WinPlus : remboursement total entre $fullMin h et $fullMax h avant, part remboursée de $partialMin à $partialMax %, aucun remboursement en dessous de $noMin à $noMax h.';
   }
 
@@ -5825,7 +5838,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation) {
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  ) {
     return '$rate XAF/h suggéré ($low-$high). $explanation';
   }
 
@@ -8420,7 +8437,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date) {
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  ) {
     return '$amount envoyés vers $operator $phone$date.';
   }
 
@@ -8439,7 +8460,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone) {
+    String amount,
+    String operator,
+    String phone,
+  ) {
     return '$amount vers $operator $phone. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.';
   }
 
@@ -10135,7 +10159,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-      String subject, String level, String topic, int words) {
+    String subject,
+    String level,
+    String topic,
+    int words,
+  ) {
     return 'Rédige un résumé à écouter en $subject, niveau $level. Chapitre ou notion : $topic. Longueur : environ $words mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.';
   }
 
@@ -12380,7 +12408,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections) {
+    Object lessons,
+    Object sections,
+  ) {
     return '$sections sections · $lessons leçons';
   }
 
@@ -13206,4 +13236,63 @@ class AppLocalizationsFr extends AppLocalizations {
   String meetingsBooked(String when) {
     return 'Rendez-vous réservé le $when.';
   }
+
+  @override
+  String get instTypeTutoringGroup => 'Groupe de tutorat';
+
+  @override
+  String get instModeTitle => 'Quel établissement dirigez-vous ?';
+
+  @override
+  String get instModeHint =>
+      'Votre espace s\'adapte à votre façon de travailler : vocabulaire, menus et premiers pas.';
+
+  @override
+  String get instModeSchool => 'Établissement scolaire';
+
+  @override
+  String get instModeSchoolHint => 'Classes, année scolaire, bulletins';
+
+  @override
+  String get instModePrepa => 'Cours de prépa';
+
+  @override
+  String get instModePrepaHint => 'Sessions vers un examen ou un concours';
+
+  @override
+  String get instModeTutoring => 'Groupe de tutorat';
+
+  @override
+  String get instModeTutoringHint => 'Petits groupes suivis par un tuteur';
+
+  @override
+  String get instOnbTypeLabel => 'Précisez';
+
+  @override
+  String get instOnbStepSchool => 'Établissement';
+
+  @override
+  String get instOnbStepTeaching => 'Enseignement';
+
+  @override
+  String get instOnbCyclesTitle => 'Quels cycles accueillez-vous ?';
+
+  @override
+  String get instOnbCyclesHint =>
+      'Plusieurs choix possibles. Le sous-système règle les examens (BEPC, BAC ou GCE).';
+
+  @override
+  String get instOnbCreated =>
+      'Votre espace est créé. L\'équipe WinPlus vérifie votre établissement, en général sous 24 h : en attendant, tout fonctionne, mais il n\'apparaît pas encore dans le réseau WinPlus.';
+
+  @override
+  String get instOnbExists =>
+      'Un établissement de ce nom existe déjà dans cette ville : l\'équipe WinPlus vérifie qu\'il s\'agit bien du vôtre et rattache votre compte, en général sous 24 h.';
+
+  @override
+  String get instUnverifiedTitle => 'Établissement en cours de vérification';
+
+  @override
+  String get instUnverifiedText =>
+      'L\'équipe WinPlus vérifie votre établissement, en général sous 24 h. Tout fonctionne déjà ; il apparaîtra dans le réseau WinPlus une fois vérifié.';
 }

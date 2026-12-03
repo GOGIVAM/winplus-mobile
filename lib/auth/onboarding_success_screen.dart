@@ -14,10 +14,14 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class OnboardingSuccessScreen extends StatefulWidget {
   final String? firstName;
   final WinRole role;
+
+  /// Message complémentaire (ex. établissement créé, en cours de vérification).
+  final String? note;
   const OnboardingSuccessScreen({
     super.key,
     this.firstName,
     this.role = WinRole.student,
+    this.note,
   });
   @override
   State<OnboardingSuccessScreen> createState() =>
@@ -95,6 +99,10 @@ class _OnboardingSuccessScreenState extends State<OnboardingSuccessScreen> {
                     ]),
                   ))
               .toList()),
+      if (widget.note != null) ...[
+        const SizedBox(height: 8),
+        Text(widget.note!, style: WinType.bodyM(s.onMuted)),
+      ],
       const SizedBox(height: 24),
       WinButton(
         l10n.authStart,

@@ -86,7 +86,23 @@ class InstitutionChoices {
     'grande_ecole',
     'centre_formation',
     'centre_concours',
+    'groupe_tutorat',
   ];
+  /// Trois modes (03/12/2026), même table que le serveur (Utils/InstitutionModes.cs).
+  static const modes = ['ecole', 'prepa', 'tutorat'];
+  static const typesByMode = {
+    'ecole': [
+      'ecole_primaire',
+      'college',
+      'lycee',
+      'lycee_technique',
+      'universite',
+      'grande_ecole',
+      'centre_formation',
+    ],
+    'prepa': ['centre_concours'],
+    'tutorat': ['groupe_tutorat'],
+  };
   static const cycles = ['primaire', 'secondaire', 'superieur', 'concours'];
   static const subsystems = ['fr', 'en', 'bilingue'];
   static const teachings = ['general', 'technique', 'both'];
@@ -130,6 +146,54 @@ class InstitutionProfileService {
     try {
       final res = await _api.dio.get('/institution/profile');
       return InstitutionProfile.fromJson(_data(res.data));
+    } catch (e) {
+      throw _fail(e);
+    }
+  }
+
+  /// Rattachement du compte, mode de l'établissement (ecole, prepa, tutorat)
+  /// et vérification par l'équipe WinPlus (03/12/2026).
+  Future<({bool attached, String mode, bool verified})> onboardingStatus() async {
+    try {
+      final res = await _api.dio.get('/institution/onboarding');
+      final data = _data(res.data);
+      final inst = data['institution'];
+      final map = inst is Map ? inst : const {};
+      return (
+        attached: data['attached'] == true,
+        mode: (map['mode'] as String?) ?? 'ecole',
+        verified: map['verified'] != false,
+      );
+    } catch (e) {
+      throw _fail(e);
+    }
+  }
+
+  /// Inscription autonome : crée l'établissement du compte et l'y rattache
+  /// ([created]), ou, si un établissement du même nom existe déjà dans la
+  /// même ville, envoie la demande à l'équipe WinPlus ([attached] faux).
+  Future<({bool attached, bool created})> createOnboarding({
+    required String mode,
+    required String type,
+    required String name,
+    required String city,
+    String? phone,
+    required List<String> cycles,
+    required String subsystem,
+  }) async {
+    try {
+      final res = await _api.dio.put('/institution/onboarding', data: {
+        'mode': mode,
+        'type': type,
+        'name': name,
+        'city': city,
+        'phone': phone,
+        'cycles': cycles,
+        'subsystem': subsystem,
+        'goals': const <String>[],
+      });
+      final data = _data(res.data);
+      return (attached: data['attached'] == true, created: data['created'] == true);
     } catch (e) {
       throw _fail(e);
     }
