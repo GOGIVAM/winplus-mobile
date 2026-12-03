@@ -8,7 +8,6 @@ import '../theme/win_theme.dart';
 import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
-import 'national_benchmark_card.dart';
 
 /// Écart d'une matière : l'établissement face à la moyenne des autres.
 class RegionalSubject {
@@ -190,7 +189,6 @@ class _RegionalComparisonScreenState extends State<RegionalComparisonScreen> {
             onAction: _load,
           ),
         ),
-        const NationalBenchmarkCard(),
       ]);
     } else {
       body = RefreshIndicator(
@@ -220,8 +218,6 @@ class _RegionalComparisonScreenState extends State<RegionalComparisonScreen> {
             const SizedBox(height: 8),
             for (final x in d.subjects) _subject(s, l, x),
           ],
-          // Lot 7 : face à la moyenne nationale, comme BenchmarkPanel du site.
-          const NationalBenchmarkCard(),
         ]),
       );
     }

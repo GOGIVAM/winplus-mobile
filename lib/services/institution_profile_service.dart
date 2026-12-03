@@ -103,6 +103,20 @@ class InstitutionChoices {
     'prepa': ['centre_concours'],
     'tutorat': ['groupe_tutorat'],
   };
+  /// Les dix régions du Cameroun (03/12/2026) : même liste que le serveur ;
+  /// la région se choisit dans cette liste (avant : texte libre).
+  static const regions = [
+    'Adamaoua',
+    'Centre',
+    'Est',
+    'Extrême-Nord',
+    'Littoral',
+    'Nord',
+    'Nord-Ouest',
+    'Ouest',
+    'Sud',
+    'Sud-Ouest',
+  ];
   static const cycles = ['primaire', 'secondaire', 'superieur', 'concours'];
   static const subsystems = ['fr', 'en', 'bilingue'];
   static const teachings = ['general', 'technique', 'both'];
