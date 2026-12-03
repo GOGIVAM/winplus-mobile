@@ -3890,5 +3890,17 @@
   "instStartHomework": "Give a first homework",
   "instStartMockExams": "Schedule a mock exam",
   "instStartLicense": "Start the trial or the licence",
-  "instStartProgress": "{done} of {total} step(s)"
+  "instStartProgress": "{done} of {total} step(s)",
+  "parentSchoolWorkDone": "Done",
+  "parentSchoolWorkMissing": "Not handed in",
+  "parentSchoolWorkPending": "To do",
+  "parentSchoolWorkExamUpcoming": "Upcoming",
+  "parentSchoolWorkExamOpen": "Open",
+  "parentSchoolWorkExamSubmitted": "Handed in",
+  "parentSchoolWorkExamMissed": "Missed",
+  "parentSchoolWorkTitle": "{name}'s homework and mock exams",
+  "parentSchoolWorkDue": "due {date}",
+  "parentSchoolWorkDoneScore": "Done · {pct}%",
+  "parentSchoolWorkExamOn": "on {date}",
+  "parentSchoolWorkExamResult": "{pct}% · rank {rank} of {total}"
 }

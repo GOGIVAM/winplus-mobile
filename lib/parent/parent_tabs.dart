@@ -1,3 +1,4 @@
+import 'child_school_work_card.dart';
 import '../l10n/class_levels.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -245,6 +246,10 @@ MobileForYou(slides: [
         // Lot 7 : annonces de l'établissement, sous « Pour toi » ; rien
         // tant qu'il n'y en a pas.
         const AnnouncementsFeedCard(),
+        // 03/12/2026 (étape 1.5) : devoirs et examens blancs de chaque enfant ;
+        // rien tant qu'il n'y en a pas.
+        for (final c in _children ?? const <ApiChild>[])
+          ChildSchoolWorkCard(key: ValueKey('school-work-${c.id}'), child: c),
         // Lot 7 : enfants côte à côte (2 enfants ou plus), désactivable.
         if ((_children ?? const []).length >= 2)
           ChildrenComparisonCard(childIds: [for (final c in _children!) c.id]),

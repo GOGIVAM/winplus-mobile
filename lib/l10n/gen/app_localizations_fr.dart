@@ -13347,4 +13347,50 @@ class AppLocalizationsFr extends AppLocalizations {
   String instStartProgress(int done, int total) {
     return '$done étape(s) sur $total';
   }
+
+  @override
+  String get parentSchoolWorkDone => 'Fait';
+
+  @override
+  String get parentSchoolWorkMissing => 'Non rendu';
+
+  @override
+  String get parentSchoolWorkPending => 'À faire';
+
+  @override
+  String get parentSchoolWorkExamUpcoming => 'À venir';
+
+  @override
+  String get parentSchoolWorkExamOpen => 'En cours';
+
+  @override
+  String get parentSchoolWorkExamSubmitted => 'Rendu';
+
+  @override
+  String get parentSchoolWorkExamMissed => 'Manqué';
+
+  @override
+  String parentSchoolWorkTitle(String name) {
+    return 'Devoirs et examens blancs de $name';
+  }
+
+  @override
+  String parentSchoolWorkDue(String date) {
+    return 'à rendre le $date';
+  }
+
+  @override
+  String parentSchoolWorkDoneScore(int pct) {
+    return 'Fait · $pct %';
+  }
+
+  @override
+  String parentSchoolWorkExamOn(String date) {
+    return 'le $date';
+  }
+
+  @override
+  String parentSchoolWorkExamResult(int pct, String rank, String total) {
+    return '$pct % · ${rank}e sur $total';
+  }
 }

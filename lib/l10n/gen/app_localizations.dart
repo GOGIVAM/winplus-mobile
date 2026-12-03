@@ -22341,6 +22341,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{done} étape(s) sur {total}'**
   String instStartProgress(int done, int total);
+
+  /// No description provided for @parentSchoolWorkDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait'**
+  String get parentSchoolWorkDone;
+
+  /// No description provided for @parentSchoolWorkMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non rendu'**
+  String get parentSchoolWorkMissing;
+
+  /// No description provided for @parentSchoolWorkPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get parentSchoolWorkPending;
+
+  /// No description provided for @parentSchoolWorkExamUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get parentSchoolWorkExamUpcoming;
+
+  /// No description provided for @parentSchoolWorkExamOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get parentSchoolWorkExamOpen;
+
+  /// No description provided for @parentSchoolWorkExamSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendu'**
+  String get parentSchoolWorkExamSubmitted;
+
+  /// No description provided for @parentSchoolWorkExamMissed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manqué'**
+  String get parentSchoolWorkExamMissed;
+
+  /// No description provided for @parentSchoolWorkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devoirs et examens blancs de {name}'**
+  String parentSchoolWorkTitle(String name);
+
+  /// No description provided for @parentSchoolWorkDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'à rendre le {date}'**
+  String parentSchoolWorkDue(String date);
+
+  /// No description provided for @parentSchoolWorkDoneScore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait · {pct} %'**
+  String parentSchoolWorkDoneScore(int pct);
+
+  /// No description provided for @parentSchoolWorkExamOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'le {date}'**
+  String parentSchoolWorkExamOn(String date);
+
+  /// No description provided for @parentSchoolWorkExamResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'{pct} % · {rank}e sur {total}'**
+  String parentSchoolWorkExamResult(int pct, String rank, String total);
 }
 
 class _AppLocalizationsDelegate

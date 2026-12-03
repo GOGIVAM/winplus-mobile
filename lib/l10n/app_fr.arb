@@ -6780,5 +6780,22 @@
   "instStartMockExams": "Programmer un examen blanc",
   "instStartLicense": "Démarrer l'essai ou la licence",
   "instStartProgress": "{done} étape(s) sur {total}",
-  "@instStartProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}}
+  "@instStartProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "parentSchoolWorkDone": "Fait",
+  "parentSchoolWorkMissing": "Non rendu",
+  "parentSchoolWorkPending": "À faire",
+  "parentSchoolWorkExamUpcoming": "À venir",
+  "parentSchoolWorkExamOpen": "En cours",
+  "parentSchoolWorkExamSubmitted": "Rendu",
+  "parentSchoolWorkExamMissed": "Manqué",
+  "parentSchoolWorkTitle": "Devoirs et examens blancs de {name}",
+  "@parentSchoolWorkTitle": {"placeholders": {"name": {"type": "String"}}},
+  "parentSchoolWorkDue": "à rendre le {date}",
+  "@parentSchoolWorkDue": {"placeholders": {"date": {"type": "String"}}},
+  "parentSchoolWorkDoneScore": "Fait · {pct} %",
+  "@parentSchoolWorkDoneScore": {"placeholders": {"pct": {"type": "int"}}},
+  "parentSchoolWorkExamOn": "le {date}",
+  "@parentSchoolWorkExamOn": {"placeholders": {"date": {"type": "String"}}},
+  "parentSchoolWorkExamResult": "{pct} % · {rank}e sur {total}",
+  "@parentSchoolWorkExamResult": {"placeholders": {"pct": {"type": "int"}, "rank": {"type": "String"}, "total": {"type": "String"}}}
 }
