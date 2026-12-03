@@ -63,6 +63,11 @@ class _LicenseScreenState extends State<LicenseScreen> {
       final res = await _api.dio.get('/institution/license');
       if (!mounted) return;
       setState(() => _data = (res.data as Map).cast<String, dynamic>());
+      // 03/12/2026 : le minimum dépend du mode (école 20, prépa 10, groupe
+      // de tutorat 5) ; le champ part de ce minimum tant qu'il n'a pas été
+      // modifié.
+      final min = (_data?['grid'] as Map?)?['minSeats'];
+      if (min is int && _seatsCtrl.text == '20') _seatsCtrl.text = '$min';
       if (_data?['license'] == null) {
         _loadQuote();
       } else {
