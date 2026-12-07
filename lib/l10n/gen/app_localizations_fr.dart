@@ -14134,4 +14134,131 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get grpNoScore => '—';
+
+  @override
+  String get instGradesTitle => 'Notes';
+
+  @override
+  String get instGradesYearSection => 'Année scolaire';
+
+  @override
+  String get instGradesNoYear => 'Aucune année scolaire.';
+
+  @override
+  String get instGradesNewYear => 'Nouvelle année';
+
+  @override
+  String get instGradesYearLabel => 'Libellé (ex. 2026-2027)';
+
+  @override
+  String get instGradesYearFormat =>
+      'Format attendu : AAAA-AAAA (ex. 2026-2027).';
+
+  @override
+  String get instGradesCreateActivate => 'Créer et activer';
+
+  @override
+  String get instGradesCreateOnly => 'Créer seulement';
+
+  @override
+  String get instGradesActivate => 'Activer';
+
+  @override
+  String get instGradesStatusUpcoming => 'à venir';
+
+  @override
+  String get instGradesStatusActive => 'active';
+
+  @override
+  String get instGradesStatusArchived => 'archivée';
+
+  @override
+  String get instGradesClassSection => 'Classe et périodes';
+
+  @override
+  String get instGradesNoClasses => 'Aucune classe.';
+
+  @override
+  String get instGradesNoActiveYear =>
+      'Créez et activez une année scolaire avant de saisir des notes.';
+
+  @override
+  String get instGradesProvision => 'Créer les 6 séquences / 3 trimestres';
+
+  @override
+  String get instGradesProvisionConfirm =>
+      'Créer 6 séquences regroupées en 3 trimestres pour cette classe ?';
+
+  @override
+  String get instGradesProvisioned => 'Périodes créées.';
+
+  @override
+  String get instGradesNoPeriods => 'Aucune séquence pour cette année.';
+
+  @override
+  String get instGradesCoefficients => 'Coefficients';
+
+  @override
+  String get instGradesEnter => 'Saisir';
+
+  @override
+  String get instGradesScopeClass => 'propre à la classe';
+
+  @override
+  String get instGradesScopeInstitution => 'établissement';
+
+  @override
+  String get instGradesCoeffTitle => 'Coefficients de la classe';
+
+  @override
+  String get instGradesCoeffHint =>
+      'Modèle par défaut : ajustez puis enregistrez pour cette classe.';
+
+  @override
+  String get instGradesSubject => 'Matière';
+
+  @override
+  String get instGradesCoefficient => 'Coefficient';
+
+  @override
+  String get instGradesAddSubject => 'Ajouter une matière';
+
+  @override
+  String get instGradesCoeffEmpty => 'Ajoutez au moins une matière.';
+
+  @override
+  String get instGradesCoeffRange => 'Coefficient entre 0 (exclu) et 20.';
+
+  @override
+  String get instGradesCoeffSaved => 'Coefficients enregistrés.';
+
+  @override
+  String get instGradesSheetTitle => 'Saisie des notes';
+
+  @override
+  String get instGradesNoSubjects =>
+      'Définissez d\'abord les matières et coefficients de la classe (bouton Coefficients).';
+
+  @override
+  String get instGradesScoreRange => 'Note entre 0 et 20.';
+
+  @override
+  String get instGradesSaved => 'Notes enregistrées.';
+
+  @override
+  String instGradesCoefShort(String n) {
+    return 'coef. $n';
+  }
+
+  @override
+  String get studGradesTitle => 'Mes notes';
+
+  @override
+  String get studGradesEmptyTitle => 'Aucune note';
+
+  @override
+  String get studGradesEmptyText => 'Aucune note publiée pour le moment.';
+
+  @override
+  String get studGradesNoScore => '—';
 }

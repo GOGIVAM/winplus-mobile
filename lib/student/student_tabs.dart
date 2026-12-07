@@ -19,6 +19,7 @@ import 'download_history_screen.dart';
 import 'favorites_screen.dart';
 import '../shared/concours_screen.dart';
 import '../shared/bulletin_view.dart';
+import '../shared/student_grades_screen.dart';
 import 'achievements_screen.dart';
 import 'certificates_screen.dart';
 import 'exam_coach_screen.dart';
@@ -511,6 +512,11 @@ class _StudentSpaceTabState extends State<StudentSpaceTab> {
                     icon: PhosphorIconsRegular.scroll,
                     label: context.l10n.bullMineTitle,
                     onTap: () => _open(const MyBulletinsScreen())),
+                // Lot 4 (mode École) : notes de séquences de l'établissement.
+                MoreLine(
+                    icon: PhosphorIconsRegular.exam,
+                    label: context.l10n.studGradesTitle,
+                    onTap: () => _open(const StudentGradesScreen())),
                 MoreLine(
                     icon: PhosphorIconsRegular.trophy,
                     label: context.l10n.studentHomeBadges,

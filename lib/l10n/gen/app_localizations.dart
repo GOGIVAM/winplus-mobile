@@ -23613,6 +23613,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'—'**
   String get grpNoScore;
+
+  /// No description provided for @instGradesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get instGradesTitle;
+
+  /// No description provided for @instGradesYearSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année scolaire'**
+  String get instGradesYearSection;
+
+  /// No description provided for @instGradesNoYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune année scolaire.'**
+  String get instGradesNoYear;
+
+  /// No description provided for @instGradesNewYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle année'**
+  String get instGradesNewYear;
+
+  /// No description provided for @instGradesYearLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé (ex. 2026-2027)'**
+  String get instGradesYearLabel;
+
+  /// No description provided for @instGradesYearFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format attendu : AAAA-AAAA (ex. 2026-2027).'**
+  String get instGradesYearFormat;
+
+  /// No description provided for @instGradesCreateActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer et activer'**
+  String get instGradesCreateActivate;
+
+  /// No description provided for @instGradesCreateOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer seulement'**
+  String get instGradesCreateOnly;
+
+  /// No description provided for @instGradesActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get instGradesActivate;
+
+  /// No description provided for @instGradesStatusUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'à venir'**
+  String get instGradesStatusUpcoming;
+
+  /// No description provided for @instGradesStatusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'active'**
+  String get instGradesStatusActive;
+
+  /// No description provided for @instGradesStatusArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'archivée'**
+  String get instGradesStatusArchived;
+
+  /// No description provided for @instGradesClassSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classe et périodes'**
+  String get instGradesClassSection;
+
+  /// No description provided for @instGradesNoClasses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune classe.'**
+  String get instGradesNoClasses;
+
+  /// No description provided for @instGradesNoActiveYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez et activez une année scolaire avant de saisir des notes.'**
+  String get instGradesNoActiveYear;
+
+  /// No description provided for @instGradesProvision.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer les 6 séquences / 3 trimestres'**
+  String get instGradesProvision;
+
+  /// No description provided for @instGradesProvisionConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer 6 séquences regroupées en 3 trimestres pour cette classe ?'**
+  String get instGradesProvisionConfirm;
+
+  /// No description provided for @instGradesProvisioned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Périodes créées.'**
+  String get instGradesProvisioned;
+
+  /// No description provided for @instGradesNoPeriods.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune séquence pour cette année.'**
+  String get instGradesNoPeriods;
+
+  /// No description provided for @instGradesCoefficients.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficients'**
+  String get instGradesCoefficients;
+
+  /// No description provided for @instGradesEnter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisir'**
+  String get instGradesEnter;
+
+  /// No description provided for @instGradesScopeClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'propre à la classe'**
+  String get instGradesScopeClass;
+
+  /// No description provided for @instGradesScopeInstitution.
+  ///
+  /// In fr, this message translates to:
+  /// **'établissement'**
+  String get instGradesScopeInstitution;
+
+  /// No description provided for @instGradesCoeffTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficients de la classe'**
+  String get instGradesCoeffTitle;
+
+  /// No description provided for @instGradesCoeffHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle par défaut : ajustez puis enregistrez pour cette classe.'**
+  String get instGradesCoeffHint;
+
+  /// No description provided for @instGradesSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matière'**
+  String get instGradesSubject;
+
+  /// No description provided for @instGradesCoefficient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient'**
+  String get instGradesCoefficient;
+
+  /// No description provided for @instGradesAddSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une matière'**
+  String get instGradesAddSubject;
+
+  /// No description provided for @instGradesCoeffEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins une matière.'**
+  String get instGradesCoeffEmpty;
+
+  /// No description provided for @instGradesCoeffRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient entre 0 (exclu) et 20.'**
+  String get instGradesCoeffRange;
+
+  /// No description provided for @instGradesCoeffSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficients enregistrés.'**
+  String get instGradesCoeffSaved;
+
+  /// No description provided for @instGradesSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie des notes'**
+  String get instGradesSheetTitle;
+
+  /// No description provided for @instGradesNoSubjects.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définissez d\'abord les matières et coefficients de la classe (bouton Coefficients).'**
+  String get instGradesNoSubjects;
+
+  /// No description provided for @instGradesScoreRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note entre 0 et 20.'**
+  String get instGradesScoreRange;
+
+  /// No description provided for @instGradesSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes enregistrées.'**
+  String get instGradesSaved;
+
+  /// No description provided for @instGradesCoefShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'coef. {n}'**
+  String instGradesCoefShort(String n);
+
+  /// No description provided for @studGradesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes notes'**
+  String get studGradesTitle;
+
+  /// No description provided for @studGradesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune note'**
+  String get studGradesEmptyTitle;
+
+  /// No description provided for @studGradesEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune note publiée pour le moment.'**
+  String get studGradesEmptyText;
+
+  /// No description provided for @studGradesNoScore.
+  ///
+  /// In fr, this message translates to:
+  /// **'—'**
+  String get studGradesNoScore;
 }
 
 class _AppLocalizationsDelegate

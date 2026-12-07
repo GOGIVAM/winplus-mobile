@@ -14038,4 +14038,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get grpNoScore => '—';
+
+  @override
+  String get instGradesTitle => 'Grades';
+
+  @override
+  String get instGradesYearSection => 'School year';
+
+  @override
+  String get instGradesNoYear => 'No school year yet.';
+
+  @override
+  String get instGradesNewYear => 'New year';
+
+  @override
+  String get instGradesYearLabel => 'Label (e.g. 2026-2027)';
+
+  @override
+  String get instGradesYearFormat =>
+      'Expected format: YYYY-YYYY (e.g. 2026-2027).';
+
+  @override
+  String get instGradesCreateActivate => 'Create and activate';
+
+  @override
+  String get instGradesCreateOnly => 'Create only';
+
+  @override
+  String get instGradesActivate => 'Activate';
+
+  @override
+  String get instGradesStatusUpcoming => 'upcoming';
+
+  @override
+  String get instGradesStatusActive => 'active';
+
+  @override
+  String get instGradesStatusArchived => 'archived';
+
+  @override
+  String get instGradesClassSection => 'Class and terms';
+
+  @override
+  String get instGradesNoClasses => 'No class yet.';
+
+  @override
+  String get instGradesNoActiveYear =>
+      'Create and activate a school year before entering grades.';
+
+  @override
+  String get instGradesProvision => 'Create the 6 sequences / 3 terms';
+
+  @override
+  String get instGradesProvisionConfirm =>
+      'Create 6 sequences grouped into 3 terms for this class?';
+
+  @override
+  String get instGradesProvisioned => 'Periods created.';
+
+  @override
+  String get instGradesNoPeriods => 'No sequence for this year.';
+
+  @override
+  String get instGradesCoefficients => 'Coefficients';
+
+  @override
+  String get instGradesEnter => 'Enter';
+
+  @override
+  String get instGradesScopeClass => 'class-specific';
+
+  @override
+  String get instGradesScopeInstitution => 'institution';
+
+  @override
+  String get instGradesCoeffTitle => 'Class coefficients';
+
+  @override
+  String get instGradesCoeffHint =>
+      'Default template: adjust then save for this class.';
+
+  @override
+  String get instGradesSubject => 'Subject';
+
+  @override
+  String get instGradesCoefficient => 'Coefficient';
+
+  @override
+  String get instGradesAddSubject => 'Add a subject';
+
+  @override
+  String get instGradesCoeffEmpty => 'Add at least one subject.';
+
+  @override
+  String get instGradesCoeffRange => 'Coefficient between 0 (excluded) and 20.';
+
+  @override
+  String get instGradesCoeffSaved => 'Coefficients saved.';
+
+  @override
+  String get instGradesSheetTitle => 'Grade entry';
+
+  @override
+  String get instGradesNoSubjects =>
+      'Define the class subjects and coefficients first (Coefficients button).';
+
+  @override
+  String get instGradesScoreRange => 'Mark between 0 and 20.';
+
+  @override
+  String get instGradesSaved => 'Grades saved.';
+
+  @override
+  String instGradesCoefShort(String n) {
+    return 'coef. $n';
+  }
+
+  @override
+  String get studGradesTitle => 'My grades';
+
+  @override
+  String get studGradesEmptyTitle => 'No grade';
+
+  @override
+  String get studGradesEmptyText => 'No grade published yet.';
+
+  @override
+  String get studGradesNoScore => '—';
 }

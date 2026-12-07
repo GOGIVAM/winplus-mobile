@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import '../services/parent_follow_service.dart';
+import '../shared/student_grades_screen.dart';
 import '../theme/win_colors.dart';
 import '../theme/win_theme.dart';
 import '../theme/win_typography.dart';
@@ -83,6 +84,20 @@ class _ChildFollowTabState extends State<ChildFollowTab> {
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
+        // Lot 4 (mode École) : notes de séquences de l'établissement.
+        WinCard(
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => StudentGradesScreen(
+                childId: widget.childId.toString(), title: l.studGradesTitle),
+          )),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.exam, color: s.primary, size: 22),
+            const SizedBox(width: 12),
+            Expanded(child: Text(l.studGradesTitle, style: WinType.titleS(s.onStrong))),
+            Icon(PhosphorIconsRegular.caretRight, color: s.onFaint, size: 18),
+          ]),
+        ),
+        const SizedBox(height: 20),
         if (_quizzes.isNotEmpty || _sheets.isNotEmpty) ...[
           Text(l.followToWork, style: WinType.titleM(s.onStrong)),
           Text(l.followToWorkSub(_quizzes.length + _sheets.length), style: WinType.bodyS(s.onMuted)),

@@ -31,6 +31,7 @@ import '../services/institution_profile_service.dart';
 import 'getting_started_card.dart';
 import 'institution_analytics_view.dart';
 import 'session_exam_screen.dart';
+import 'grades_screen.dart';
 
 class _GroupRow extends StatelessWidget {
   final ApiGroup g;
@@ -299,6 +300,10 @@ class _InstitutionDashTabState extends State<InstitutionDashTab> {
               onTap: () => _push(const LicenseScreen())),
         ],
         more: [
+          MobileShortcut(
+              label: l.instGradesTitle,
+              icon: PhosphorIconsDuotone.notePencil,
+              onTap: () => _push(const InstitutionGradesScreen())),
           MobileShortcut(
               label: l.studentGroupsCreate,
               icon: PhosphorIconsDuotone.usersThree,
