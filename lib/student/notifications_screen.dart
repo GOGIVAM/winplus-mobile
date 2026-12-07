@@ -13,6 +13,7 @@ import '../widgets/win_screen.dart';
 import 'dart:async';
 import '../app_state.dart';
 import '../data/models.dart' show WinRole;
+import '../shared/notification_targets.dart';
 import '../teacher/course_stats_screen.dart';
 import '../theme/win_motion.dart';
 
@@ -111,14 +112,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   /// Écran de l'objet d'une notification, ou null (pas de lien connu).
   Widget? _target(ApiNotification n) {
+    final role = WinAppScope.of(context).role;
     final id = n.relatedEntityId;
-    if (id == null) return null;
-    return switch (n.relatedEntityType?.toLowerCase()) {
-      // Alerte « élèves inactifs » du professeur : suivi de la formation.
-      'course' when WinAppScope.of(context).role == WinRole.teacher =>
-        CourseStatsScreen(courseId: id, title: n.title),
-      _ => null,
-    };
+    // Alerte « élèves inactifs » du professeur : suivi de la formation.
+    if (id != null && n.relatedEntityType?.toLowerCase() == 'course' && role == WinRole.teacher) {
+      return CourseStatsScreen(courseId: id, title: n.title);
+    }
+    // Lot 5 (16f) : annonces, devoirs, bulletins, cahier de textes, cours.
+    return institutionNotificationTarget(n.relatedEntityType, role, context.l10n);
   }
 
   Future<void> _openNotification(ApiNotification n) async {
