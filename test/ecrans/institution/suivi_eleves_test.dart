@@ -239,6 +239,80 @@ void main() {
       await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
       expect(find.text(L10n.current.instGroupNoMembers), findsOneWidget);
     });
+
+    // Lot 5 (étape 16b) : gestion de la classe comme sur le site.
+    testWidgets('élève sans quiz : pas de 0/20, tiret à la place', (tester) async {
+      faux.repond('GET', '/institution/groups/3/members', [
+        {'id': 1, 'firstName': 'Ada', 'lastName': 'Eto', 'averageScore': null, 'activityScore': 0},
+      ]);
+      await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
+      expect(find.text('0/20'), findsNothing);
+      expect(find.text(L10n.current.grpNoScore), findsOneWidget);
+      expect(find.text(L10n.current.grpQuizWeek(0)), findsOneWidget);
+    });
+
+    Future<void> ajouter(WidgetTester tester, String email) async {
+      await tester.enterText(find.byKey(const ValueKey('grp-add-email')), email);
+      await pomper(tester);
+      await tester.tap(find.widgetWithText(WinButton, L10n.current.grpAddButton));
+      await reseau(tester);
+    }
+
+    testWidgets('ajout par e-mail : corps envoyé, liste rechargée', (tester) async {
+      var appels = 0;
+      faux.sur('GET', '/institution/groups/3/members', (_) => FauxReponse(appels++ == 0
+          ? []
+          : [
+              {'id': 1, 'firstName': 'Ada', 'lastName': 'Eto', 'averageScore': 70},
+            ]));
+      faux.repond('POST', '/institution/groups/3/members', {'success': true});
+      await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
+      await ajouter(tester, ' ada@x.cm ');
+      expect(faux.recues('POST', '/institution/groups/3/members').single.data, {'email': 'ada@x.cm'});
+      expect(find.text('Ada Eto'), findsOneWidget);
+      expect(find.text(L10n.current.grpAdded), findsOneWidget);
+    });
+
+    testWidgets('ajout refusé : élève hors annuaire, puis doublon', (tester) async {
+      faux.repond('GET', '/institution/groups/3/members', []);
+      faux.repond('POST', '/institution/groups/3/members', {'error': 'x'}, statut: 404);
+      await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
+      await ajouter(tester, 'inconnu@x.cm');
+      expect(find.text(L10n.current.grpAddNotFound), findsOneWidget);
+      faux.repond('POST', '/institution/groups/3/members', {'error': 'x'}, statut: 409);
+      await ajouter(tester, 'ada@x.cm');
+      expect(find.text(L10n.current.grpAddAlready), findsOneWidget);
+    });
+
+    testWidgets('retrait après confirmation', (tester) async {
+      faux.repond('GET', '/institution/groups/3/members', [
+        {'id': 1, 'firstName': 'Ada', 'lastName': 'Eto', 'averageScore': 70},
+      ]);
+      faux.repond('DELETE', '/institution/groups/3/members/1', {'success': true});
+      await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
+      await tester.tap(find.byTooltip(L10n.current.grpRemove));
+      await pomper(tester);
+      expect(find.text(L10n.current.grpRemoveTitle('Ada Eto')), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, L10n.current.grpRemove));
+      await reseau(tester);
+      expect(faux.recues('DELETE', '/institution/groups/3/members/1'), hasLength(1));
+    });
+
+    testWidgets('suppression de la classe : annulée puis confirmée', (tester) async {
+      faux.repond('GET', '/institution/groups/3/members', []);
+      faux.repond('DELETE', '/institution/groups/3', {'success': true});
+      await monterEcran(tester, const GroupMembersScreen(groupId: 3, groupName: '3eA'));
+      await tester.tap(find.byTooltip(L10n.current.grpDeleteAction));
+      await pomper(tester);
+      await tester.tap(find.widgetWithText(TextButton, L10n.current.commonCancel));
+      await pomper(tester);
+      expect(faux.recues('DELETE', '/institution/groups/3'), isEmpty);
+      await tester.tap(find.byTooltip(L10n.current.grpDeleteAction));
+      await pomper(tester);
+      await tester.tap(find.widgetWithText(TextButton, L10n.current.commonDelete));
+      await reseau(tester);
+      expect(faux.recues('DELETE', '/institution/groups/3'), hasLength(1));
+    });
   });
 
   group('GroupCreateScreen', () {

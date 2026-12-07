@@ -146,6 +146,8 @@ class SessionExamException implements Exception {
   String toString() => message;
 }
 
+enum AddMemberResult { added, notFound, already, failed }
+
 class ApiGroupMember {
   final int id;
   final String firstName;
@@ -153,6 +155,10 @@ class ApiGroupMember {
   final String? email;
   final double averageScore;
   final int activityScore;
+
+  /// Faux quand l'élève n'a terminé aucun quiz (le serveur renvoie null) :
+  /// la moyenne affichée n'est alors pas un 0 sur 20.
+  final bool hasScore;
   const ApiGroupMember({
     required this.id,
     required this.firstName,
@@ -160,6 +166,7 @@ class ApiGroupMember {
     this.email,
     this.averageScore = 0,
     this.activityScore = 0,
+    this.hasScore = true,
   });
 
   String get fullName => '$firstName $lastName'.trim();
@@ -171,6 +178,7 @@ class ApiGroupMember {
         email: j['email'] as String?,
         averageScore: ((j['averageScore'] ?? 0) as num).toDouble(),
         activityScore: j['activityScore'] as int? ?? 0,
+        hasScore: j['averageScore'] != null,
       );
 }
 
@@ -477,6 +485,27 @@ class InstitutionService {
       return true;
     } catch (_) {
       return false;
+    }
+  }
+
+  /// Ajout d'un élève à une classe par son e-mail, avec la raison d'un refus
+  /// (lot 5, étape 16b) : le serveur n'accepte que les élèves de l'annuaire
+  /// qui ont accepté leur rattachement (404) et refuse un doublon (409).
+  Future<AddMemberResult> addMemberByEmail(int groupId, String email) async {
+    try {
+      await _api.dio.post('/institution/groups/$groupId/members',
+          data: {'email': email.trim()});
+      return AddMemberResult.added;
+    } on DioException catch (e) {
+      switch (e.response?.statusCode) {
+        case 404:
+          return AddMemberResult.notFound;
+        case 409:
+          return AddMemberResult.already;
+      }
+      return AddMemberResult.failed;
+    } catch (_) {
+      return AddMemberResult.failed;
     }
   }
 

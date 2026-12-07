@@ -91,11 +91,15 @@ class _GroupRow extends StatelessWidget {
               context.l10n.instGroupSeeStudents,
               small: true,
               icon: PhosphorIconsRegular.users,
-              onTap: () => Navigator.push(
-                  context,
-                  WinPageRoute(
-                      builder: (_) => GroupMembersScreen(
-                          groupId: g.id, groupName: g.name))),
+              // Lot 5 (16b) : la classe peut changer (élèves, suppression).
+              onTap: () async {
+                final changed = await Navigator.push<bool>(
+                    context,
+                    WinPageRoute(
+                        builder: (_) => GroupMembersScreen(
+                            groupId: g.id, groupName: g.name)));
+                if (changed == true) onChanged?.call();
+              },
             )),
             const SizedBox(width: 8),
             Expanded(

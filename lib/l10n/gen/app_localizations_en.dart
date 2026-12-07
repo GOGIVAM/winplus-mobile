@@ -13960,4 +13960,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String pcMyBar(String mark) {
     return 'bar $mark/20';
   }
+
+  @override
+  String get grpAddLabel => 'Add a student from your directory';
+
+  @override
+  String get grpAddHint => 'Student\'s email';
+
+  @override
+  String get grpAddButton => 'Add';
+
+  @override
+  String get grpAdded => 'Student added to the class.';
+
+  @override
+  String get grpAddNotFound =>
+      'No student of your school has this address. Import them into the directory first; they must also have accepted the link.';
+
+  @override
+  String get grpAddAlready => 'This student is already in the class.';
+
+  @override
+  String get grpAddFailed => 'The student could not be added. Try again.';
+
+  @override
+  String get grpFootNote =>
+      'Only students already linked to your school can be added.';
+
+  @override
+  String get grpNoMembersText => 'Add them by email above.';
+
+  @override
+  String get grpRemove => 'Remove';
+
+  @override
+  String grpRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String grpRemoveText(String group) {
+    return 'They leave the class “$group” but stay in your directory.';
+  }
+
+  @override
+  String get grpRemoveFailed => 'The student could not be removed. Try again.';
+
+  @override
+  String get grpDeleteAction => 'Delete the class';
+
+  @override
+  String grpDeleteTitle(String group) {
+    return 'Delete “$group”?';
+  }
+
+  @override
+  String get grpDeleteText =>
+      'Students stay in your directory; only the class goes away.';
+
+  @override
+  String get grpDeleted => 'Class deleted.';
+
+  @override
+  String get grpDeleteFailed => 'The class could not be deleted. Try again.';
+
+  @override
+  String grpQuizWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quizzes this week',
+      one: '1 quiz this week',
+      zero: 'no quiz this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grpNoScore => '—';
 }

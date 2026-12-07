@@ -23493,6 +23493,126 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'barre {mark}/20'**
   String pcMyBar(String mark);
+
+  /// No description provided for @grpAddLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un élève de votre annuaire'**
+  String get grpAddLabel;
+
+  /// No description provided for @grpAddHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail de l\'élève'**
+  String get grpAddHint;
+
+  /// No description provided for @grpAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get grpAddButton;
+
+  /// No description provided for @grpAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élève ajouté à la classe.'**
+  String get grpAdded;
+
+  /// No description provided for @grpAddNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun élève de votre établissement avec cette adresse. Importez-le d\'abord dans l\'annuaire ; il doit aussi avoir accepté son rattachement.'**
+  String get grpAddNotFound;
+
+  /// No description provided for @grpAddAlready.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet élève est déjà dans la classe.'**
+  String get grpAddAlready;
+
+  /// No description provided for @grpAddFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'ajout n\'a pas abouti. Réessayez.'**
+  String get grpAddFailed;
+
+  /// No description provided for @grpFootNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les élèves déjà rattachés à votre établissement peuvent être ajoutés.'**
+  String get grpFootNote;
+
+  /// No description provided for @grpNoMembersText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez-les par leur e-mail ci-dessus.'**
+  String get grpNoMembersText;
+
+  /// No description provided for @grpRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get grpRemove;
+
+  /// No description provided for @grpRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {name} ?'**
+  String grpRemoveTitle(String name);
+
+  /// No description provided for @grpRemoveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il ou elle quitte la classe « {group} » mais reste dans votre annuaire.'**
+  String grpRemoveText(String group);
+
+  /// No description provided for @grpRemoveFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le retrait n\'a pas abouti. Réessayez.'**
+  String get grpRemoveFailed;
+
+  /// No description provided for @grpDeleteAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la classe'**
+  String get grpDeleteAction;
+
+  /// No description provided for @grpDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {group} » ?'**
+  String grpDeleteTitle(String group);
+
+  /// No description provided for @grpDeleteText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les élèves restent dans votre annuaire ; seule la classe disparaît.'**
+  String get grpDeleteText;
+
+  /// No description provided for @grpDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classe supprimée.'**
+  String get grpDeleted;
+
+  /// No description provided for @grpDeleteFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La suppression n\'a pas abouti. Réessayez.'**
+  String get grpDeleteFailed;
+
+  /// No description provided for @grpQuizWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun quiz cette semaine} =1{1 quiz cette semaine} other{{count} quiz cette semaine}}'**
+  String grpQuizWeek(int count);
+
+  /// No description provided for @grpNoScore.
+  ///
+  /// In fr, this message translates to:
+  /// **'—'**
+  String get grpNoScore;
 }
 
 class _AppLocalizationsDelegate

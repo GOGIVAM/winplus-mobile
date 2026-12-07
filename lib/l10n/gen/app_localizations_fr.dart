@@ -14056,4 +14056,82 @@ class AppLocalizationsFr extends AppLocalizations {
   String pcMyBar(String mark) {
     return 'barre $mark/20';
   }
+
+  @override
+  String get grpAddLabel => 'Ajouter un élève de votre annuaire';
+
+  @override
+  String get grpAddHint => 'E-mail de l\'élève';
+
+  @override
+  String get grpAddButton => 'Ajouter';
+
+  @override
+  String get grpAdded => 'Élève ajouté à la classe.';
+
+  @override
+  String get grpAddNotFound =>
+      'Aucun élève de votre établissement avec cette adresse. Importez-le d\'abord dans l\'annuaire ; il doit aussi avoir accepté son rattachement.';
+
+  @override
+  String get grpAddAlready => 'Cet élève est déjà dans la classe.';
+
+  @override
+  String get grpAddFailed => 'L\'ajout n\'a pas abouti. Réessayez.';
+
+  @override
+  String get grpFootNote =>
+      'Seuls les élèves déjà rattachés à votre établissement peuvent être ajoutés.';
+
+  @override
+  String get grpNoMembersText => 'Ajoutez-les par leur e-mail ci-dessus.';
+
+  @override
+  String get grpRemove => 'Retirer';
+
+  @override
+  String grpRemoveTitle(String name) {
+    return 'Retirer $name ?';
+  }
+
+  @override
+  String grpRemoveText(String group) {
+    return 'Il ou elle quitte la classe « $group » mais reste dans votre annuaire.';
+  }
+
+  @override
+  String get grpRemoveFailed => 'Le retrait n\'a pas abouti. Réessayez.';
+
+  @override
+  String get grpDeleteAction => 'Supprimer la classe';
+
+  @override
+  String grpDeleteTitle(String group) {
+    return 'Supprimer « $group » ?';
+  }
+
+  @override
+  String get grpDeleteText =>
+      'Les élèves restent dans votre annuaire ; seule la classe disparaît.';
+
+  @override
+  String get grpDeleted => 'Classe supprimée.';
+
+  @override
+  String get grpDeleteFailed => 'La suppression n\'a pas abouti. Réessayez.';
+
+  @override
+  String grpQuizWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quiz cette semaine',
+      one: '1 quiz cette semaine',
+      zero: 'aucun quiz cette semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grpNoScore => '—';
 }
