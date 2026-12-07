@@ -5,6 +5,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../services/institution_exams_service.dart';
+import '../services/institution_profile_service.dart';
+import 'prepa_contests_screen.dart';
 import '../services/institution_service.dart';
 import '../theme/win_colors.dart';
 import '../theme/win_theme.dart';
@@ -38,10 +40,16 @@ class _MockExamsScreenState extends State<MockExamsScreen> {
   List<MockExam>? _items;
   bool _error = false;
 
+  /// Mode prépa (lot 3 étape 10) : accès aux concours blancs à plusieurs épreuves.
+  bool _prepa = false;
+
   @override
   void initState() {
     super.initState();
     _load();
+    InstitutionProfileService.instance.onboardingStatus().then((o) {
+      if (mounted && o.mode == 'prepa') setState(() => _prepa = true);
+    }).catchError((_) {});
   }
 
   Future<void> _load() async {
@@ -124,7 +132,13 @@ class _MockExamsScreenState extends State<MockExamsScreen> {
     }
     return Scaffold(
       backgroundColor: s.bg,
-      appBar: AppBar(title: Text(l.mockTitle)),
+      appBar: AppBar(title: Text(l.mockTitle), actions: [
+        if (_prepa)
+          TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrepaContestsScreen())),
+              icon: const Icon(PhosphorIconsRegular.medal),
+              label: Text(l.pcTitle)),
+      ]),
       floatingActionButton: items == null || items.isEmpty
           ? null
           : // Le bouton WinAI flottant se retire : deux boutons se superposaient.

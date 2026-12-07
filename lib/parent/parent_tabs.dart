@@ -40,6 +40,7 @@ import '../widgets/win_screen.dart';
 import '../shared/winai/winai_screen.dart';
 import '../shell/sign_out.dart';
 import '../shared/meetings_screen.dart';
+import '../shared/my_prepa_contests_card.dart';
 
 /// ===================== ACCUEIL PARENT =====================
 
@@ -250,6 +251,9 @@ MobileForYou(slides: [
         // rien tant qu'il n'y en a pas.
         for (final c in _children ?? const <ApiChild>[])
           ChildSchoolWorkCard(key: ValueKey('school-work-${c.id}'), child: c),
+        // Lot 3 étape 10 : concours blancs de prépa de chaque enfant ; rien sans concours.
+        for (final c in _children ?? const <ApiChild>[])
+          MyPrepaContestsCard(key: ValueKey('prepa-contests-${c.id}'), childId: c.id),
         // Lot 7 : enfants côte à côte (2 enfants ou plus), désactivable.
         if ((_children ?? const []).length >= 2)
           ChildrenComparisonCard(childIds: [for (final c in _children!) c.id]),

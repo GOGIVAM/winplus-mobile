@@ -13793,4 +13793,267 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prepCoach => 'Préparer avec le Coach d\'examen';
+
+  @override
+  String get pcTitle => 'Concours blancs';
+
+  @override
+  String get pcNew => 'Nouveau concours blanc';
+
+  @override
+  String get pcEmptyTitle => 'Aucun concours blanc';
+
+  @override
+  String get pcEmptyText =>
+      'Plusieurs épreuves à coefficient, une moyenne sur 20, un classement et l\'admissibilité simulée.';
+
+  @override
+  String get pcPublished => 'Résultats publiés';
+
+  @override
+  String get pcNotPublished => 'Non publiés';
+
+  @override
+  String pcPapers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count épreuves',
+      one: '1 épreuve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcCandidates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidats',
+      one: '1 candidat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pcTitleLabel => 'Titre';
+
+  @override
+  String get pcTitleHint => 'Ex. Concours blanc ENSP n°1';
+
+  @override
+  String get pcSessions => 'Sessions';
+
+  @override
+  String pcPaperN(int n) {
+    return 'Épreuve $n';
+  }
+
+  @override
+  String get pcCoefficient => 'Coefficient';
+
+  @override
+  String get pcHow => 'Passée';
+
+  @override
+  String pcOnPaper(String max) {
+    return 'Copie sur $max';
+  }
+
+  @override
+  String pcOnline(String title) {
+    return 'En ligne : $title';
+  }
+
+  @override
+  String get pcRemovePaper => 'Retirer l\'épreuve';
+
+  @override
+  String get pcAddPaper => 'Ajouter une épreuve';
+
+  @override
+  String get pcRules => 'Admissibilité (facultatif)';
+
+  @override
+  String get pcPlacesLabel => 'Nombre de places';
+
+  @override
+  String get pcPassMark => 'Seuil d\'admissibilité (sur 20)';
+
+  @override
+  String get pcEliminatory => 'Note éliminatoire (sur 20)';
+
+  @override
+  String get pcNeedTitle => 'Donnez un titre au concours blanc.';
+
+  @override
+  String get pcNeedSession => 'Choisissez au moins une session.';
+
+  @override
+  String get pcNeedSubject => 'Choisissez la matière de chaque épreuve.';
+
+  @override
+  String get pcCreate => 'Créer le concours blanc';
+
+  @override
+  String get pcCreated => 'Concours blanc créé.';
+
+  @override
+  String pcPassMeta(String mark) {
+    return 'seuil $mark/20';
+  }
+
+  @override
+  String pcElimMeta(String mark) {
+    return 'éliminatoire sous $mark/20';
+  }
+
+  @override
+  String get pcNoRules => 'Sans limite de places ni seuil';
+
+  @override
+  String pcKpiRanked(int ranked, int total) {
+    return '$ranked classés sur $total';
+  }
+
+  @override
+  String pcKpiAdmissible(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count admissibles',
+      one: '1 admissible',
+      zero: 'Aucun admissible',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcKpiBar(String mark) {
+    return 'Barre d\'admissibilité : $mark/20';
+  }
+
+  @override
+  String get pcPapersTitle => 'Épreuves';
+
+  @override
+  String pcCoef(String coef) {
+    return 'coef. $coef';
+  }
+
+  @override
+  String pcAverage(String mark) {
+    return 'moyenne $mark/20';
+  }
+
+  @override
+  String get pcEnterMarks => 'Notes';
+
+  @override
+  String get pcRanking => 'Classement';
+
+  @override
+  String get pcNoCandidate =>
+      'Aucun candidat dans les sessions du concours blanc.';
+
+  @override
+  String pcPartial(String mark) {
+    return '$mark (partielle)';
+  }
+
+  @override
+  String get pcAbs => 'abs.';
+
+  @override
+  String get pcAdmissible => 'Admissible';
+
+  @override
+  String get pcNotAdmissible => 'Non admissible';
+
+  @override
+  String get pcEliminated => 'Éliminé';
+
+  @override
+  String get pcStatusAbsent => 'Absent (éliminé)';
+
+  @override
+  String get pcStatusPending => 'Copie attendue';
+
+  @override
+  String get pcPublish => 'Publier les résultats';
+
+  @override
+  String get pcPublishConfirm =>
+      'Les candidats et leurs parents voient les notes, la moyenne, le rang et l\'admissibilité. Ils en sont prévenus.';
+
+  @override
+  String get pcPublishedDone => 'Résultats publiés.';
+
+  @override
+  String get pcDelete => 'Supprimer le concours blanc';
+
+  @override
+  String get pcDeleteConfirm =>
+      'Les épreuves et les notes saisies disparaissent ; les examens blancs en ligne restent.';
+
+  @override
+  String pcMarksTitle(String subject) {
+    return 'Notes · $subject';
+  }
+
+  @override
+  String pcMarksHint(String max) {
+    return 'Note de chaque copie sur $max ; vide = effacée.';
+  }
+
+  @override
+  String get pcMarksOnlineHint =>
+      'Épreuve en ligne : une note saisie remplace la copie en ligne ; vide = la copie en ligne compte.';
+
+  @override
+  String get pcAbsent => 'Absent';
+
+  @override
+  String get pcSaveMarks => 'Enregistrer les notes';
+
+  @override
+  String get pcMarksSaved => 'Notes enregistrées.';
+
+  @override
+  String get pcWaiting => 'Résultats à venir';
+
+  @override
+  String get pcNoResult => 'Pas de résultat';
+
+  @override
+  String pcMyAverage(String mark) {
+    return 'Moyenne $mark/20';
+  }
+
+  @override
+  String pcMyRank(int rank, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rank,
+      locale: localeName,
+      other: '${rank}e sur $total',
+      one: '1er sur $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcMyBar(String mark) {
+    return 'barre $mark/20';
+  }
 }

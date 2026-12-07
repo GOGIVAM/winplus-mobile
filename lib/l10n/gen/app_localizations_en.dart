@@ -13697,4 +13697,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prepCoach => 'Prepare with the Exam Coach';
+
+  @override
+  String get pcTitle => 'Mock competitive exams';
+
+  @override
+  String get pcNew => 'New mock competitive exam';
+
+  @override
+  String get pcEmptyTitle => 'No mock competitive exam';
+
+  @override
+  String get pcEmptyText =>
+      'Several weighted papers, an average out of 20, a ranking and simulated eligibility.';
+
+  @override
+  String get pcPublished => 'Results published';
+
+  @override
+  String get pcNotPublished => 'Not published';
+
+  @override
+  String pcPapers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count papers',
+      one: '1 paper',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcCandidates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidates',
+      one: '1 candidate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pcTitleLabel => 'Title';
+
+  @override
+  String get pcTitleHint => 'E.g. ENSP mock exam no. 1';
+
+  @override
+  String get pcSessions => 'Sessions';
+
+  @override
+  String pcPaperN(int n) {
+    return 'Paper $n';
+  }
+
+  @override
+  String get pcCoefficient => 'Coefficient';
+
+  @override
+  String get pcHow => 'Taken';
+
+  @override
+  String pcOnPaper(String max) {
+    return 'Paper out of $max';
+  }
+
+  @override
+  String pcOnline(String title) {
+    return 'Online: $title';
+  }
+
+  @override
+  String get pcRemovePaper => 'Remove the paper';
+
+  @override
+  String get pcAddPaper => 'Add a paper';
+
+  @override
+  String get pcRules => 'Eligibility (optional)';
+
+  @override
+  String get pcPlacesLabel => 'Number of places';
+
+  @override
+  String get pcPassMark => 'Eligibility threshold (out of 20)';
+
+  @override
+  String get pcEliminatory => 'Eliminatory mark (out of 20)';
+
+  @override
+  String get pcNeedTitle => 'Give the mock competitive exam a title.';
+
+  @override
+  String get pcNeedSession => 'Choose at least one session.';
+
+  @override
+  String get pcNeedSubject => 'Choose the subject of each paper.';
+
+  @override
+  String get pcCreate => 'Create the mock competitive exam';
+
+  @override
+  String get pcCreated => 'Mock competitive exam created.';
+
+  @override
+  String pcPassMeta(String mark) {
+    return 'threshold $mark/20';
+  }
+
+  @override
+  String pcElimMeta(String mark) {
+    return 'eliminatory below $mark/20';
+  }
+
+  @override
+  String get pcNoRules => 'No place limit or threshold';
+
+  @override
+  String pcKpiRanked(int ranked, int total) {
+    return '$ranked ranked out of $total';
+  }
+
+  @override
+  String pcKpiAdmissible(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eligible',
+      one: '1 eligible',
+      zero: 'No eligible candidate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcKpiBar(String mark) {
+    return 'Eligibility bar: $mark/20';
+  }
+
+  @override
+  String get pcPapersTitle => 'Papers';
+
+  @override
+  String pcCoef(String coef) {
+    return 'coef. $coef';
+  }
+
+  @override
+  String pcAverage(String mark) {
+    return 'average $mark/20';
+  }
+
+  @override
+  String get pcEnterMarks => 'Marks';
+
+  @override
+  String get pcRanking => 'Ranking';
+
+  @override
+  String get pcNoCandidate =>
+      'No candidate in the sessions of the mock competitive exam.';
+
+  @override
+  String pcPartial(String mark) {
+    return '$mark (partial)';
+  }
+
+  @override
+  String get pcAbs => 'abs.';
+
+  @override
+  String get pcAdmissible => 'Eligible';
+
+  @override
+  String get pcNotAdmissible => 'Not eligible';
+
+  @override
+  String get pcEliminated => 'Eliminated';
+
+  @override
+  String get pcStatusAbsent => 'Absent (eliminated)';
+
+  @override
+  String get pcStatusPending => 'Script awaited';
+
+  @override
+  String get pcPublish => 'Publish the results';
+
+  @override
+  String get pcPublishConfirm =>
+      'Candidates and their parents see the marks, average, rank and eligibility. They are notified.';
+
+  @override
+  String get pcPublishedDone => 'Results published.';
+
+  @override
+  String get pcDelete => 'Delete the mock competitive exam';
+
+  @override
+  String get pcDeleteConfirm =>
+      'The papers and entered marks are removed; online mock exams remain.';
+
+  @override
+  String pcMarksTitle(String subject) {
+    return 'Marks · $subject';
+  }
+
+  @override
+  String pcMarksHint(String max) {
+    return 'Mark of each script out of $max; empty = cleared.';
+  }
+
+  @override
+  String get pcMarksOnlineHint =>
+      'Online paper: an entered mark replaces the online script; empty = the online script counts.';
+
+  @override
+  String get pcAbsent => 'Absent';
+
+  @override
+  String get pcSaveMarks => 'Save the marks';
+
+  @override
+  String get pcMarksSaved => 'Marks saved.';
+
+  @override
+  String get pcWaiting => 'Results to come';
+
+  @override
+  String get pcNoResult => 'No result';
+
+  @override
+  String pcMyAverage(String mark) {
+    return 'Average $mark/20';
+  }
+
+  @override
+  String pcMyRank(int rank, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rank,
+      locale: localeName,
+      other: 'Rank $rank of $total',
+      one: 'Rank 1 of $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pcMyBar(String mark) {
+    return 'bar $mark/20';
+  }
 }

@@ -23115,6 +23115,384 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Préparer avec le Coach d\'examen'**
   String get prepCoach;
+
+  /// No description provided for @pcTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Concours blancs'**
+  String get pcTitle;
+
+  /// No description provided for @pcNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau concours blanc'**
+  String get pcNew;
+
+  /// No description provided for @pcEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun concours blanc'**
+  String get pcEmptyTitle;
+
+  /// No description provided for @pcEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plusieurs épreuves à coefficient, une moyenne sur 20, un classement et l\'admissibilité simulée.'**
+  String get pcEmptyText;
+
+  /// No description provided for @pcPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats publiés'**
+  String get pcPublished;
+
+  /// No description provided for @pcNotPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non publiés'**
+  String get pcNotPublished;
+
+  /// No description provided for @pcPapers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 épreuve} other{{count} épreuves}}'**
+  String pcPapers(int count);
+
+  /// No description provided for @pcCandidates.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 candidat} other{{count} candidats}}'**
+  String pcCandidates(int count);
+
+  /// No description provided for @pcPlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}}'**
+  String pcPlaces(int count);
+
+  /// No description provided for @pcTitleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get pcTitleLabel;
+
+  /// No description provided for @pcTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Concours blanc ENSP n°1'**
+  String get pcTitleHint;
+
+  /// No description provided for @pcSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sessions'**
+  String get pcSessions;
+
+  /// No description provided for @pcPaperN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épreuve {n}'**
+  String pcPaperN(int n);
+
+  /// No description provided for @pcCoefficient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient'**
+  String get pcCoefficient;
+
+  /// No description provided for @pcHow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passée'**
+  String get pcHow;
+
+  /// No description provided for @pcOnPaper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie sur {max}'**
+  String pcOnPaper(String max);
+
+  /// No description provided for @pcOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne : {title}'**
+  String pcOnline(String title);
+
+  /// No description provided for @pcRemovePaper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'épreuve'**
+  String get pcRemovePaper;
+
+  /// No description provided for @pcAddPaper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une épreuve'**
+  String get pcAddPaper;
+
+  /// No description provided for @pcRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admissibilité (facultatif)'**
+  String get pcRules;
+
+  /// No description provided for @pcPlacesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de places'**
+  String get pcPlacesLabel;
+
+  /// No description provided for @pcPassMark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuil d\'admissibilité (sur 20)'**
+  String get pcPassMark;
+
+  /// No description provided for @pcEliminatory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note éliminatoire (sur 20)'**
+  String get pcEliminatory;
+
+  /// No description provided for @pcNeedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un titre au concours blanc.'**
+  String get pcNeedTitle;
+
+  /// No description provided for @pcNeedSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins une session.'**
+  String get pcNeedSession;
+
+  /// No description provided for @pcNeedSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la matière de chaque épreuve.'**
+  String get pcNeedSubject;
+
+  /// No description provided for @pcCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le concours blanc'**
+  String get pcCreate;
+
+  /// No description provided for @pcCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Concours blanc créé.'**
+  String get pcCreated;
+
+  /// No description provided for @pcPassMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'seuil {mark}/20'**
+  String pcPassMeta(String mark);
+
+  /// No description provided for @pcElimMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'éliminatoire sous {mark}/20'**
+  String pcElimMeta(String mark);
+
+  /// No description provided for @pcNoRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans limite de places ni seuil'**
+  String get pcNoRules;
+
+  /// No description provided for @pcKpiRanked.
+  ///
+  /// In fr, this message translates to:
+  /// **'{ranked} classés sur {total}'**
+  String pcKpiRanked(int ranked, int total);
+
+  /// No description provided for @pcKpiAdmissible.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun admissible} =1{1 admissible} other{{count} admissibles}}'**
+  String pcKpiAdmissible(int count);
+
+  /// No description provided for @pcKpiBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Barre d\'admissibilité : {mark}/20'**
+  String pcKpiBar(String mark);
+
+  /// No description provided for @pcPapersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épreuves'**
+  String get pcPapersTitle;
+
+  /// No description provided for @pcCoef.
+  ///
+  /// In fr, this message translates to:
+  /// **'coef. {coef}'**
+  String pcCoef(String coef);
+
+  /// No description provided for @pcAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'moyenne {mark}/20'**
+  String pcAverage(String mark);
+
+  /// No description provided for @pcEnterMarks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get pcEnterMarks;
+
+  /// No description provided for @pcRanking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classement'**
+  String get pcRanking;
+
+  /// No description provided for @pcNoCandidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun candidat dans les sessions du concours blanc.'**
+  String get pcNoCandidate;
+
+  /// No description provided for @pcPartial.
+  ///
+  /// In fr, this message translates to:
+  /// **'{mark} (partielle)'**
+  String pcPartial(String mark);
+
+  /// No description provided for @pcAbs.
+  ///
+  /// In fr, this message translates to:
+  /// **'abs.'**
+  String get pcAbs;
+
+  /// No description provided for @pcAdmissible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admissible'**
+  String get pcAdmissible;
+
+  /// No description provided for @pcNotAdmissible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non admissible'**
+  String get pcNotAdmissible;
+
+  /// No description provided for @pcEliminated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éliminé'**
+  String get pcEliminated;
+
+  /// No description provided for @pcStatusAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent (éliminé)'**
+  String get pcStatusAbsent;
+
+  /// No description provided for @pcStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie attendue'**
+  String get pcStatusPending;
+
+  /// No description provided for @pcPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier les résultats'**
+  String get pcPublish;
+
+  /// No description provided for @pcPublishConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les candidats et leurs parents voient les notes, la moyenne, le rang et l\'admissibilité. Ils en sont prévenus.'**
+  String get pcPublishConfirm;
+
+  /// No description provided for @pcPublishedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats publiés.'**
+  String get pcPublishedDone;
+
+  /// No description provided for @pcDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le concours blanc'**
+  String get pcDelete;
+
+  /// No description provided for @pcDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les épreuves et les notes saisies disparaissent ; les examens blancs en ligne restent.'**
+  String get pcDeleteConfirm;
+
+  /// No description provided for @pcMarksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes · {subject}'**
+  String pcMarksTitle(String subject);
+
+  /// No description provided for @pcMarksHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note de chaque copie sur {max} ; vide = effacée.'**
+  String pcMarksHint(String max);
+
+  /// No description provided for @pcMarksOnlineHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épreuve en ligne : une note saisie remplace la copie en ligne ; vide = la copie en ligne compte.'**
+  String get pcMarksOnlineHint;
+
+  /// No description provided for @pcAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get pcAbsent;
+
+  /// No description provided for @pcSaveMarks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les notes'**
+  String get pcSaveMarks;
+
+  /// No description provided for @pcMarksSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes enregistrées.'**
+  String get pcMarksSaved;
+
+  /// No description provided for @pcWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats à venir'**
+  String get pcWaiting;
+
+  /// No description provided for @pcNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de résultat'**
+  String get pcNoResult;
+
+  /// No description provided for @pcMyAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne {mark}/20'**
+  String pcMyAverage(String mark);
+
+  /// No description provided for @pcMyRank.
+  ///
+  /// In fr, this message translates to:
+  /// **'{rank, plural, =1{1er sur {total}} other{{rank}e sur {total}}}'**
+  String pcMyRank(int rank, int total);
+
+  /// No description provided for @pcMyBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'barre {mark}/20'**
+  String pcMyBar(String mark);
 }
 
 class _AppLocalizationsDelegate

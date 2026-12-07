@@ -12,6 +12,7 @@ import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
 import 'quiz_screen.dart';
+import '../shared/my_prepa_contests_card.dart';
 
 /// Lot 1 : note d'un devoir ramenée sur 20 (barème du professeur, 20 par
 /// défaut), au format commun : « 12,5 ».
@@ -166,6 +167,8 @@ class _MyHomeworkScreenState extends State<MyHomeworkScreen> {
           _Section(l.hwSectionSchool),
           for (final h in school) _schoolCard(l, h),
         ],
+        // Lot 3 étape 10 : concours blancs de prépa ; rien sans concours.
+        const MyPrepaContestsCard(),
       ]),
     );
   }
