@@ -16,7 +16,11 @@ import '../widgets/win_screen.dart';
 /// GET/POST/PUT/DELETE /exam-coach — remplace le plan 100% simulé
 /// (WinData.examCoachPlan) affiché jusqu'ici.
 class ExamCoachScreen extends StatefulWidget {
-  const ExamCoachScreen({super.key});
+  /// Examen et date de départ du formulaire (session de prépa du candidat,
+  /// lot 3 étape 9) ; ignorés s'ils ne sont pas proposés ou déjà passés.
+  final String? initialExamType;
+  final DateTime? initialExamDate;
+  const ExamCoachScreen({super.key, this.initialExamType, this.initialExamDate});
   @override
   State<ExamCoachScreen> createState() => _ExamCoachScreenState();
 }
@@ -24,11 +28,14 @@ class ExamCoachScreen extends StatefulWidget {
 /// Codes d'examen envoyés au serveur, affichés tels quels (BEPC, BAC_C…).
 const _examTypes = <String>[
   'BEPC',
+  'GCE_O',
+  'PROBATOIRE',
   'BAC_C',
   'BAC_D',
   'BAC_A',
   'BAC_TI',
   'BAC_G',
+  'GCE_A',
   'ENSP',
   'UY_L1',
   'CONCOURS',
@@ -47,6 +54,18 @@ class _ExamCoachScreenState extends State<ExamCoachScreen> {
   double _hoursPerDay = 2;
 
   bool _loadStarted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final type = widget.initialExamType?.trim().toUpperCase();
+    if (type != null && _examTypes.contains(type)) _examType = type;
+    final d = widget.initialExamDate;
+    final now = DateTime.now();
+    if (d != null && !d.isBefore(DateTime(now.year, now.month, now.day))) {
+      _examDate = DateTime(d.year, d.month, d.day);
+    }
+  }
 
   /// Le plan n'est demandé qu'avec le droit Exam Coach : sans lui l'écran est
   /// verrouillé et le serveur répondrait 403. Relu quand l'abonnement arrive.

@@ -1,4 +1,5 @@
 import 'api_client.dart';
+import 'session_exam.dart';
 
 /// Groupes d'étude collaboratifs (voir StudyGroupsController.cs côté
 /// backend : GET/POST /api/study-groups, mêmes endpoints que le web
@@ -17,6 +18,9 @@ class ApiStudyGroup {
   final DateTime createdAt;
   final DateTime? lastActivityAt;
 
+  /// Examen visé quand le groupe est une session de prépa (lot 3 étape 9).
+  final SessionExam? exam;
+
   const ApiStudyGroup({
     required this.id,
     required this.name,
@@ -28,6 +32,7 @@ class ApiStudyGroup {
     required this.memberCount,
     required this.createdAt,
     this.lastActivityAt,
+    this.exam,
   });
 
   factory ApiStudyGroup.fromJson(Map<String, dynamic> j) => ApiStudyGroup(
@@ -41,6 +46,7 @@ class ApiStudyGroup {
         memberCount: j['memberCount'] as int? ?? 0,
         createdAt: DateTime.tryParse(j['createdAt'] as String? ?? '') ?? DateTime.now(),
         lastActivityAt: DateTime.tryParse(j['lastActivityAt'] as String? ?? ''),
+        exam: SessionExam.fromJson(j['exam']),
       );
 }
 

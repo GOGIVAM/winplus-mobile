@@ -30,15 +30,27 @@ import 'institution_profile_screen.dart';
 import '../services/institution_profile_service.dart';
 import 'getting_started_card.dart';
 import 'institution_analytics_view.dart';
+import 'session_exam_screen.dart';
 
 class _GroupRow extends StatelessWidget {
   final ApiGroup g;
   final VoidCallback? onTap;
   final bool showActions;
-  const _GroupRow({required this.g, this.onTap, this.showActions = false});
+
+  /// Mode prépa (lot 3 étape 9) : la ligne montre l'examen visé et son compte
+  /// à rebours, compte des candidats, et propose de modifier l'examen.
+  final bool prepa;
+  final VoidCallback? onChanged;
+  const _GroupRow(
+      {required this.g,
+      this.onTap,
+      this.showActions = false,
+      this.prepa = false,
+      this.onChanged});
   @override
   Widget build(BuildContext context) {
     final s = WinTheme.of(context);
+    final l = context.l10n;
     return WinCard(
       onTap: showActions ? null : onTap,
       padding: const EdgeInsets.all(14),
@@ -61,9 +73,15 @@ class _GroupRow extends StatelessWidget {
                 Text(g.name, style: WinType.titleM(s.onStrong)),
                 const SizedBox(height: 2),
                 Text(ClassLevels.label(g.level), style: WinType.labelM(s.onMuted)),
+                if (prepa) ...[
+                  const SizedBox(height: 2),
+                  Text(sessionExamLine(l, g.exam),
+                      style: WinType.labelM(g.exam == null ? s.onFaint : s.primary)),
+                ],
               ])),
           const SizedBox(width: 10),
-          Text(context.l10n.instDashStudentsCount(g.memberCount), style: WinType.labelM(s.onFaint)),
+          Text(prepa ? l.prepCandidates(g.memberCount) : l.instDashStudentsCount(g.memberCount),
+              style: WinType.labelM(s.onFaint)),
         ]),
         if (showActions) ...[
           const SizedBox(height: 12),
@@ -89,6 +107,18 @@ class _GroupRow extends StatelessWidget {
               onTap: () => _showAssignSheet(context, g),
             )),
           ]),
+          if (prepa) ...[
+            const SizedBox(height: 8),
+            WinButton(l.prepExamTarget,
+                small: true,
+                block: true,
+                variant: WinButtonVariant.ghost,
+                icon: PhosphorIconsRegular.calendarCheck, onTap: () async {
+              final saved = await Navigator.push<bool>(context,
+                  WinPageRoute(builder: (_) => SessionExamScreen(group: g)));
+              if (saved == true) onChanged?.call();
+            }),
+          ],
         ],
       ]),
     );
@@ -398,9 +428,14 @@ class _InstitutionGroupsTabState extends State<InstitutionGroupsTab> {
   }
 
   bool _failed = false;
+  bool _prepa = false;
 
   Future<void> _load() async {
     if (_failed) setState(() => _failed = false);
+    // Mode de l'établissement : en prépa, examen visé par session (lot 3).
+    InstitutionProfileService.instance.onboardingStatus().then((o) {
+      if (mounted && (o.mode == 'prepa') != _prepa) setState(() => _prepa = o.mode == 'prepa');
+    }).catchError((_) {});
     try {
       final groups = await InstitutionService.instance.getGroups();
       if (mounted) setState(() => _groups = groups);
@@ -433,7 +468,11 @@ class _InstitutionGroupsTabState extends State<InstitutionGroupsTab> {
                         itemCount: _shown.length,
                         separatorBuilder: (_, __) => const SizedBox(height: 10),
                         itemBuilder: (_, i) =>
-                            _GroupRow(g: _shown[i], showActions: true),
+                            _GroupRow(
+                                g: _shown[i],
+                                showActions: true,
+                                prepa: _prepa,
+                                onChanged: _load),
                       ),
                       const SizedBox(height: 14),
                       WinButton(context.l10n.studentGroupsCreate,

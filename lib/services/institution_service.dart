@@ -1,4 +1,8 @@
+import 'package:dio/dio.dart';
+
+import '../l10n/l10n.dart';
 import 'api_client.dart';
+import 'session_exam.dart';
 
 class ApiInstitutionStudent {
   final int id;
@@ -107,6 +111,8 @@ class ApiGroup {
 
   /// Enseignants affectés (emploi du temps, cahier de textes).
   final List<ApiGroupTeacher> teachers;
+  /// Examen visé (mode prépa, lot 3 étape 9) ; null = aucun.
+  final SessionExam? exam;
   const ApiGroup({
     required this.id,
     required this.name,
@@ -114,6 +120,7 @@ class ApiGroup {
     this.memberCount = 0,
     required this.level,
     this.teachers = const [],
+    this.exam,
   });
 
   factory ApiGroup.fromJson(Map<String, dynamic> j) => ApiGroup(
@@ -126,7 +133,17 @@ class ApiGroup {
             .whereType<Map<String, dynamic>>()
             .map(ApiGroupTeacher.fromJson)
             .toList(),
+        exam: SessionExam.fromJson(j['exam']),
       );
+}
+
+/// Refus lisible du serveur pour l'examen d'une session (examen inconnu,
+/// date absente ou aberrante, concours introuvable).
+class SessionExamException implements Exception {
+  final String message;
+  const SessionExamException(this.message);
+  @override
+  String toString() => message;
 }
 
 class ApiGroupMember {
@@ -408,6 +425,31 @@ class InstitutionService {
       return id is num ? id.toInt() : 0;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Examen visé par une session (PUT /institution/groups/{id}/exam) ; tout
+  /// à null retire l'examen. Un concours du calendrier sans date prend la
+  /// sienne. Renvoie l'examen enregistré (null = retiré).
+  Future<SessionExam?> setGroupExam(int groupId,
+      {String? examType, DateTime? examDate, int? concoursEventId}) async {
+    String? day(DateTime? d) => d == null
+        ? null
+        : '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    try {
+      final res = await _api.dio.put('/institution/groups/$groupId/exam', data: {
+        'examType': examType,
+        'examDate': day(examDate),
+        'concoursEventId': concoursEventId,
+      });
+      final body = res.data;
+      return SessionExam.fromJson(body is Map ? body['exam'] : null);
+    } on DioException catch (e) {
+      final body = e.response?.data;
+      final text = body is Map ? (body['error'] ?? body['message']) : null;
+      throw SessionExamException(text is String && text.trim().isNotEmpty
+          ? text.trim()
+          : L10n.current.commonLoadError);
     }
   }
 

@@ -540,11 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-    int failures,
-    String exam,
-    String course,
-    String points,
-  ) {
+      int failures, String exam, String course, String points) {
     return 'I failed the exam \"$exam\" of the course \"$course\" $failures times. The points I struggle with:\n$points\nSuggest a short revision plan: the lessons to review, study tips and a few exercises to fill these gaps.';
   }
 
@@ -2787,10 +2783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-    Object sections,
-    Object lessons,
-    Object duration,
-  ) {
+      Object sections, Object lessons, Object duration) {
     return '$sections sections · $lessons lessons · $duration';
   }
 
@@ -5759,14 +5752,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherProfilePartialRefund => 'After that, share refunded';
 
   @override
-  String teacherProfilePolicyBounds(
-    Object fullMin,
-    Object fullMax,
-    Object partialMin,
-    Object partialMax,
-    Object noMin,
-    Object noMax,
-  ) {
+  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
+      Object partialMin, Object partialMax, Object noMin, Object noMax) {
     return 'Limits set by WinPlus: full refund between $fullMin h and $fullMax h before, refunded share from $partialMin to $partialMax%, no refund below $noMin to $noMax h.';
   }
 
@@ -5792,11 +5779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-    Object rate,
-    Object low,
-    Object high,
-    Object explanation,
-  ) {
+      Object rate, Object low, Object high, Object explanation) {
     return '$rate XAF/h suggested ($low-$high). $explanation';
   }
 
@@ -8372,11 +8355,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-    String amount,
-    String operator,
-    String phone,
-    String date,
-  ) {
+      String amount, String operator, String phone, String date) {
     return '$amount sent to $operator $phone$date.';
   }
 
@@ -8395,10 +8374,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-    String amount,
-    String operator,
-    String phone,
-  ) {
+      String amount, String operator, String phone) {
     return '$amount to $operator $phone. The transfer continues even if you leave the app; you\'ll be notified of the outcome.';
   }
 
@@ -10073,11 +10049,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-    String subject,
-    String level,
-    String topic,
-    int words,
-  ) {
+      String subject, String level, String topic, int words) {
     return 'Write a summary to listen to in $subject, level $level. Chapter or topic: $topic. Length: about $words words. The text will be read aloud: short sentences, no headings, no lists, no symbols, and formulas spoken in words.';
   }
 
@@ -12316,9 +12288,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-    Object lessons,
-    Object sections,
-  ) {
+      Object lessons, Object sections) {
     return '$sections sections · $lessons lessons';
   }
 
@@ -13671,4 +13641,60 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lbkDeleteText =>
       'It disappears from the students\' and parents\' logbook.';
+
+  @override
+  String get prepExamTarget => 'Target exam';
+
+  @override
+  String get prepExamNone => 'No exam';
+
+  @override
+  String get prepConcours => 'Exam from the calendar';
+
+  @override
+  String get prepConcoursEmpty =>
+      'No upcoming exam in the calendar: enter the date.';
+
+  @override
+  String get prepExamDate => 'Exam date';
+
+  @override
+  String get prepChooseDate => 'Choose the date';
+
+  @override
+  String get prepNeedDate => 'Enter the exam date.';
+
+  @override
+  String get prepSave => 'Save';
+
+  @override
+  String get prepSaved => 'Target exam saved.';
+
+  @override
+  String get prepNoExam => 'Exam to be set';
+
+  @override
+  String prepDaysLeft(int count) {
+    return 'D-$count';
+  }
+
+  @override
+  String get prepExamToday => 'Exam day';
+
+  @override
+  String get prepExamPast => 'Exam over';
+
+  @override
+  String prepCandidates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidates',
+      one: '1 candidate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prepCoach => 'Prepare with the Exam Coach';
 }

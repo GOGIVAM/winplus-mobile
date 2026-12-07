@@ -9,6 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_subject_picker.dart';
+import '../institution/session_exam_screen.dart';
+import 'exam_coach_screen.dart';
+import '../services/session_exam.dart';
+import '../theme/win_motion.dart';
 
 /// Module 24 (lot 8, rattrapage 16.3) : groupes d'étude réels
 /// (StudyGroupsController.cs, mêmes endpoints que le web
@@ -185,6 +189,7 @@ class _GroupCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(group.description!, style: WinType.labelM(s.onMuted)),
         ],
+        if (group.exam != null) _examBlock(context, group.exam!),
         const SizedBox(height: 10),
         Row(children: [
           WinButton(context.l10n.studentHomeSee, small: true, variant: WinButtonVariant.outline, onTap: onTap),
@@ -194,6 +199,36 @@ class _GroupCard extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// Examen de la session de prépa (lot 3 étape 9) : nom, compte à rebours et
+/// Coach d'examen ouvert sur cet examen et cette date.
+Widget _examBlock(BuildContext context, SessionExam e) {
+  final s = WinTheme.of(context);
+  final l = context.l10n;
+  final countdown = sessionExamCountdown(l, e);
+  return Padding(
+    padding: const EdgeInsets.only(top: 10),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Icon(PhosphorIconsRegular.calendarCheck, size: 18, color: s.primary),
+        const SizedBox(width: 8),
+        Expanded(child: Text(e.title, style: WinType.labelM(s.onStrong))),
+        if (countdown.isNotEmpty) WinBadge(countdown, color: BadgeColor.teal),
+      ]),
+      const SizedBox(height: 8),
+      WinButton(l.prepCoach,
+          small: true,
+          block: true,
+          icon: PhosphorIconsRegular.target,
+          onTap: () => Navigator.push(
+              context,
+              WinPageRoute(
+                  builder: (_) => ExamCoachScreen(
+                      initialExamType: e.type,
+                      initialExamDate: e.day)))),
+    ]),
+  );
 }
 
 class _CreateGroupSheet extends StatefulWidget {

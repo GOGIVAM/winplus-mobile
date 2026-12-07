@@ -4016,5 +4016,22 @@
   "lbkForDay": "due {day}",
   "@lbkForDay": {"placeholders": {"day": {"type": "String"}}},
   "lbkDeleteTitle": "Delete this lesson?",
-  "lbkDeleteText": "It disappears from the students' and parents' logbook."
+  "lbkDeleteText": "It disappears from the students' and parents' logbook.",
+  "prepExamTarget": "Target exam",
+  "prepExamNone": "No exam",
+  "prepConcours": "Exam from the calendar",
+  "prepConcoursEmpty": "No upcoming exam in the calendar: enter the date.",
+  "prepExamDate": "Exam date",
+  "prepChooseDate": "Choose the date",
+  "prepNeedDate": "Enter the exam date.",
+  "prepSave": "Save",
+  "prepSaved": "Target exam saved.",
+  "prepNoExam": "Exam to be set",
+  "prepDaysLeft": "D-{count}",
+  "@prepDaysLeft": {"placeholders": {"count": {"type": "int"}}},
+  "prepExamToday": "Exam day",
+  "prepExamPast": "Exam over",
+  "prepCandidates": "{count, plural, =1{1 candidate} other{{count} candidates}}",
+  "@prepCandidates": {"placeholders": {"count": {"type": "int"}}},
+  "prepCoach": "Prepare with the Exam Coach"
 }

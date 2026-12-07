@@ -171,7 +171,11 @@ class ExamCoachService {
 /// Libellé lisible d'un code d'examen du serveur (« BAC_C » → « Bac C ») ;
 /// un texte libre (saisi par un parent) est rendu tel quel.
 String examTypeLabel(String code) => switch (code.trim().toUpperCase()) {
+      'CEPD' => 'CEP / CEPD',
       'BEPC' => 'BEPC',
+      'GCE_O' => 'GCE O Level',
+      'GCE_A' => 'GCE A Level',
+      'ENSPT' => 'Concours ENSPT',
       'BAC_C' => 'Bac C',
       'BAC_D' => 'Bac D',
       'BAC_A' => 'Bac A',

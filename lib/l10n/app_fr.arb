@@ -6911,5 +6911,22 @@
   "lbkForDay": "pour le {day}",
   "@lbkForDay": {"placeholders": {"day": {"type": "String"}}},
   "lbkDeleteTitle": "Supprimer cette séance ?",
-  "lbkDeleteText": "Elle disparaît du cahier de textes des élèves et des parents."
+  "lbkDeleteText": "Elle disparaît du cahier de textes des élèves et des parents.",
+  "prepExamTarget": "Examen visé",
+  "prepExamNone": "Aucun examen",
+  "prepConcours": "Concours du calendrier",
+  "prepConcoursEmpty": "Aucun concours à venir dans le calendrier : indiquez la date.",
+  "prepExamDate": "Date de l'examen",
+  "prepChooseDate": "Choisir la date",
+  "prepNeedDate": "Indiquez la date de l'examen.",
+  "prepSave": "Enregistrer",
+  "prepSaved": "Examen visé enregistré.",
+  "prepNoExam": "Examen à préciser",
+  "prepDaysLeft": "J-{count}",
+  "@prepDaysLeft": {"placeholders": {"count": {"type": "int"}}},
+  "prepExamToday": "Jour de l'examen",
+  "prepExamPast": "Examen passé",
+  "prepCandidates": "{count, plural, =1{1 candidat} other{{count} candidats}}",
+  "@prepCandidates": {"placeholders": {"count": {"type": "int"}}},
+  "prepCoach": "Préparer avec le Coach d'examen"
 }
