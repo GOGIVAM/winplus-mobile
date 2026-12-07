@@ -14616,4 +14616,80 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rrPublicNote =>
       'Seuls les établissements vérifiés par WinPlus et les taux d\'au moins 5 candidats présents apparaissent.';
+
+  @override
+  String get invTitle => 'Codes d\'accès des élèves';
+
+  @override
+  String invSummary(int total, int joined) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total codes',
+      one: '1 code',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      joined,
+      locale: localeName,
+      other: '$joined utilisés',
+      one: '1 utilisé',
+      zero: 'aucun utilisé',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get invAllGroups => 'Toutes les classes';
+
+  @override
+  String get invJoined => 'Inscrit';
+
+  @override
+  String get invWaiting => 'En attente';
+
+  @override
+  String get invParentJoined => 'Parent relié';
+
+  @override
+  String get invCopy => 'Copier le code';
+
+  @override
+  String invCopied(String name) {
+    return 'Code de $name copié.';
+  }
+
+  @override
+  String get invShare => 'Partager la liste';
+
+  @override
+  String get invShareHeader => 'Codes d\'accès WinPlus';
+
+  @override
+  String get invRevoke => 'Retirer';
+
+  @override
+  String get invRevokeTitle => 'Retirer ce code ?';
+
+  @override
+  String invRevokeText(String name) {
+    return 'Le code de $name ne fonctionnera plus. Vous pourrez réimporter l\'élève pour en créer un nouveau.';
+  }
+
+  @override
+  String get invRevokeUsed =>
+      'L\'élève a déjà utilisé ce code : retirez-le plutôt de l\'annuaire.';
+
+  @override
+  String get invRevokeError => 'Le retrait n\'a pas abouti. Réessayez.';
+
+  @override
+  String get invEmptyTitle => 'Aucun code d\'accès';
+
+  @override
+  String get invEmptyText =>
+      'Importez des élèves sans compte (sur le site) pour leur créer un code.';
+
+  @override
+  String get invHowTo =>
+      'Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui.';
 }

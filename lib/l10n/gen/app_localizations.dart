@@ -24423,6 +24423,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Seuls les établissements vérifiés par WinPlus et les taux d\'au moins 5 candidats présents apparaissent.'**
   String get rrPublicNote;
+
+  /// No description provided for @invTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes d\'accès des élèves'**
+  String get invTitle;
+
+  /// No description provided for @invSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{total, plural, =1{1 code} other{{total} codes}}, {joined, plural, =0{aucun utilisé} =1{1 utilisé} other{{joined} utilisés}}'**
+  String invSummary(int total, int joined);
+
+  /// No description provided for @invAllGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les classes'**
+  String get invAllGroups;
+
+  /// No description provided for @invJoined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrit'**
+  String get invJoined;
+
+  /// No description provided for @invWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get invWaiting;
+
+  /// No description provided for @invParentJoined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parent relié'**
+  String get invParentJoined;
+
+  /// No description provided for @invCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le code'**
+  String get invCopy;
+
+  /// No description provided for @invCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de {name} copié.'**
+  String invCopied(String name);
+
+  /// No description provided for @invShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager la liste'**
+  String get invShare;
+
+  /// No description provided for @invShareHeader.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes d\'accès WinPlus'**
+  String get invShareHeader;
+
+  /// No description provided for @invRevoke.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get invRevoke;
+
+  /// No description provided for @invRevokeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce code ?'**
+  String get invRevokeTitle;
+
+  /// No description provided for @invRevokeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code de {name} ne fonctionnera plus. Vous pourrez réimporter l\'élève pour en créer un nouveau.'**
+  String invRevokeText(String name);
+
+  /// No description provided for @invRevokeUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'élève a déjà utilisé ce code : retirez-le plutôt de l\'annuaire.'**
+  String get invRevokeUsed;
+
+  /// No description provided for @invRevokeError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le retrait n\'a pas abouti. Réessayez.'**
+  String get invRevokeError;
+
+  /// No description provided for @invEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun code d\'accès'**
+  String get invEmptyTitle;
+
+  /// No description provided for @invEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importez des élèves sans compte (sur le site) pour leur créer un code.'**
+  String get invEmptyText;
+
+  /// No description provided for @invHowTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui.'**
+  String get invHowTo;
 }
 
 class _AppLocalizationsDelegate

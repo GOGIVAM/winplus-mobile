@@ -8,6 +8,7 @@ import '../widgets/win_widgets.dart';
 import '../l10n/l10n.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../widgets/win_screen.dart';
+import 'invite_codes_screen.dart';
 
 class StudentDirectoryScreen extends StatefulWidget {
   const StudentDirectoryScreen({super.key});
@@ -145,6 +146,15 @@ class _StudentDirectoryScreenState extends State<StudentDirectoryScreen> {
         ),
         title:
             Text(context.l10n.instDirTitle, style: WinType.headlineS(s.onStrong)),
+        actions: [
+          // Lot 5 (16d) : codes d'accès des élèves importés sans compte.
+          IconButton(
+            tooltip: context.l10n.invTitle,
+            icon: Icon(PhosphorIconsRegular.key, color: s.onStrong),
+            onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const InviteCodesScreen())),
+          ),
+        ],
       ),
       body: _failed
           ? WinErrorState(message: context.l10n.commonLoadError, onRetry: _load)

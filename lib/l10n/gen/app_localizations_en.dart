@@ -14503,4 +14503,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rrPublicNote =>
       'Only schools verified by WinPlus and rates based on at least 5 candidates who sat are shown.';
+
+  @override
+  String get invTitle => 'Student access codes';
+
+  @override
+  String invSummary(int total, int joined) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total codes',
+      one: '1 code',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      joined,
+      locale: localeName,
+      other: '$joined used',
+      one: '1 used',
+      zero: 'none used',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get invAllGroups => 'All classes';
+
+  @override
+  String get invJoined => 'Joined';
+
+  @override
+  String get invWaiting => 'Waiting';
+
+  @override
+  String get invParentJoined => 'Parent linked';
+
+  @override
+  String get invCopy => 'Copy the code';
+
+  @override
+  String invCopied(String name) {
+    return '$name\'s code copied.';
+  }
+
+  @override
+  String get invShare => 'Share the list';
+
+  @override
+  String get invShareHeader => 'WinPlus access codes';
+
+  @override
+  String get invRevoke => 'Remove';
+
+  @override
+  String get invRevokeTitle => 'Remove this code?';
+
+  @override
+  String invRevokeText(String name) {
+    return '$name\'s code will stop working. You can import the student again to create a new one.';
+  }
+
+  @override
+  String get invRevokeUsed =>
+      'The student has already used this code: remove them from the directory instead.';
+
+  @override
+  String get invRevokeError => 'The code could not be removed. Try again.';
+
+  @override
+  String get invEmptyTitle => 'No access code';
+
+  @override
+  String get invEmptyText =>
+      'Import students without an account (on the website) to create a code for them.';
+
+  @override
+  String get invHowTo =>
+      'Give each student their code: they create their WinPlus account, then enter it in “My network”. Their parent can enter the same code to be linked to them.';
 }
