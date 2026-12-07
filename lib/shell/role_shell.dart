@@ -52,6 +52,9 @@ import '../teacher/correction_queue_screen.dart';
 import '../shared/shop/cart_screen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../widgets/win_logo.dart';
+import '../institution/timetable_screen.dart';
+import '../shared/logbook_screens.dart';
+import '../shared/my_timetable_screen.dart';
 import '../services/messaging_service.dart';
 import '../widgets/win_widgets.dart';
 
@@ -519,6 +522,8 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               l.liveChildrenTitle: l.moreGroupChildren,
               l.concTitle: l.moreGroupChildren,
               l.bullMineTitle: l.moreGroupChildren,
+              l.ttbChildTitle: l.moreGroupChildren,
+              l.lbkTitle: l.moreGroupChildren,
               l.shellTabProfile: l.moreGroupAccount,
             }, entries: [
               MoreEntry(
@@ -539,6 +544,11 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               // Lot 7 : bulletins des enfants partagés par leur établissement.
               MoreEntry(l.bullMineTitle, PhosphorIconsRegular.scroll,
                   (_) => const MyBulletinsScreen()),
+              // Lot 5 (parité) : emploi du temps et cahier de textes des enfants.
+              MoreEntry(l.ttbChildTitle, PhosphorIconsRegular.calendarBlank,
+                  (_) => MyTimetableScreen(title: l.ttbChildTitle)),
+              MoreEntry(l.lbkTitle, PhosphorIconsRegular.notebook,
+                  (_) => const MyLogbookScreen()),
             ]),
           ],
         WinRole.teacher => [
@@ -557,6 +567,8 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               l.studentMyCoursesTitle: l.moreGroupTeach,
               l.shellTabCatalog: l.moreGroupTeach,
               l.libTitle: l.moreGroupTeach,
+              l.ttbTeacherTitle: l.moreGroupTeach,
+              l.lbkTitle: l.moreGroupTeach,
               l.dpTitle: l.moreGroupFollow,
               l.canTitle: l.moreGroupFollow,
               l.mobileHomeCorrections: l.moreGroupFollow,
@@ -584,6 +596,12 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
                       child: const TeacherSessionsTab())),
               MoreEntry(l.liveTitle, PhosphorIconsRegular.videoCamera,
                   (_) => const LiveClassesScreen()),
+              // Lot 5 (parité) : cours de la semaine et cahier de textes des
+              // classes d'établissement où il est affecté.
+              MoreEntry(l.ttbTeacherTitle, PhosphorIconsRegular.calendarBlank,
+                  (_) => MyTimetableScreen(title: l.ttbTeacherTitle)),
+              MoreEntry(l.lbkTitle, PhosphorIconsRegular.notebook,
+                  (_) => const TeacherLogbookScreen()),
               // Lot 7 : élèves de ses formations qui décrochent, à relancer.
               MoreEntry(l.dpTitle, PhosphorIconsRegular.warningCircle,
                   (_) => const DropoutAlertsScreen()),
@@ -639,6 +657,8 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               l.shellTabCatalog: l.moreGroupResources,
               l.liveTitle: l.moreGroupResources,
               l.teachTitle: l.moreGroupSchool,
+              l.ttbTitle: l.moreGroupSchool,
+              l.lbkTitle: l.moreGroupSchool,
               l.annTitle: l.moreGroupSchool,
               l.certVerifyTitle: l.moreGroupSchool,
               l.mobileHomeLicense: l.moreGroupSchool,
@@ -682,6 +702,11 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               // Lot 7 : annonces aux élèves et aux parents, comme le site.
               MoreEntry(l.annTitle, PhosphorIconsRegular.megaphone,
                   (_) => const InstitutionAnnouncementsScreen()),
+              // Lot 5 (parité) : emploi du temps et cahier de textes des classes.
+              MoreEntry(l.ttbTitle, PhosphorIconsRegular.calendarBlank,
+                  (_) => const InstitutionTimetableScreen()),
+              MoreEntry(l.lbkTitle, PhosphorIconsRegular.notebook,
+                  (_) => const InstitutionLogbookScreen()),
               // Lot 7 : vérifier un certificat présenté par un élève.
               MoreEntry(l.certVerifyTitle, PhosphorIconsRegular.sealCheck,
                   (_) => const VerifyCertificateScreen()),

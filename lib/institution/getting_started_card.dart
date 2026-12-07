@@ -1,3 +1,4 @@
+import 'timetable_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -87,6 +88,7 @@ class _InstitutionGettingStartedCardState
       'groups' => () => ShellNav.go(context, 1),
       'students' => () => push(const StudentDirectoryScreen()),
       'teachers' => () => push(const InstitutionTeachersScreen()),
+      'timetable' => () => push(const InstitutionTimetableScreen()),
       'homework' => () => push(const InstitutionHomeworkScreen()),
       'mockExams' => () => push(const MockExamsScreen()),
       'license' => () => push(const LicenseScreen()),

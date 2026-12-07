@@ -84,18 +84,36 @@ class ApiStudentDirectoryPage {
       {required this.students, required this.total, this.groupCount});
 }
 
+/// Enseignant affecté à une classe (champ teachers de GET /institution/groups).
+class ApiGroupTeacher {
+  final int id;
+  final String name;
+  const ApiGroupTeacher({required this.id, required this.name});
+
+  factory ApiGroupTeacher.fromJson(Map<String, dynamic> j) => ApiGroupTeacher(
+        id: (j['id'] as num?)?.toInt() ?? 0,
+        name: [j['firstName'], j['lastName']]
+            .where((x) => x != null && x.toString().trim().isNotEmpty)
+            .join(' '),
+      );
+}
+
 class ApiGroup {
   final int id;
   final String name;
   final String? description;
   final int memberCount;
   final String level;
+
+  /// Enseignants affectés (emploi du temps, cahier de textes).
+  final List<ApiGroupTeacher> teachers;
   const ApiGroup({
     required this.id,
     required this.name,
     this.description,
     this.memberCount = 0,
     required this.level,
+    this.teachers = const [],
   });
 
   factory ApiGroup.fromJson(Map<String, dynamic> j) => ApiGroup(
@@ -104,6 +122,10 @@ class ApiGroup {
         description: j['description'] as String?,
         memberCount: j['memberCount'] as int? ?? 0,
         level: j['level'] as String? ?? '',
+        teachers: (j['teachers'] is List ? j['teachers'] as List : const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ApiGroupTeacher.fromJson)
+            .toList(),
       );
 }
 

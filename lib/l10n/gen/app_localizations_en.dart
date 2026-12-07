@@ -540,7 +540,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points) {
+    int failures,
+    String exam,
+    String course,
+    String points,
+  ) {
     return 'I failed the exam \"$exam\" of the course \"$course\" $failures times. The points I struggle with:\n$points\nSuggest a short revision plan: the lessons to review, study tips and a few exercises to fill these gaps.';
   }
 
@@ -2783,7 +2787,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration) {
+    Object sections,
+    Object lessons,
+    Object duration,
+  ) {
     return '$sections sections · $lessons lessons · $duration';
   }
 
@@ -5752,8 +5759,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherProfilePartialRefund => 'After that, share refunded';
 
   @override
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax) {
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  ) {
     return 'Limits set by WinPlus: full refund between $fullMin h and $fullMax h before, refunded share from $partialMin to $partialMax%, no refund below $noMin to $noMax h.';
   }
 
@@ -5779,7 +5792,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation) {
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  ) {
     return '$rate XAF/h suggested ($low-$high). $explanation';
   }
 
@@ -8355,7 +8372,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date) {
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  ) {
     return '$amount sent to $operator $phone$date.';
   }
 
@@ -8374,7 +8395,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone) {
+    String amount,
+    String operator,
+    String phone,
+  ) {
     return '$amount to $operator $phone. The transfer continues even if you leave the app; you\'ll be notified of the outcome.';
   }
 
@@ -10049,7 +10073,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-      String subject, String level, String topic, int words) {
+    String subject,
+    String level,
+    String topic,
+    int words,
+  ) {
     return 'Write a summary to listen to in $subject, level $level. Chapter or topic: $topic. Length: about $words words. The text will be read aloud: short sentences, no headings, no lists, no symbols, and formulas spoken in words.';
   }
 
@@ -12288,7 +12316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections) {
+    Object lessons,
+    Object sections,
+  ) {
     return '$sections sections · $lessons lessons';
   }
 
@@ -13233,11 +13263,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get instStartTeachersPrepa => 'Invite your trainers';
 
   @override
-  String get instStartTimetable => 'Build the timetable (on the website)';
+  String get instStartTimetable => 'Build the timetable';
 
   @override
-  String get instStartTimetableTutoring =>
-      'Schedule the sessions (on the website)';
+  String get instStartTimetableTutoring => 'Schedule the sessions';
 
   @override
   String get instStartHomework => 'Give a first homework';
@@ -13477,4 +13506,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String parentSessionHomework(String text) {
     return 'To do: $text';
   }
+
+  @override
+  String get ttbTitle => 'Timetable';
+
+  @override
+  String get ttbMyTitle => 'My timetable';
+
+  @override
+  String get ttbChildTitle => 'Children\'s timetable';
+
+  @override
+  String get ttbTeacherTitle => 'My lessons this week';
+
+  @override
+  String get ttbNoClassTitle => 'No class yet';
+
+  @override
+  String get ttbNoClassText =>
+      'Create a class first: its timetable fills in here.';
+
+  @override
+  String get ttbEmptyTitle => 'Empty timetable';
+
+  @override
+  String get ttbEmptyText =>
+      'Add the week\'s lessons: students and the teacher get a reminder before each one.';
+
+  @override
+  String get ttbMineEmptyTitle => 'No lesson planned';
+
+  @override
+  String get ttbMineEmptyText =>
+      'The timetable shows here once your school has filled it in.';
+
+  @override
+  String get ttbAdd => 'Add a lesson';
+
+  @override
+  String get ttbEditTitle => 'Edit the lesson';
+
+  @override
+  String get ttbDay => 'Day';
+
+  @override
+  String get ttbStart => 'Start';
+
+  @override
+  String get ttbEnd => 'End';
+
+  @override
+  String get ttbSubject => 'Subject';
+
+  @override
+  String get ttbTeacher => 'Teacher';
+
+  @override
+  String get ttbNoTeacher => 'Not set';
+
+  @override
+  String get ttbRoom => 'Room (optional)';
+
+  @override
+  String ttbRoomOf(String room) {
+    return 'room $room';
+  }
+
+  @override
+  String get ttbNeedSubject => 'Choose the subject.';
+
+  @override
+  String get ttbBadTimes => 'The end time must come after the start time.';
+
+  @override
+  String get ttbSaved => 'Lesson saved.';
+
+  @override
+  String get ttbSaveError => 'Could not save.';
+
+  @override
+  String get ttbDeleteTitle => 'Remove this lesson?';
+
+  @override
+  String ttbDeleteText(String subject, String day, String start, String end) {
+    return '$subject, $day from $start to $end.';
+  }
+
+  @override
+  String get ttbToday => 'Today';
+
+  @override
+  String get ttbLive => 'Now';
+
+  @override
+  String get lbkTitle => 'Class logbook';
+
+  @override
+  String get lbkNoClassTitle => 'No class yet';
+
+  @override
+  String get lbkTeacherNoClass =>
+      'You are not assigned to any school class. The school adds you to its classes from its workspace.';
+
+  @override
+  String get lbkInstitutionNoClass =>
+      'Create a class first and assign a teacher to it.';
+
+  @override
+  String get lbkEmptyTitle => 'Empty logbook';
+
+  @override
+  String get lbkEmptyWrite =>
+      'Note what was covered in class and the work to do: students and parents see it straight away.';
+
+  @override
+  String get lbkEmptyRead =>
+      'The teachers of this class have not written anything yet.';
+
+  @override
+  String get lbkMineEmptyText =>
+      'Lessons and work to do noted by the teachers show here.';
+
+  @override
+  String get lbkAdd => 'New lesson';
+
+  @override
+  String get lbkEditTitle => 'Edit the lesson';
+
+  @override
+  String get lbkLessonDate => 'Lesson date';
+
+  @override
+  String get lbkContent => 'What was covered';
+
+  @override
+  String get lbkHomework => 'Work to do (optional)';
+
+  @override
+  String get lbkDue => 'Due on';
+
+  @override
+  String get lbkNoDue => 'No date';
+
+  @override
+  String get lbkNeedContent => 'Describe what was covered in class.';
+
+  @override
+  String get lbkSaved => 'Lesson saved.';
+
+  @override
+  String get lbkTodo => 'To do';
+
+  @override
+  String get lbkRecent => 'Latest lessons';
+
+  @override
+  String lbkForDay(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String get lbkDeleteTitle => 'Delete this lesson?';
+
+  @override
+  String get lbkDeleteText =>
+      'It disappears from the students\' and parents\' logbook.';
 }

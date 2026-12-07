@@ -119,13 +119,13 @@ void main() {
     // Dans l'ordre de l'ecran : quatre groupes d'usage, puis les reglages.
     final liste = find.byType(Scrollable).last;
     for (final t in [
-      l.moreGroupTeach, l.mobileHomeSessions, l.shellTabCatalog,
+      l.moreGroupTeach, l.mobileHomeSessions, l.ttbTeacherTitle, l.lbkTitle, l.shellTabCatalog,
       l.moreGroupFollow, l.dpTitle, l.mobileHomeCorrections,
       l.moreGroupTutoring,
       l.moreGroupEarnings, l.shellTabEarnings, l.affTitle,
       l.settingsTitle,
     ]) {
-      await tester.scrollUntilVisible(find.text(t), 200, scrollable: liste);
+      await tester.scrollUntilVisible(find.text(t), 120, scrollable: liste);
       expect(find.text(t), findsWidgets, reason: t);
     }
     final sortie = find.text(l.commonLogout);

@@ -187,6 +187,9 @@ void main() {
     testWidgets('tous les raccourcis de l\'espace sont proposes', (tester) async {
       faux.repond('GET', '/student/stats', {'data': {}});
       await monterEcran(tester, _page(const StudentSpaceTab()));
+      // Écran haut : la liste des raccourcis tient sans défilement (lot 5 : deux lignes de plus).
+      tester.view.physicalSize = const Size(800, 3200);
+      await pomper(tester);
       final l = L10n.current;
       final liste = find.byType(Scrollable).first;
       // Dans l'ordre de l'ecran : cinq groupes d'usage, chacun avec son titre.
@@ -199,6 +202,8 @@ void main() {
         l.studentHubHistory,
         l.spaceGroupPractice,
         l.hwTitle,
+        l.ttbMyTitle,
+        l.lbkTitle,
         l.studentHubRevisionQuiz,
         l.studentTabsGuidedSession,
         l.studentTabsExamCoach,
@@ -214,7 +219,8 @@ void main() {
         l.studentTabsMyCart,
         l.studentTabsMyOrders,
       ]) {
-        await tester.scrollUntilVisible(find.text(libelle), 300, scrollable: liste);
+        // Pas court : un titre de groupe ne doit pas passer hors de vue entre deux pas.
+        await tester.scrollUntilVisible(find.text(libelle), 150, scrollable: liste);
         expect(find.text(libelle), findsOneWidget, reason: libelle);
       }
     });

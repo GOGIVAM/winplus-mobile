@@ -1,3 +1,5 @@
+import '../shared/logbook_screens.dart';
+import '../shared/my_timetable_screen.dart';
 import 'package:flutter/material.dart';
 import 'my_homework_screen.dart';
 import '../l10n/l10n.dart';
@@ -459,6 +461,15 @@ class _StudentSpaceTabState extends State<StudentSpaceTab> {
                     icon: PhosphorIconsRegular.clipboardText,
                     label: context.l10n.hwTitle,
                     onTap: () => _open(const MyHomeworkScreen())),
+                // Lot 5 (parité) : emploi du temps et cahier de textes de la classe.
+                MoreLine(
+                    icon: PhosphorIconsRegular.calendarBlank,
+                    label: context.l10n.ttbMyTitle,
+                    onTap: () => _open(const MyTimetableScreen())),
+                MoreLine(
+                    icon: PhosphorIconsRegular.notebook,
+                    label: context.l10n.lbkTitle,
+                    onTap: () => _open(const MyLogbookScreen())),
                 MoreLine(
                     icon: PhosphorIconsRegular.exam,
                     label: context.l10n.studentHubRevisionQuiz,

@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @winaiTutorsHeading.
@@ -1051,7 +1051,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'J’ai échoué {failures} fois à l’examen « {exam} » de la formation « {course} ». Les points qui me posent problème :\n{points}\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.'**
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points);
+    int failures,
+    String exam,
+    String course,
+    String points,
+  );
 
   /// No description provided for @studentExamPracticePrompt.
   ///
@@ -4844,7 +4848,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons · {duration}'**
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration);
+    Object sections,
+    Object lessons,
+    Object duration,
+  );
 
   /// No description provided for @studentCourseEnrolError.
   ///
@@ -9956,8 +9963,14 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'Limites fixées par WinPlus : remboursement total entre {fullMin} h et {fullMax} h avant, part remboursée de {partialMin} à {partialMax} %, aucun remboursement en dessous de {noMin} à {noMax} h.'**
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax);
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  );
 
   /// No description provided for @teacherProfilePolicyIntro.
   ///
@@ -10000,7 +10013,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{rate} XAF/h suggéré ({low}-{high}). {explanation}'**
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation);
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  );
 
   /// No description provided for @teacherProfileRating.
   ///
@@ -14381,7 +14398,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} envoyés vers {operator} {phone}{date}.'**
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date);
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  );
 
   /// No description provided for @walletOnDate.
   ///
@@ -14406,7 +14427,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} vers {operator} {phone}. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.'**
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone);
+    String amount,
+    String operator,
+    String phone,
+  );
 
   /// No description provided for @walletClose.
   ///
@@ -17215,7 +17239,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rédige un résumé à écouter en {subject}, niveau {level}. Chapitre ou notion : {topic}. Longueur : environ {words} mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.'**
   String winaiPromptAudio(
-      String subject, String level, String topic, int words);
+    String subject,
+    String level,
+    String topic,
+    int words,
+  );
 
   /// No description provided for @winaiPromptExercises.
   ///
@@ -20816,7 +20844,9 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons'**
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections);
+    Object lessons,
+    Object sections,
+  );
 
   /// No description provided for @studentSessionHistoryLineNoDuration.
   ///
@@ -22309,13 +22339,13 @@ abstract class AppLocalizations {
   /// No description provided for @instStartTimetable.
   ///
   /// In fr, this message translates to:
-  /// **'Faire l\'emploi du temps (sur le site)'**
+  /// **'Faire l\'emploi du temps'**
   String get instStartTimetable;
 
   /// No description provided for @instStartTimetableTutoring.
   ///
   /// In fr, this message translates to:
-  /// **'Planifier les séances (sur le site)'**
+  /// **'Planifier les séances'**
   String get instStartTimetableTutoring;
 
   /// No description provided for @instStartHomework.
@@ -22725,6 +22755,306 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'À faire : {text}'**
   String parentSessionHomework(String text);
+
+  /// No description provided for @ttbTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emploi du temps'**
+  String get ttbTitle;
+
+  /// No description provided for @ttbMyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon emploi du temps'**
+  String get ttbMyTitle;
+
+  /// No description provided for @ttbChildTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emploi du temps des enfants'**
+  String get ttbChildTitle;
+
+  /// No description provided for @ttbTeacherTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes cours de la semaine'**
+  String get ttbTeacherTitle;
+
+  /// No description provided for @ttbNoClassTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune classe'**
+  String get ttbNoClassTitle;
+
+  /// No description provided for @ttbNoClassText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez d\'abord une classe : son emploi du temps se remplit ici.'**
+  String get ttbNoClassText;
+
+  /// No description provided for @ttbEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emploi du temps vide'**
+  String get ttbEmptyTitle;
+
+  /// No description provided for @ttbEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez les cours de la semaine : les élèves et l\'enseignant reçoivent un rappel avant chaque cours.'**
+  String get ttbEmptyText;
+
+  /// No description provided for @ttbMineEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun cours prévu'**
+  String get ttbMineEmptyTitle;
+
+  /// No description provided for @ttbMineEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'emploi du temps apparaît ici quand votre établissement l\'a rempli.'**
+  String get ttbMineEmptyText;
+
+  /// No description provided for @ttbAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un cours'**
+  String get ttbAdd;
+
+  /// No description provided for @ttbEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le cours'**
+  String get ttbEditTitle;
+
+  /// No description provided for @ttbDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get ttbDay;
+
+  /// No description provided for @ttbStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get ttbStart;
+
+  /// No description provided for @ttbEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get ttbEnd;
+
+  /// No description provided for @ttbSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matière'**
+  String get ttbSubject;
+
+  /// No description provided for @ttbTeacher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enseignant'**
+  String get ttbTeacher;
+
+  /// No description provided for @ttbNoTeacher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non précisé'**
+  String get ttbNoTeacher;
+
+  /// No description provided for @ttbRoom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salle (facultatif)'**
+  String get ttbRoom;
+
+  /// No description provided for @ttbRoomOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'salle {room}'**
+  String ttbRoomOf(String room);
+
+  /// No description provided for @ttbNeedSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la matière.'**
+  String get ttbNeedSubject;
+
+  /// No description provided for @ttbBadTimes.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'heure de fin doit suivre l\'heure de début.'**
+  String get ttbBadTimes;
+
+  /// No description provided for @ttbSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cours enregistré.'**
+  String get ttbSaved;
+
+  /// No description provided for @ttbSaveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement impossible.'**
+  String get ttbSaveError;
+
+  /// No description provided for @ttbDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce cours ?'**
+  String get ttbDeleteTitle;
+
+  /// No description provided for @ttbDeleteText.
+  ///
+  /// In fr, this message translates to:
+  /// **'{subject}, {day} de {start} à {end}.'**
+  String ttbDeleteText(String subject, String day, String start, String end);
+
+  /// No description provided for @ttbToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get ttbToday;
+
+  /// No description provided for @ttbLive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get ttbLive;
+
+  /// No description provided for @lbkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cahier de textes'**
+  String get lbkTitle;
+
+  /// No description provided for @lbkNoClassTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune classe'**
+  String get lbkNoClassTitle;
+
+  /// No description provided for @lbkTeacherNoClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'êtes affecté à aucune classe d\'établissement. L\'établissement vous ajoute à ses classes depuis son espace.'**
+  String get lbkTeacherNoClass;
+
+  /// No description provided for @lbkInstitutionNoClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez d\'abord une classe et affectez-y un enseignant.'**
+  String get lbkInstitutionNoClass;
+
+  /// No description provided for @lbkEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cahier de textes vide'**
+  String get lbkEmptyTitle;
+
+  /// No description provided for @lbkEmptyWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notez ce qui a été fait en cours et le travail à faire : élèves et parents le voient tout de suite.'**
+  String get lbkEmptyWrite;
+
+  /// No description provided for @lbkEmptyRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les enseignants de cette classe n\'ont encore rien noté.'**
+  String get lbkEmptyRead;
+
+  /// No description provided for @lbkMineEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les cours et le travail à faire notés par les enseignants apparaissent ici.'**
+  String get lbkMineEmptyText;
+
+  /// No description provided for @lbkAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle séance'**
+  String get lbkAdd;
+
+  /// No description provided for @lbkEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la séance'**
+  String get lbkEditTitle;
+
+  /// No description provided for @lbkLessonDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du cours'**
+  String get lbkLessonDate;
+
+  /// No description provided for @lbkContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui a été fait'**
+  String get lbkContent;
+
+  /// No description provided for @lbkHomework.
+  ///
+  /// In fr, this message translates to:
+  /// **'Travail à faire (facultatif)'**
+  String get lbkHomework;
+
+  /// No description provided for @lbkDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour le'**
+  String get lbkDue;
+
+  /// No description provided for @lbkNoDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans date'**
+  String get lbkNoDue;
+
+  /// No description provided for @lbkNeedContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez ce qui a été fait en cours.'**
+  String get lbkNeedContent;
+
+  /// No description provided for @lbkSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance enregistrée.'**
+  String get lbkSaved;
+
+  /// No description provided for @lbkTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get lbkTodo;
+
+  /// No description provided for @lbkRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers cours'**
+  String get lbkRecent;
+
+  /// No description provided for @lbkForDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'pour le {day}'**
+  String lbkForDay(String day);
+
+  /// No description provided for @lbkDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette séance ?'**
+  String get lbkDeleteTitle;
+
+  /// No description provided for @lbkDeleteText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle disparaît du cahier de textes des élèves et des parents.'**
+  String get lbkDeleteText;
 }
 
 class _AppLocalizationsDelegate
@@ -22754,8 +23084,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
