@@ -13371,7 +13371,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String parentSchoolWorkTitle(String name) {
-    return 'Devoirs et examens blancs de $name';
+    return 'Séances, devoirs et examens blancs de $name';
   }
 
   @override
@@ -13392,5 +13392,185 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String parentSchoolWorkExamResult(int pct, String rank, String total) {
     return '$pct % · ${rank}e sur $total';
+  }
+
+  @override
+  String get clsTitle => 'Séances et appel';
+
+  @override
+  String get clsCreate => 'Planifier une séance';
+
+  @override
+  String get clsSchedule => 'Planifier';
+
+  @override
+  String get clsEmptyTitle => 'Aucune séance planifiée';
+
+  @override
+  String get clsEmptyText =>
+      'Planifiez la première séance de vos groupes : une seule fois ou chaque semaine à la même heure.';
+
+  @override
+  String get clsUpcoming => 'Séances à venir';
+
+  @override
+  String get clsNoUpcoming => 'Aucune séance à venir.';
+
+  @override
+  String get clsPast => 'Séances passées';
+
+  @override
+  String clsMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String clsCounts(int present, int absent) {
+    return '$present présent(s), $absent absent(s)';
+  }
+
+  @override
+  String get clsNotTaken => 'Appel à faire';
+
+  @override
+  String get clsReportSent => 'compte rendu envoyé';
+
+  @override
+  String get clsGroup => 'Groupe';
+
+  @override
+  String get clsWhen => 'Date et heure';
+
+  @override
+  String get clsChooseDate => 'Choisir la date et l\'heure';
+
+  @override
+  String get clsDuration => 'Durée';
+
+  @override
+  String get clsTopic => 'Thème (facultatif)';
+
+  @override
+  String get clsRepeat => 'Répétition';
+
+  @override
+  String get clsOnce => 'Une seule fois';
+
+  @override
+  String clsWeeks(int count) {
+    return '$count semaines';
+  }
+
+  @override
+  String get clsNeedGroup => 'Choisissez le groupe.';
+
+  @override
+  String get clsNeedDate => 'Choisissez la date et l\'heure.';
+
+  @override
+  String clsCreated(int count) {
+    return '$count séance(s) planifiée(s).';
+  }
+
+  @override
+  String get clsSheetTitle => 'Séance';
+
+  @override
+  String get clsAttendance => 'Appel';
+
+  @override
+  String get clsPresent => 'Présent';
+
+  @override
+  String get clsLate => 'En retard';
+
+  @override
+  String get clsAbsent => 'Absent';
+
+  @override
+  String get clsExcused => 'Excusé';
+
+  @override
+  String get clsNotePlaceholder =>
+      'Observation (facultative, transmise aux parents)';
+
+  @override
+  String get clsNoStudents => 'Aucun élève dans ce groupe';
+
+  @override
+  String get clsNoStudentsText =>
+      'Les élèves y entrent quand ils confirment leur rattachement ou saisissent leur code.';
+
+  @override
+  String get clsSaveAttendance => 'Enregistrer l\'appel';
+
+  @override
+  String get clsAttendanceSaved => 'Appel enregistré.';
+
+  @override
+  String clsAttendanceSavedNotified(int count) {
+    return 'Appel enregistré ; parents prévenus de $count absence(s).';
+  }
+
+  @override
+  String get clsReportTitle => 'Compte rendu';
+
+  @override
+  String get clsReportSub =>
+      'Ce qui a été vu et le travail donné, envoyés aux parents des élèves du groupe.';
+
+  @override
+  String clsReportSentOn(String date) {
+    return 'Envoyé aux parents le $date';
+  }
+
+  @override
+  String get clsReportLabel => 'Ce qui a été vu';
+
+  @override
+  String get clsHomeworkLabel => 'Travail pour la prochaine séance';
+
+  @override
+  String get clsSaveReport => 'Enregistrer le compte rendu';
+
+  @override
+  String get clsSend => 'Envoyer aux parents';
+
+  @override
+  String get clsSendTitle => 'Envoyer le compte rendu ?';
+
+  @override
+  String get clsSendText =>
+      'Les parents des élèves du groupe sont prévenus et lisent le compte rendu, avec la présence et l\'observation de leur enfant. Il ne pourra être envoyé qu\'une fois.';
+
+  @override
+  String get clsReportSaved => 'Compte rendu enregistré.';
+
+  @override
+  String get clsReportSentToast => 'Compte rendu envoyé aux parents.';
+
+  @override
+  String get clsRemove => 'Retirer la séance';
+
+  @override
+  String get clsRemoveText =>
+      'La séance, son appel et son compte rendu sont retirés.';
+
+  @override
+  String get parentSessionNext => 'Prochaine séance';
+
+  @override
+  String parentSessionNote(String note) {
+    return 'Observation : $note';
+  }
+
+  @override
+  String parentSessionReport(String text) {
+    return 'Vu en séance : $text';
+  }
+
+  @override
+  String parentSessionHomework(String text) {
+    return 'À faire : $text';
   }
 }

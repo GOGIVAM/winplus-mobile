@@ -13276,7 +13276,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String parentSchoolWorkTitle(String name) {
-    return '$name\'s homework and mock exams';
+    return '$name\'s sessions, homework and mock exams';
   }
 
   @override
@@ -13297,5 +13297,184 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String parentSchoolWorkExamResult(int pct, String rank, String total) {
     return '$pct% · rank $rank of $total';
+  }
+
+  @override
+  String get clsTitle => 'Sessions and attendance';
+
+  @override
+  String get clsCreate => 'Schedule a session';
+
+  @override
+  String get clsSchedule => 'Schedule';
+
+  @override
+  String get clsEmptyTitle => 'No session scheduled';
+
+  @override
+  String get clsEmptyText =>
+      'Schedule the first session of your groups: once or every week at the same time.';
+
+  @override
+  String get clsUpcoming => 'Upcoming sessions';
+
+  @override
+  String get clsNoUpcoming => 'No upcoming session.';
+
+  @override
+  String get clsPast => 'Past sessions';
+
+  @override
+  String clsMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String clsCounts(int present, int absent) {
+    return '$present present, $absent absent';
+  }
+
+  @override
+  String get clsNotTaken => 'Attendance to take';
+
+  @override
+  String get clsReportSent => 'report sent';
+
+  @override
+  String get clsGroup => 'Group';
+
+  @override
+  String get clsWhen => 'Date and time';
+
+  @override
+  String get clsChooseDate => 'Choose date and time';
+
+  @override
+  String get clsDuration => 'Duration';
+
+  @override
+  String get clsTopic => 'Topic (optional)';
+
+  @override
+  String get clsRepeat => 'Repeat';
+
+  @override
+  String get clsOnce => 'Once';
+
+  @override
+  String clsWeeks(int count) {
+    return '$count weeks';
+  }
+
+  @override
+  String get clsNeedGroup => 'Choose the group.';
+
+  @override
+  String get clsNeedDate => 'Choose the date and time.';
+
+  @override
+  String clsCreated(int count) {
+    return '$count session(s) scheduled.';
+  }
+
+  @override
+  String get clsSheetTitle => 'Session';
+
+  @override
+  String get clsAttendance => 'Attendance';
+
+  @override
+  String get clsPresent => 'Present';
+
+  @override
+  String get clsLate => 'Late';
+
+  @override
+  String get clsAbsent => 'Absent';
+
+  @override
+  String get clsExcused => 'Excused';
+
+  @override
+  String get clsNotePlaceholder => 'Note (optional, shared with parents)';
+
+  @override
+  String get clsNoStudents => 'No student in this group';
+
+  @override
+  String get clsNoStudentsText =>
+      'Students join when they confirm their link or enter their code.';
+
+  @override
+  String get clsSaveAttendance => 'Save attendance';
+
+  @override
+  String get clsAttendanceSaved => 'Attendance saved.';
+
+  @override
+  String clsAttendanceSavedNotified(int count) {
+    return 'Attendance saved; parents told of $count absence(s).';
+  }
+
+  @override
+  String get clsReportTitle => 'Report';
+
+  @override
+  String get clsReportSub =>
+      'What was covered and the homework, sent to the group\'s parents.';
+
+  @override
+  String clsReportSentOn(String date) {
+    return 'Sent to parents on $date';
+  }
+
+  @override
+  String get clsReportLabel => 'What was covered';
+
+  @override
+  String get clsHomeworkLabel => 'Work for next session';
+
+  @override
+  String get clsSaveReport => 'Save the report';
+
+  @override
+  String get clsSend => 'Send to parents';
+
+  @override
+  String get clsSendTitle => 'Send the report?';
+
+  @override
+  String get clsSendText =>
+      'The group\'s parents are notified and read the report, with their child\'s attendance and note. It can be sent only once.';
+
+  @override
+  String get clsReportSaved => 'Report saved.';
+
+  @override
+  String get clsReportSentToast => 'Report sent to parents.';
+
+  @override
+  String get clsRemove => 'Remove the session';
+
+  @override
+  String get clsRemoveText =>
+      'The session, its attendance and its report are removed.';
+
+  @override
+  String get parentSessionNext => 'Next session';
+
+  @override
+  String parentSessionNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String parentSessionReport(String text) {
+    return 'Covered: $text';
+  }
+
+  @override
+  String parentSessionHomework(String text) {
+    return 'To do: $text';
   }
 }

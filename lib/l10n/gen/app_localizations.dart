@@ -22387,7 +22387,7 @@ abstract class AppLocalizations {
   /// No description provided for @parentSchoolWorkTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Devoirs et examens blancs de {name}'**
+  /// **'Séances, devoirs et examens blancs de {name}'**
   String parentSchoolWorkTitle(String name);
 
   /// No description provided for @parentSchoolWorkDue.
@@ -22413,6 +22413,318 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{pct} % · {rank}e sur {total}'**
   String parentSchoolWorkExamResult(int pct, String rank, String total);
+
+  /// No description provided for @clsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances et appel'**
+  String get clsTitle;
+
+  /// No description provided for @clsCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier une séance'**
+  String get clsCreate;
+
+  /// No description provided for @clsSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier'**
+  String get clsSchedule;
+
+  /// No description provided for @clsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune séance planifiée'**
+  String get clsEmptyTitle;
+
+  /// No description provided for @clsEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifiez la première séance de vos groupes : une seule fois ou chaque semaine à la même heure.'**
+  String get clsEmptyText;
+
+  /// No description provided for @clsUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances à venir'**
+  String get clsUpcoming;
+
+  /// No description provided for @clsNoUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune séance à venir.'**
+  String get clsNoUpcoming;
+
+  /// No description provided for @clsPast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances passées'**
+  String get clsPast;
+
+  /// No description provided for @clsMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} min'**
+  String clsMinutes(int count);
+
+  /// No description provided for @clsCounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{present} présent(s), {absent} absent(s)'**
+  String clsCounts(int present, int absent);
+
+  /// No description provided for @clsNotTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel à faire'**
+  String get clsNotTaken;
+
+  /// No description provided for @clsReportSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'compte rendu envoyé'**
+  String get clsReportSent;
+
+  /// No description provided for @clsGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe'**
+  String get clsGroup;
+
+  /// No description provided for @clsWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date et heure'**
+  String get clsWhen;
+
+  /// No description provided for @clsChooseDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la date et l\'heure'**
+  String get clsChooseDate;
+
+  /// No description provided for @clsDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get clsDuration;
+
+  /// No description provided for @clsTopic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème (facultatif)'**
+  String get clsTopic;
+
+  /// No description provided for @clsRepeat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétition'**
+  String get clsRepeat;
+
+  /// No description provided for @clsOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule fois'**
+  String get clsOnce;
+
+  /// No description provided for @clsWeeks.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} semaines'**
+  String clsWeeks(int count);
+
+  /// No description provided for @clsNeedGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le groupe.'**
+  String get clsNeedGroup;
+
+  /// No description provided for @clsNeedDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la date et l\'heure.'**
+  String get clsNeedDate;
+
+  /// No description provided for @clsCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} séance(s) planifiée(s).'**
+  String clsCreated(int count);
+
+  /// No description provided for @clsSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance'**
+  String get clsSheetTitle;
+
+  /// No description provided for @clsAttendance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel'**
+  String get clsAttendance;
+
+  /// No description provided for @clsPresent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présent'**
+  String get clsPresent;
+
+  /// No description provided for @clsLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard'**
+  String get clsLate;
+
+  /// No description provided for @clsAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get clsAbsent;
+
+  /// No description provided for @clsExcused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excusé'**
+  String get clsExcused;
+
+  /// No description provided for @clsNotePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Observation (facultative, transmise aux parents)'**
+  String get clsNotePlaceholder;
+
+  /// No description provided for @clsNoStudents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun élève dans ce groupe'**
+  String get clsNoStudents;
+
+  /// No description provided for @clsNoStudentsText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les élèves y entrent quand ils confirment leur rattachement ou saisissent leur code.'**
+  String get clsNoStudentsText;
+
+  /// No description provided for @clsSaveAttendance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer l\'appel'**
+  String get clsSaveAttendance;
+
+  /// No description provided for @clsAttendanceSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel enregistré.'**
+  String get clsAttendanceSaved;
+
+  /// No description provided for @clsAttendanceSavedNotified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel enregistré ; parents prévenus de {count} absence(s).'**
+  String clsAttendanceSavedNotified(int count);
+
+  /// No description provided for @clsReportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte rendu'**
+  String get clsReportTitle;
+
+  /// No description provided for @clsReportSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui a été vu et le travail donné, envoyés aux parents des élèves du groupe.'**
+  String get clsReportSub;
+
+  /// No description provided for @clsReportSentOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé aux parents le {date}'**
+  String clsReportSentOn(String date);
+
+  /// No description provided for @clsReportLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui a été vu'**
+  String get clsReportLabel;
+
+  /// No description provided for @clsHomeworkLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Travail pour la prochaine séance'**
+  String get clsHomeworkLabel;
+
+  /// No description provided for @clsSaveReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le compte rendu'**
+  String get clsSaveReport;
+
+  /// No description provided for @clsSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer aux parents'**
+  String get clsSend;
+
+  /// No description provided for @clsSendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le compte rendu ?'**
+  String get clsSendTitle;
+
+  /// No description provided for @clsSendText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les parents des élèves du groupe sont prévenus et lisent le compte rendu, avec la présence et l\'observation de leur enfant. Il ne pourra être envoyé qu\'une fois.'**
+  String get clsSendText;
+
+  /// No description provided for @clsReportSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte rendu enregistré.'**
+  String get clsReportSaved;
+
+  /// No description provided for @clsReportSentToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte rendu envoyé aux parents.'**
+  String get clsReportSentToast;
+
+  /// No description provided for @clsRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la séance'**
+  String get clsRemove;
+
+  /// No description provided for @clsRemoveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'La séance, son appel et son compte rendu sont retirés.'**
+  String get clsRemoveText;
+
+  /// No description provided for @parentSessionNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine séance'**
+  String get parentSessionNext;
+
+  /// No description provided for @parentSessionNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Observation : {note}'**
+  String parentSessionNote(String note);
+
+  /// No description provided for @parentSessionReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vu en séance : {text}'**
+  String parentSessionReport(String text);
+
+  /// No description provided for @parentSessionHomework.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire : {text}'**
+  String parentSessionHomework(String text);
 }
 
 class _AppLocalizationsDelegate

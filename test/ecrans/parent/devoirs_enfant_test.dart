@@ -51,4 +51,28 @@ void main() {
     await monterCarte(tester);
     expect(find.text(L10n.current.parentSchoolWorkTitle('Lina')), findsNothing);
   });
+
+  testWidgets('seances : prochaine seance, presence, observation et compte rendu', (tester) async {
+    final demain = DateTime.now().add(const Duration(days: 1)).toUtc().toIso8601String();
+    final hier = DateTime.now().subtract(const Duration(days: 1)).toUtc().toIso8601String();
+    faux.repond('GET', '/institution/homework/mine', {'success': true, 'data': []});
+    faux.repond('GET', '/institution/mock-exams/mine', {'success': true, 'data': []});
+    faux.repond('GET', '/institution/sessions/mine', {
+      'success': true,
+      'data': [
+        {'id': 2, 'groupName': 'Groupe Maths', 'startsAt': demain, 'durationMinutes': 90, 'topic': 'Limites'},
+        {'id': 1, 'groupName': 'Groupe Maths', 'startsAt': hier, 'durationMinutes': 90, 'topic': 'Suites',
+         'report': 'Suites arithmetiques', 'homeworkText': 'Exercices 1 a 4', 'status': 'absent', 'note': 'Malade'},
+      ],
+    });
+    await monterCarte(tester);
+    final l = L10n.current;
+    expect(find.text(l.parentSchoolWorkTitle('Lina')), findsOneWidget);
+    expect(find.text(l.parentSessionNext), findsOneWidget);
+    expect(find.text(l.clsAbsent), findsOneWidget);
+    expect(
+        find.text([l.parentSessionNote('Malade'), l.parentSessionReport('Suites arithmetiques'), l.parentSessionHomework('Exercices 1 a 4')].join(' · ')),
+        findsOneWidget);
+    expect(faux.recues('GET', '/institution/sessions/mine').single.queryParameters['childId'], '42');
+  });
 }

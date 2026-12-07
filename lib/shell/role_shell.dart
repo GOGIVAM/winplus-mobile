@@ -39,6 +39,7 @@ import '../institution/mock_exams_screen.dart';
 import '../institution/bulletins_screen.dart';
 import '../institution/teachers_screen.dart';
 import '../institution/homework_screen.dart';
+import '../institution/sessions_screen.dart';
 import '../institution/class_prediction_screen.dart';
 import '../teacher/class_analysis_screen.dart';
 import '../institution/license_screen.dart';
@@ -663,6 +664,9 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               // Lot 7 : prévision de réussite par WinAI.
               MoreEntry(l.predTitle, PhosphorIconsRegular.trendUp,
                   (_) => const ClassPredictionScreen()),
+              // 03/12/2026 (lot 2) : séances datées, appel et compte rendu aux parents.
+              MoreEntry(l.clsTitle, PhosphorIconsRegular.calendarCheck,
+                  (_) => const InstitutionSessionsScreen()),
               // Lot 7 : devoirs donnés aux classes et leur avancement.
               MoreEntry(l.ihwTitle, PhosphorIconsRegular.notebook,
                   (_) => const InstitutionHomeworkScreen()),
