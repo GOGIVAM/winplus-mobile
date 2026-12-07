@@ -14579,4 +14579,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invHowTo =>
       'Give each student their code: they create their WinPlus account, then enter it in “My network”. Their parent can enter the same code to be linked to them.';
+
+  @override
+  String get tinTitle => 'My schools';
+
+  @override
+  String get tinInvitations => 'Invitations received';
+
+  @override
+  String get tinInviteText => 'invites you to join its teaching team';
+
+  @override
+  String get tinAccept => 'Accept';
+
+  @override
+  String get tinReject => 'Decline';
+
+  @override
+  String get tinAccepted =>
+      'Invitation accepted: the school can now assign you to its classes.';
+
+  @override
+  String get tinRejected => 'Invitation declined.';
+
+  @override
+  String get tinMine => 'Where I teach';
+
+  @override
+  String get tinNoClass => 'No class yet: the school assigns you to them.';
+
+  @override
+  String get tinLeave => 'Leave';
+
+  @override
+  String tinLeaveTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get tinLeaveText =>
+      'You will no longer see its classes or its logbook. The school can invite you again.';
+
+  @override
+  String get tinLeft => 'You left the school.';
+
+  @override
+  String get tinActionError => 'The action could not be completed. Try again.';
+
+  @override
+  String get tinEmptyTitle => 'No school';
+
+  @override
+  String get tinEmptyText =>
+      'When a school, a prep course or a tutoring group invites you, the invitation shows up here.';
 }

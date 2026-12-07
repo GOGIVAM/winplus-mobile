@@ -4310,5 +4310,22 @@
   "invRevokeError": "The code could not be removed. Try again.",
   "invEmptyTitle": "No access code",
   "invEmptyText": "Import students without an account (on the website) to create a code for them.",
-  "invHowTo": "Give each student their code: they create their WinPlus account, then enter it in “My network”. Their parent can enter the same code to be linked to them."
+  "invHowTo": "Give each student their code: they create their WinPlus account, then enter it in “My network”. Their parent can enter the same code to be linked to them.",
+  "tinTitle": "My schools",
+  "tinInvitations": "Invitations received",
+  "tinInviteText": "invites you to join its teaching team",
+  "tinAccept": "Accept",
+  "tinReject": "Decline",
+  "tinAccepted": "Invitation accepted: the school can now assign you to its classes.",
+  "tinRejected": "Invitation declined.",
+  "tinMine": "Where I teach",
+  "tinNoClass": "No class yet: the school assigns you to them.",
+  "tinLeave": "Leave",
+  "tinLeaveTitle": "Leave {name}?",
+  "@tinLeaveTitle": {"placeholders": {"name": {"type": "String"}}},
+  "tinLeaveText": "You will no longer see its classes or its logbook. The school can invite you again.",
+  "tinLeft": "You left the school.",
+  "tinActionError": "The action could not be completed. Try again.",
+  "tinEmptyTitle": "No school",
+  "tinEmptyText": "When a school, a prep course or a tutoring group invites you, the invitation shows up here."
 }

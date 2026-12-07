@@ -14692,4 +14692,58 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invHowTo =>
       'Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui.';
+
+  @override
+  String get tinTitle => 'Mes établissements';
+
+  @override
+  String get tinInvitations => 'Invitations reçues';
+
+  @override
+  String get tinInviteText => 'vous invite à rejoindre son équipe enseignante';
+
+  @override
+  String get tinAccept => 'Accepter';
+
+  @override
+  String get tinReject => 'Refuser';
+
+  @override
+  String get tinAccepted =>
+      'Invitation acceptée : l\'établissement peut vous affecter à ses classes.';
+
+  @override
+  String get tinRejected => 'Invitation refusée.';
+
+  @override
+  String get tinMine => 'Où j\'enseigne';
+
+  @override
+  String get tinNoClass =>
+      'Pas encore de classe : l\'établissement vous y affecte.';
+
+  @override
+  String get tinLeave => 'Quitter';
+
+  @override
+  String tinLeaveTitle(String name) {
+    return 'Quitter $name ?';
+  }
+
+  @override
+  String get tinLeaveText =>
+      'Vous ne verrez plus ses classes ni son cahier de textes. L\'établissement pourra vous inviter de nouveau.';
+
+  @override
+  String get tinLeft => 'Vous avez quitté l\'établissement.';
+
+  @override
+  String get tinActionError => 'L\'action n\'a pas abouti. Réessayez.';
+
+  @override
+  String get tinEmptyTitle => 'Aucun établissement';
+
+  @override
+  String get tinEmptyText =>
+      'Quand une école, une prépa ou un groupe de tutorat vous invite, l\'invitation apparaît ici.';
 }

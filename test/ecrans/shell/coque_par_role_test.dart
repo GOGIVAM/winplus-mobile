@@ -119,7 +119,7 @@ void main() {
     // Dans l'ordre de l'ecran : quatre groupes d'usage, puis les reglages.
     final liste = find.byType(Scrollable).last;
     for (final t in [
-      l.moreGroupTeach, l.mobileHomeSessions, l.ttbTeacherTitle, l.lbkTitle, l.shellTabCatalog,
+      l.moreGroupTeach, l.mobileHomeSessions, l.ttbTeacherTitle, l.lbkTitle, l.tinTitle, l.shellTabCatalog,
       l.moreGroupFollow, l.dpTitle, l.mobileHomeCorrections,
       l.moreGroupTutoring,
       l.moreGroupEarnings, l.shellTabEarnings, l.affTitle,

@@ -24531,6 +24531,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui.'**
   String get invHowTo;
+
+  /// No description provided for @tinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes établissements'**
+  String get tinTitle;
+
+  /// No description provided for @tinInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitations reçues'**
+  String get tinInvitations;
+
+  /// No description provided for @tinInviteText.
+  ///
+  /// In fr, this message translates to:
+  /// **'vous invite à rejoindre son équipe enseignante'**
+  String get tinInviteText;
+
+  /// No description provided for @tinAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get tinAccept;
+
+  /// No description provided for @tinReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get tinReject;
+
+  /// No description provided for @tinAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation acceptée : l\'établissement peut vous affecter à ses classes.'**
+  String get tinAccepted;
+
+  /// No description provided for @tinRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation refusée.'**
+  String get tinRejected;
+
+  /// No description provided for @tinMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où j\'enseigne'**
+  String get tinMine;
+
+  /// No description provided for @tinNoClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de classe : l\'établissement vous y affecte.'**
+  String get tinNoClass;
+
+  /// No description provided for @tinLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter'**
+  String get tinLeave;
+
+  /// No description provided for @tinLeaveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter {name} ?'**
+  String tinLeaveTitle(String name);
+
+  /// No description provided for @tinLeaveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne verrez plus ses classes ni son cahier de textes. L\'établissement pourra vous inviter de nouveau.'**
+  String get tinLeaveText;
+
+  /// No description provided for @tinLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez quitté l\'établissement.'**
+  String get tinLeft;
+
+  /// No description provided for @tinActionError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'action n\'a pas abouti. Réessayez.'**
+  String get tinActionError;
+
+  /// No description provided for @tinEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun établissement'**
+  String get tinEmptyTitle;
+
+  /// No description provided for @tinEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand une école, une prépa ou un groupe de tutorat vous invite, l\'invitation apparaît ici.'**
+  String get tinEmptyText;
 }
 
 class _AppLocalizationsDelegate

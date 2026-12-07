@@ -7206,5 +7206,22 @@
   "invRevokeError": "Le retrait n'a pas abouti. Réessayez.",
   "invEmptyTitle": "Aucun code d'accès",
   "invEmptyText": "Importez des élèves sans compte (sur le site) pour leur créer un code.",
-  "invHowTo": "Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui."
+  "invHowTo": "Remettez à chaque élève son code : il crée son compte WinPlus puis le saisit dans « Mon réseau ». Son parent peut saisir le même code pour être relié à lui.",
+  "tinTitle": "Mes établissements",
+  "tinInvitations": "Invitations reçues",
+  "tinInviteText": "vous invite à rejoindre son équipe enseignante",
+  "tinAccept": "Accepter",
+  "tinReject": "Refuser",
+  "tinAccepted": "Invitation acceptée : l'établissement peut vous affecter à ses classes.",
+  "tinRejected": "Invitation refusée.",
+  "tinMine": "Où j'enseigne",
+  "tinNoClass": "Pas encore de classe : l'établissement vous y affecte.",
+  "tinLeave": "Quitter",
+  "tinLeaveTitle": "Quitter {name} ?",
+  "@tinLeaveTitle": {"placeholders": {"name": {"type": "String"}}},
+  "tinLeaveText": "Vous ne verrez plus ses classes ni son cahier de textes. L'établissement pourra vous inviter de nouveau.",
+  "tinLeft": "Vous avez quitté l'établissement.",
+  "tinActionError": "L'action n'a pas abouti. Réessayez.",
+  "tinEmptyTitle": "Aucun établissement",
+  "tinEmptyText": "Quand une école, une prépa ou un groupe de tutorat vous invite, l'invitation apparaît ici."
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../teacher/teacher_institutions_screen.dart';
 import '../teacher/affiliate_screen.dart';
 import '../shared/verify_certificate_screen.dart';
 import '../institution/announcements_screen.dart';
@@ -569,6 +570,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
               l.libTitle: l.moreGroupTeach,
               l.ttbTeacherTitle: l.moreGroupTeach,
               l.lbkTitle: l.moreGroupTeach,
+              l.tinTitle: l.moreGroupTeach,
               l.dpTitle: l.moreGroupFollow,
               l.canTitle: l.moreGroupFollow,
               l.mobileHomeCorrections: l.moreGroupFollow,
@@ -602,6 +604,9 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
                   (_) => MyTimetableScreen(title: l.ttbTeacherTitle)),
               MoreEntry(l.lbkTitle, PhosphorIconsRegular.notebook,
                   (_) => const TeacherLogbookScreen()),
+              // Lot 5 (16e) : invitations des établissements, affiliations, classes.
+              MoreEntry(l.tinTitle, PhosphorIconsRegular.buildings,
+                  (_) => const TeacherInstitutionsScreen()),
               // Lot 7 : élèves de ses formations qui décrochent, à relancer.
               MoreEntry(l.dpTitle, PhosphorIconsRegular.warningCircle,
                   (_) => const DropoutAlertsScreen()),
