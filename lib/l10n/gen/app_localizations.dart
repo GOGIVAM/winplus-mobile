@@ -24165,6 +24165,264 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ex. Concours des douanes, MINFI, ENIEG…'**
   String get cpfOtherGoalHint;
+
+  /// No description provided for @rrTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats réels et taux de réussite'**
+  String get rrTitle;
+
+  /// No description provided for @rrShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats'**
+  String get rrShort;
+
+  /// No description provided for @rrSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le taux est calculé à partir des résultats saisis : admis sur présents, par examen et par année. Les absents sont comptés à part.'**
+  String get rrSub;
+
+  /// No description provided for @rrNoRateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat saisi'**
+  String get rrNoRateTitle;
+
+  /// No description provided for @rrNoRateText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez le résultat de chaque candidat après l\'examen. Un taux devient publiable à partir de {count} candidats présents.'**
+  String rrNoRateText(int count);
+
+  /// No description provided for @rrAdmittedOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{admitted} admis sur {count, plural, =1{1 présent} other{{count} présents}}'**
+  String rrAdmittedOf(int admitted, int count);
+
+  /// No description provided for @rrAbsents.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 absent} other{{count} absents}}'**
+  String rrAbsents(int count);
+
+  /// No description provided for @rrNotPublishable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins de {count} présents'**
+  String rrNotPublishable(int count);
+
+  /// No description provided for @rrPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiché en public'**
+  String get rrPublic;
+
+  /// No description provided for @rrPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non affiché'**
+  String get rrPrivate;
+
+  /// No description provided for @rrPublishLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher notre taux de réussite sur les pages publiques des concours'**
+  String get rrPublishLabel;
+
+  /// No description provided for @rrPublishHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement à partir de {count} candidats présents, toujours avec le nombre d\'admis, de présents et l\'année. Vous pouvez le retirer à tout moment.'**
+  String rrPublishHint(int count);
+
+  /// No description provided for @rrPublishOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite affiché sur les pages publiques des concours.'**
+  String get rrPublishOn;
+
+  /// No description provided for @rrPublishOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite retiré des pages publiques.'**
+  String get rrPublishOff;
+
+  /// No description provided for @rrSessionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Progression des candidats'**
+  String get rrSessionsTitle;
+
+  /// No description provided for @rrNoSessionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune session ne vise un examen'**
+  String get rrNoSessionTitle;
+
+  /// No description provided for @rrNoSessionText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez l\'examen visé par chaque session pour suivre la progression et saisir les résultats.'**
+  String get rrNoSessionText;
+
+  /// No description provided for @rrEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} résultats saisis sur {total}'**
+  String rrEntered(int done, int total);
+
+  /// No description provided for @rrNoCandidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun candidat dans cette session.'**
+  String get rrNoCandidate;
+
+  /// No description provided for @rrNoContest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun concours blanc publié'**
+  String get rrNoContest;
+
+  /// No description provided for @rrNotRanked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non classé au dernier concours blanc'**
+  String get rrNotRanked;
+
+  /// No description provided for @rrLast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière moyenne {mark}/20'**
+  String rrLast(String mark);
+
+  /// No description provided for @rrTrend.
+  ///
+  /// In fr, this message translates to:
+  /// **'{delta} pt'**
+  String rrTrend(String delta);
+
+  /// No description provided for @rrTarget.
+  ///
+  /// In fr, this message translates to:
+  /// **'objectif {mark}/20'**
+  String rrTarget(String mark);
+
+  /// No description provided for @rrAboveTarget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au-dessus de l\'objectif ({delta})'**
+  String rrAboveTarget(String delta);
+
+  /// No description provided for @rrBelowTarget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous l\'objectif ({delta})'**
+  String rrBelowTarget(String delta);
+
+  /// No description provided for @rrOutcomeNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisi'**
+  String get rrOutcomeNone;
+
+  /// No description provided for @rrAdmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admis'**
+  String get rrAdmitted;
+
+  /// No description provided for @rrFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échoué'**
+  String get rrFailed;
+
+  /// No description provided for @rrNotAdmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non admis'**
+  String get rrNotAdmitted;
+
+  /// No description provided for @rrAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get rrAbsent;
+
+  /// No description provided for @rrMention.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mention ou rang'**
+  String get rrMention;
+
+  /// No description provided for @rrMentionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Mention Bien, 12e'**
+  String get rrMentionHint;
+
+  /// No description provided for @rrSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les résultats'**
+  String get rrSave;
+
+  /// No description provided for @rrSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats enregistrés.'**
+  String get rrSaved;
+
+  /// No description provided for @rrMyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma progression vers l\'examen'**
+  String get rrMyTitle;
+
+  /// No description provided for @rrNoContestYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de concours blanc publié'**
+  String get rrNoContestYet;
+
+  /// No description provided for @rrOnTarget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint'**
+  String get rrOnTarget;
+
+  /// No description provided for @rrToGo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encore {delta} pt'**
+  String rrToGo(String delta);
+
+  /// No description provided for @rrPublicTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prépas qui préparent au {name}'**
+  String rrPublicTitle(String name);
+
+  /// No description provided for @rrPublicSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite publiés par les établissements eux-mêmes, à partir des résultats de leurs candidats.'**
+  String get rrPublicSub;
+
+  /// No description provided for @rrPublicDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'{admitted} admis sur {count, plural, =1{1 présent} other{{count} présents}} · {exam} {year}'**
+  String rrPublicDetail(int admitted, int count, String exam, String year);
+
+  /// No description provided for @rrPublicNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les établissements vérifiés par WinPlus et les taux d\'au moins 5 candidats présents apparaissent.'**
+  String get rrPublicNote;
 }
 
 class _AppLocalizationsDelegate

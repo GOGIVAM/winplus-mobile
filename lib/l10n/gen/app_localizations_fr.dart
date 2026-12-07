@@ -14435,4 +14435,185 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cpfOtherGoalHint => 'Ex. Concours des douanes, MINFI, ENIEG…';
+
+  @override
+  String get rrTitle => 'Résultats réels et taux de réussite';
+
+  @override
+  String get rrShort => 'Résultats';
+
+  @override
+  String get rrSub =>
+      'Le taux est calculé à partir des résultats saisis : admis sur présents, par examen et par année. Les absents sont comptés à part.';
+
+  @override
+  String get rrNoRateTitle => 'Aucun résultat saisi';
+
+  @override
+  String rrNoRateText(int count) {
+    return 'Saisissez le résultat de chaque candidat après l\'examen. Un taux devient publiable à partir de $count candidats présents.';
+  }
+
+  @override
+  String rrAdmittedOf(int admitted, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count présents',
+      one: '1 présent',
+    );
+    return '$admitted admis sur $_temp0';
+  }
+
+  @override
+  String rrAbsents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absents',
+      one: '1 absent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrNotPublishable(int count) {
+    return 'Moins de $count présents';
+  }
+
+  @override
+  String get rrPublic => 'Affiché en public';
+
+  @override
+  String get rrPrivate => 'Non affiché';
+
+  @override
+  String get rrPublishLabel =>
+      'Afficher notre taux de réussite sur les pages publiques des concours';
+
+  @override
+  String rrPublishHint(int count) {
+    return 'Seulement à partir de $count candidats présents, toujours avec le nombre d\'admis, de présents et l\'année. Vous pouvez le retirer à tout moment.';
+  }
+
+  @override
+  String get rrPublishOn =>
+      'Taux de réussite affiché sur les pages publiques des concours.';
+
+  @override
+  String get rrPublishOff => 'Taux de réussite retiré des pages publiques.';
+
+  @override
+  String get rrSessionsTitle => 'Progression des candidats';
+
+  @override
+  String get rrNoSessionTitle => 'Aucune session ne vise un examen';
+
+  @override
+  String get rrNoSessionText =>
+      'Choisissez l\'examen visé par chaque session pour suivre la progression et saisir les résultats.';
+
+  @override
+  String rrEntered(int done, int total) {
+    return '$done résultats saisis sur $total';
+  }
+
+  @override
+  String get rrNoCandidate => 'Aucun candidat dans cette session.';
+
+  @override
+  String get rrNoContest => 'Aucun concours blanc publié';
+
+  @override
+  String get rrNotRanked => 'Non classé au dernier concours blanc';
+
+  @override
+  String rrLast(String mark) {
+    return 'Dernière moyenne $mark/20';
+  }
+
+  @override
+  String rrTrend(String delta) {
+    return '$delta pt';
+  }
+
+  @override
+  String rrTarget(String mark) {
+    return 'objectif $mark/20';
+  }
+
+  @override
+  String rrAboveTarget(String delta) {
+    return 'Au-dessus de l\'objectif ($delta)';
+  }
+
+  @override
+  String rrBelowTarget(String delta) {
+    return 'Sous l\'objectif ($delta)';
+  }
+
+  @override
+  String get rrOutcomeNone => 'Non saisi';
+
+  @override
+  String get rrAdmitted => 'Admis';
+
+  @override
+  String get rrFailed => 'Échoué';
+
+  @override
+  String get rrNotAdmitted => 'Non admis';
+
+  @override
+  String get rrAbsent => 'Absent';
+
+  @override
+  String get rrMention => 'Mention ou rang';
+
+  @override
+  String get rrMentionHint => 'Ex. Mention Bien, 12e';
+
+  @override
+  String get rrSave => 'Enregistrer les résultats';
+
+  @override
+  String get rrSaved => 'Résultats enregistrés.';
+
+  @override
+  String get rrMyTitle => 'Ma progression vers l\'examen';
+
+  @override
+  String get rrNoContestYet => 'Pas encore de concours blanc publié';
+
+  @override
+  String get rrOnTarget => 'Objectif atteint';
+
+  @override
+  String rrToGo(String delta) {
+    return 'Encore $delta pt';
+  }
+
+  @override
+  String rrPublicTitle(String name) {
+    return 'Prépas qui préparent au $name';
+  }
+
+  @override
+  String get rrPublicSub =>
+      'Taux de réussite publiés par les établissements eux-mêmes, à partir des résultats de leurs candidats.';
+
+  @override
+  String rrPublicDetail(int admitted, int count, String exam, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count présents',
+      one: '1 présent',
+    );
+    return '$admitted admis sur $_temp0 · $exam $year';
+  }
+
+  @override
+  String get rrPublicNote =>
+      'Seuls les établissements vérifiés par WinPlus et les taux d\'au moins 5 candidats présents apparaissent.';
 }

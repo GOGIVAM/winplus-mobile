@@ -10,6 +10,7 @@ import '../theme/win_typography.dart';
 import '../widgets/external_links.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
+import 'prepa_rates_section.dart';
 
 (String, BadgeColor) _status(AppLocalizations l, String status) => switch (status) {
       'open' => (l.concRegOpen, BadgeColor.success),
@@ -327,6 +328,8 @@ class _ConcoursDetailScreenState extends State<ConcoursDetailScreen> {
                   : st == null || st.total == 0
                       ? Text(l.concNoExam, style: WinType.bodyM(s.onMuted))
                       : _exams(s, l, st)),
+          // Lot 3 étape 11 : prépas qui publient leur taux de réussite ; rien sinon.
+          PrepaRatesSection(slug: widget.school.slug, name: widget.school.name),
           if (tips.isNotEmpty)
             _section(
                 s,

@@ -14340,4 +14340,167 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cpfOtherGoalHint => 'E.g. Customs exam, MINFI, ENIEG…';
+
+  @override
+  String get rrTitle => 'Real results and success rate';
+
+  @override
+  String get rrShort => 'Results';
+
+  @override
+  String get rrSub =>
+      'The rate is computed from the results entered: admitted out of candidates who sat, per exam and per year. Absent candidates are counted separately.';
+
+  @override
+  String get rrNoRateTitle => 'No result entered';
+
+  @override
+  String rrNoRateText(int count) {
+    return 'Enter each candidate\'s result after the exam. A rate can be published from $count candidates who sat.';
+  }
+
+  @override
+  String rrAdmittedOf(int admitted, int count) {
+    return '$admitted admitted out of $count who sat';
+  }
+
+  @override
+  String rrAbsents(int count) {
+    return '$count absent';
+  }
+
+  @override
+  String rrNotPublishable(int count) {
+    return 'Fewer than $count who sat';
+  }
+
+  @override
+  String get rrPublic => 'Shown publicly';
+
+  @override
+  String get rrPrivate => 'Not shown';
+
+  @override
+  String get rrPublishLabel =>
+      'Show our success rate on the public competitive exam pages';
+
+  @override
+  String rrPublishHint(int count) {
+    return 'Only from $count candidates who sat, always with the number admitted, the number who sat and the year. You can remove it at any time.';
+  }
+
+  @override
+  String get rrPublishOn =>
+      'Success rate shown on the public competitive exam pages.';
+
+  @override
+  String get rrPublishOff => 'Success rate removed from the public pages.';
+
+  @override
+  String get rrSessionsTitle => 'Candidates\' progress';
+
+  @override
+  String get rrNoSessionTitle => 'No session prepares for an exam';
+
+  @override
+  String get rrNoSessionText =>
+      'Choose the exam each session prepares for to follow progress and enter results.';
+
+  @override
+  String rrEntered(int done, int total) {
+    return '$done results entered out of $total';
+  }
+
+  @override
+  String get rrNoCandidate => 'No candidate in this session.';
+
+  @override
+  String get rrNoContest => 'No mock competitive exam published';
+
+  @override
+  String get rrNotRanked => 'Not ranked in the last mock exam';
+
+  @override
+  String rrLast(String mark) {
+    return 'Latest average $mark/20';
+  }
+
+  @override
+  String rrTrend(String delta) {
+    return '$delta pt';
+  }
+
+  @override
+  String rrTarget(String mark) {
+    return 'target $mark/20';
+  }
+
+  @override
+  String rrAboveTarget(String delta) {
+    return 'Above the target ($delta)';
+  }
+
+  @override
+  String rrBelowTarget(String delta) {
+    return 'Below the target ($delta)';
+  }
+
+  @override
+  String get rrOutcomeNone => 'Not entered';
+
+  @override
+  String get rrAdmitted => 'Admitted';
+
+  @override
+  String get rrFailed => 'Failed';
+
+  @override
+  String get rrNotAdmitted => 'Not admitted';
+
+  @override
+  String get rrAbsent => 'Absent';
+
+  @override
+  String get rrMention => 'Distinction or rank';
+
+  @override
+  String get rrMentionHint => 'E.g. Merit, 12th';
+
+  @override
+  String get rrSave => 'Save the results';
+
+  @override
+  String get rrSaved => 'Results saved.';
+
+  @override
+  String get rrMyTitle => 'My progress toward the exam';
+
+  @override
+  String get rrNoContestYet => 'No mock competitive exam published yet';
+
+  @override
+  String get rrOnTarget => 'Target reached';
+
+  @override
+  String rrToGo(String delta) {
+    return '$delta pt to go';
+  }
+
+  @override
+  String rrPublicTitle(String name) {
+    return 'Prep schools preparing for the $name';
+  }
+
+  @override
+  String get rrPublicSub =>
+      'Success rates published by the schools themselves, from their candidates\' results.';
+
+  @override
+  String rrPublicDetail(int admitted, int count, String exam, String year) {
+    return '$admitted admitted out of $count who sat · $exam $year';
+  }
+
+  @override
+  String get rrPublicNote =>
+      'Only schools verified by WinPlus and rates based on at least 5 candidates who sat are shown.';
 }

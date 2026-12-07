@@ -10,6 +10,7 @@ import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_subject_picker.dart';
 import '../widgets/win_widgets.dart';
+import 'prepa_results_screen.dart';
 
 /// Note sur 20 à deux décimales au plus : « 14,67 » / « 14.67 » ; « – » sans valeur.
 String contestMark(double? v) {
@@ -132,7 +133,16 @@ class _PrepaContestsScreenState extends State<PrepaContestsScreen> {
         ]),
       );
     }
-    return Scaffold(backgroundColor: s.bg, appBar: AppBar(title: Text(l.pcTitle)), body: SafeArea(child: body));
+    return Scaffold(
+        backgroundColor: s.bg,
+        appBar: AppBar(title: Text(l.pcTitle), actions: [
+          // Lot 3 étape 11 : progression, résultats réels et taux de réussite.
+          TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrepaResultsScreen())),
+              icon: const Icon(PhosphorIconsRegular.trophy),
+              label: Text(l.rrShort)),
+        ]),
+        body: SafeArea(child: body));
   }
 }
 

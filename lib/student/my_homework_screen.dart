@@ -13,6 +13,7 @@ import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
 import 'quiz_screen.dart';
 import '../shared/my_prepa_contests_card.dart';
+import '../shared/my_prepa_progress_card.dart';
 
 /// Lot 1 : note d'un devoir ramenée sur 20 (barème du professeur, 20 par
 /// défaut), au format commun : « 12,5 ».
@@ -141,8 +142,19 @@ class _MyHomeworkScreenState extends State<MyHomeworkScreen> {
     final mocks = _mocks ?? const [];
     final school = _school ?? const [];
     if (!_anyFailed && assignments.isEmpty && mocks.isEmpty && school.isEmpty) {
-      return WinEmptyState(
-          icon: PhosphorIconsRegular.clipboardText, title: l.hwEmpty, message: l.hwEmptyHint);
+      // Lot 3 étape 11 : un candidat de prépa sans devoir voit quand même sa
+      // progression et ses concours blancs (les cartes ne montrent rien sinon).
+      return RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
+          SizedBox(
+              height: 320,
+              child: WinEmptyState(
+                  icon: PhosphorIconsRegular.clipboardText, title: l.hwEmpty, message: l.hwEmptyHint)),
+          const MyPrepaProgressCard(),
+          const MyPrepaContestsCard(),
+        ]),
+      );
     }
     return RefreshIndicator(
       onRefresh: _load,
@@ -167,7 +179,8 @@ class _MyHomeworkScreenState extends State<MyHomeworkScreen> {
           _Section(l.hwSectionSchool),
           for (final h in school) _schoolCard(l, h),
         ],
-        // Lot 3 étape 10 : concours blancs de prépa ; rien sans concours.
+        // Lot 3 étapes 10 et 11 : progression et concours blancs de prépa ; rien sans session de prépa.
+        const MyPrepaProgressCard(),
         const MyPrepaContestsCard(),
       ]),
     );
