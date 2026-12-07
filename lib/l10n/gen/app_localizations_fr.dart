@@ -14261,4 +14261,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studGradesNoScore => '—';
+
+  @override
+  String get ihwEdit => 'Modifier le devoir';
+
+  @override
+  String get ihwEditNote =>
+      'Le quiz et la classe ne changent pas ; l\'avancement des élèves est gardé.';
+
+  @override
+  String get ihwNeedTitle => 'Le titre ne peut pas être vide.';
+
+  @override
+  String get ihwSaved => 'Devoir modifié.';
+
+  @override
+  String get annEdit => 'Modifier';
+
+  @override
+  String get annEditTitle => 'Modifier l\'annonce';
+
+  @override
+  String get annEditNote =>
+      'Le public et la classe ne changent pas : les destinataires ont déjà été prévenus et ne le seront pas une seconde fois.';
+
+  @override
+  String get annUpdated => 'Annonce modifiée.';
+
+  @override
+  String get annSaveError => 'La modification n\'a pas abouti. Réessayez.';
 }

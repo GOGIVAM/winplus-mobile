@@ -4179,5 +4179,14 @@
   "studGradesTitle": "My grades",
   "studGradesEmptyTitle": "No grade",
   "studGradesEmptyText": "No grade published yet.",
-  "studGradesNoScore": "—"
+  "studGradesNoScore": "—",
+  "ihwEdit": "Edit the homework",
+  "ihwEditNote": "The quiz and the class stay the same; students' progress is kept.",
+  "ihwNeedTitle": "The title cannot be empty.",
+  "ihwSaved": "Homework updated.",
+  "annEdit": "Edit",
+  "annEditTitle": "Edit the announcement",
+  "annEditNote": "The audience and the class stay the same: recipients were already notified and will not be notified again.",
+  "annUpdated": "Announcement updated.",
+  "annSaveError": "The change could not be saved. Try again."
 }

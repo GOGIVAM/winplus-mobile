@@ -14165,4 +14165,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studGradesNoScore => '—';
+
+  @override
+  String get ihwEdit => 'Edit the homework';
+
+  @override
+  String get ihwEditNote =>
+      'The quiz and the class stay the same; students\' progress is kept.';
+
+  @override
+  String get ihwNeedTitle => 'The title cannot be empty.';
+
+  @override
+  String get ihwSaved => 'Homework updated.';
+
+  @override
+  String get annEdit => 'Edit';
+
+  @override
+  String get annEditTitle => 'Edit the announcement';
+
+  @override
+  String get annEditNote =>
+      'The audience and the class stay the same: recipients were already notified and will not be notified again.';
+
+  @override
+  String get annUpdated => 'Announcement updated.';
+
+  @override
+  String get annSaveError => 'The change could not be saved. Try again.';
 }

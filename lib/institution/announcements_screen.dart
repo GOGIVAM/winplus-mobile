@@ -59,6 +59,20 @@ class _InstitutionAnnouncementsScreenState extends State<InstitutionAnnouncement
     _load();
   }
 
+  /// Corriger une annonce publiée (étape 16c) : mêmes champs que la création,
+  /// sauf le public et la classe (les destinataires sont déjà prévenus).
+  Future<void> _edit(ApiSentAnnouncement a) async {
+    final saved = await showWinBottomSheet<bool>(
+      context: context,
+      title: context.l10n.annEditTitle,
+      child: _AnnouncementForm(editing: a),
+    );
+    if (saved != true || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.l10n.annUpdated)));
+    _load();
+  }
+
   Future<void> _delete(ApiSentAnnouncement a) async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
@@ -137,6 +151,11 @@ class _InstitutionAnnouncementsScreenState extends State<InstitutionAnnouncement
                             style: WinType.labelS(s.onFaint)),
                       ),
                       IconButton(
+                        tooltip: l.annEdit,
+                        icon: Icon(PhosphorIconsRegular.pencilSimple, size: 20, color: s.onMuted),
+                        onPressed: () => _edit(a),
+                      ),
+                      IconButton(
                         tooltip: l.commonDelete,
                         icon: Icon(PhosphorIconsRegular.trash, size: 20, color: s.onMuted),
                         onPressed: () => _delete(a),
@@ -157,20 +176,22 @@ class _InstitutionAnnouncementsScreenState extends State<InstitutionAnnouncement
 }
 
 /// Formulaire de création ; se ferme avec le nombre de destinataires.
+/// Avec [editing] : correction d'une annonce publiée, se ferme avec `true`.
 class _AnnouncementForm extends StatefulWidget {
-  const _AnnouncementForm();
+  final ApiSentAnnouncement? editing;
+  const _AnnouncementForm({this.editing});
 
   @override
   State<_AnnouncementForm> createState() => _AnnouncementFormState();
 }
 
 class _AnnouncementFormState extends State<_AnnouncementForm> {
-  final _title = TextEditingController();
-  final _content = TextEditingController();
+  late final _title = TextEditingController(text: widget.editing?.title ?? '');
+  late final _content = TextEditingController(text: widget.editing?.content ?? '');
   String _audience = 'all';
-  String _type = 'info';
+  late String _type = widget.editing?.type ?? 'info';
   int? _groupId;
-  DateTime? _until;
+  late DateTime? _until = widget.editing?.expiresAt;
   List<ApiGroup> _groups = const [];
   bool _busy = false;
   String? _error;
@@ -178,6 +199,7 @@ class _AnnouncementFormState extends State<_AnnouncementForm> {
   @override
   void initState() {
     super.initState();
+    if (widget.editing != null) return;
     // Classes de l'établissement, pour viser une seule classe (facultatif).
     InstitutionService.instance.getGroups().then((g) {
       if (mounted) setState(() => _groups = g);
@@ -197,7 +219,11 @@ class _AnnouncementFormState extends State<_AnnouncementForm> {
     final now = DateTime.now();
     final d = await showDatePicker(
       context: context,
-      initialDate: _until ?? now.add(const Duration(days: 7)),
+      // Une annonce corrigée peut avoir une fin déjà passée : le calendrier
+      // n'accepte pas de date de départ avant la première date permise.
+      initialDate: _until != null && _until!.isAfter(now.add(const Duration(days: 1)))
+          ? _until!
+          : now.add(const Duration(days: 7)),
       firstDate: now.add(const Duration(days: 1)),
       lastDate: now.add(const Duration(days: 365)),
     );
@@ -216,6 +242,28 @@ class _AnnouncementFormState extends State<_AnnouncementForm> {
       _error = null;
     });
     final navigator = Navigator.of(context);
+    final editing = widget.editing;
+    if (editing != null) {
+      final changedEnd = _until != editing.expiresAt;
+      try {
+        await AnnouncementService.instance.update(
+          editing.id,
+          title: title,
+          content: content,
+          type: _type,
+          expiresAt: changedEnd ? _until : null,
+          clearExpiresAt: changedEnd && _until == null,
+        );
+        navigator.pop(true);
+      } on AnnouncementException catch (e) {
+        if (mounted) setState(() => _error = e.message ?? l.annSaveError);
+      } catch (_) {
+        if (mounted) setState(() => _error = l.commonLoadError);
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+      return;
+    }
     try {
       final count = await AnnouncementService.instance.create(
         title: title,
@@ -253,12 +301,19 @@ class _AnnouncementFormState extends State<_AnnouncementForm> {
         decoration: InputDecoration(labelText: l.annFormContent, alignLabelWithHint: true),
       ),
       const SizedBox(height: 8),
-      label(l.annFormAudience),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final (v, t) in [('all', l.annAudienceAll), ('students', l.annAudienceStudents), ('parents', l.annAudienceParents)])
-          WinChip(t, active: _audience == v, onTap: () => setState(() => _audience = v)),
-      ]),
-      const SizedBox(height: 16),
+      if (widget.editing != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Text(l.annEditNote, style: WinType.labelS(s.onFaint)),
+        )
+      else ...[
+        label(l.annFormAudience),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (v, t) in [('all', l.annAudienceAll), ('students', l.annAudienceStudents), ('parents', l.annAudienceParents)])
+            WinChip(t, active: _audience == v, onTap: () => setState(() => _audience = v)),
+        ]),
+        const SizedBox(height: 16),
+      ],
       label(l.annFormType),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final (v, t) in [('info', l.annTypeInfo), ('important', l.annTypeImportant), ('urgent', l.annTypeUrgent)])
@@ -292,7 +347,7 @@ class _AnnouncementFormState extends State<_AnnouncementForm> {
         WinAlert(_error!, type: BadgeColor.error),
       ],
       const SizedBox(height: 16),
-      WinButton(l.annPublish,
+      WinButton(widget.editing != null ? l.commonSave : l.annPublish,
           block: true, icon: PhosphorIconsRegular.paperPlaneTilt, loading: _busy, onTap: _busy ? null : _send),
       const SizedBox(height: 8),
     ]);

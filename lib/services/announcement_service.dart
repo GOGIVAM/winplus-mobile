@@ -143,6 +143,34 @@ class AnnouncementService {
     }
   }
 
+  /// Corrige une annonce publiée (lot 5, étape 16c ; PUT du serveur, étape
+  /// 1.4) : titre, message, type, date de fin. Les destinataires ne changent
+  /// pas et ne sont pas prévenus une seconde fois. La date de fin n'est
+  /// envoyée que si elle change (une date passée serait refusée).
+  Future<void> update(
+    int id, {
+    required String title,
+    required String content,
+    required String type,
+    DateTime? expiresAt,
+    bool clearExpiresAt = false,
+  }) async {
+    try {
+      await _api.dio.put('/institution/announcements/$id', data: {
+        'title': title,
+        'content': content,
+        'type': type,
+        if (clearExpiresAt)
+          'clearExpiresAt': true
+        else if (expiresAt != null)
+          'expiresAt': expiresAt.toUtc().toIso8601String(),
+      });
+    } on DioException catch (e) {
+      if (e.response != null) throw _refusal(e);
+      rethrow;
+    }
+  }
+
   Future<void> delete(int id) async {
     try {
       await _api.dio.delete('/institution/announcements/$id');

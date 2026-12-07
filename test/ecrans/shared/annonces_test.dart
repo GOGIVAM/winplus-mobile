@@ -127,5 +127,36 @@ void main() {
       expect(d.containsKey('expiresAt'), isFalse);
       expect(find.text(l.annSent(30)), findsOneWidget);
     });
+
+    // Lot 5 (étape 16c) : corriger une annonce publiée, comme sur le site.
+    testWidgets('modification : champs repris, public absent, PUT sans date de fin inchangée', (tester) async {
+      faux.repond('GET', '/institution/announcements', {'data': [envoyee(1, 'Conseil de classe')]});
+      faux.repond('PUT', '/institution/announcements/1', {'success': true});
+      await monterEcran(tester, const InstitutionAnnouncementsScreen());
+      final l = L10n.current;
+      tester.view.physicalSize = const Size(800, 2400);
+      await pomper(tester);
+      await tester.tap(find.byTooltip(l.annEdit));
+      await pomper(tester, const Duration(milliseconds: 400));
+      await reseau(tester);
+      expect(find.text(l.annEditNote), findsOneWidget);
+      expect(find.text(l.annAudienceStudents), findsNothing);
+      expect(find.widgetWithText(TextField, 'Conseil de classe'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(0), 'Conseil de classe reporte');
+      await tester.tap(find.text(l.annTypeUrgent));
+      await pomper(tester);
+      final enregistrer = find.text(l.commonSave);
+      await tester.ensureVisible(enregistrer);
+      await tester.tap(enregistrer);
+      await reseau(tester);
+      final d = faux.recues('PUT', '/institution/announcements/1').single.data as Map;
+      expect(d['title'], 'Conseil de classe reporte');
+      expect(d['content'], 'Texte');
+      expect(d['type'], 'urgent');
+      expect(d.containsKey('expiresAt'), isFalse);
+      expect(d.containsKey('clearExpiresAt'), isFalse);
+      expect(d.containsKey('audience'), isFalse);
+      expect(find.text(l.annUpdated), findsOneWidget);
+    });
   });
 }

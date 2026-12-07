@@ -23853,6 +23853,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'—'**
   String get studGradesNoScore;
+
+  /// No description provided for @ihwEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le devoir'**
+  String get ihwEdit;
+
+  /// No description provided for @ihwEditNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le quiz et la classe ne changent pas ; l\'avancement des élèves est gardé.'**
+  String get ihwEditNote;
+
+  /// No description provided for @ihwNeedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre ne peut pas être vide.'**
+  String get ihwNeedTitle;
+
+  /// No description provided for @ihwSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devoir modifié.'**
+  String get ihwSaved;
+
+  /// No description provided for @annEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get annEdit;
+
+  /// No description provided for @annEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'annonce'**
+  String get annEditTitle;
+
+  /// No description provided for @annEditNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le public et la classe ne changent pas : les destinataires ont déjà été prévenus et ne le seront pas une seconde fois.'**
+  String get annEditNote;
+
+  /// No description provided for @annUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonce modifiée.'**
+  String get annUpdated;
+
+  /// No description provided for @annSaveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La modification n\'a pas abouti. Réessayez.'**
+  String get annSaveError;
 }
 
 class _AppLocalizationsDelegate

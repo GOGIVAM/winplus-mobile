@@ -411,6 +411,26 @@ class InstitutionExamsService {
         return _list(res.data).map(HomeworkProgress.fromJson).toList();
       });
 
+  /// Modifier un devoir déjà donné (lot 5, étape 16c ; PUT du serveur, étape
+  /// 1.4) : titre, consignes, date limite. Le quiz et la classe ne changent
+  /// pas, l'avancement des élèves est gardé. La date n'est envoyée que si
+  /// elle change (une date déjà passée serait refusée).
+  Future<void> updateHomework(
+    int id, {
+    required String title,
+    required String instructions,
+    DateTime? dueDate,
+    bool clearDue = false,
+  }) =>
+      _guard(() => _api.dio.put('/institution/homework/$id', data: {
+            'title': title.trim(),
+            'instructions': instructions.trim(),
+            if (clearDue)
+              'clearDueDate': true
+            else if (dueDate != null)
+              'dueDate': _iso(dueDate),
+          }));
+
   Future<void> deleteHomework(int id) => _guard(() => _api.dio.delete('/institution/homework/$id'));
 
   // ── Bulletins ───────────────────────────────────────────────────────────

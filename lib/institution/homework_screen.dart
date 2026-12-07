@@ -328,16 +328,25 @@ class _HomeworkProgressScreenState extends State<HomeworkProgressScreen> {
   List<HomeworkProgress>? _rows;
   bool _error = false;
 
+  /// Devoir affiché, remplacé après une modification (étape 16c).
+  late InstitutionHomework _hw = widget.homework;
+
   @override
   void initState() {
     super.initState();
     _load();
   }
 
+  Future<void> _edit() async {
+    final updated = await Navigator.of(context).push<InstitutionHomework>(
+        MaterialPageRoute(builder: (_) => HomeworkEditScreen(homework: _hw)));
+    if (updated != null && mounted) setState(() => _hw = updated);
+  }
+
   Future<void> _load() async {
     setState(() => _error = false);
     try {
-      final r = await _svc.homeworkProgress(widget.homework.id);
+      final r = await _svc.homeworkProgress(_hw.id);
       if (mounted) setState(() => _rows = r);
     } catch (_) {
       if (mounted) setState(() => _error = true);
@@ -359,7 +368,7 @@ class _HomeworkProgressScreenState extends State<HomeworkProgressScreen> {
     );
     if (ok != true) return;
     try {
-      await _svc.deleteHomework(widget.homework.id);
+      await _svc.deleteHomework(_hw.id);
       if (mounted) Navigator.of(context).pop();
     } on InstitutionExamsException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
@@ -378,7 +387,11 @@ class _HomeworkProgressScreenState extends State<HomeworkProgressScreen> {
         };
     return Scaffold(
       backgroundColor: s.bg,
-      appBar: AppBar(title: Text(widget.homework.title), actions: [
+      appBar: AppBar(title: Text(_hw.title), actions: [
+        IconButton(
+            tooltip: l.ihwEdit,
+            onPressed: _edit,
+            icon: Icon(PhosphorIconsRegular.pencilSimple, size: 20, color: s.onMuted)),
         IconButton(tooltip: l.ihwDelete, onPressed: _delete, icon: Icon(PhosphorIconsRegular.trash, size: 20, color: s.onMuted)),
       ]),
       body: SafeArea(
@@ -387,8 +400,12 @@ class _HomeworkProgressScreenState extends State<HomeworkProgressScreen> {
             : rows == null
                 ? const WinLoading()
                 : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
-                    if ((widget.homework.instructions ?? '').isNotEmpty) ...[
-                      WinCard(child: Text(widget.homework.instructions!, style: WinType.bodyM(s.onStrong))),
+                    if (_hw.dueDate != null) ...[
+                      Text(l.ihwDue(WinFormat.dayMonthTime(_hw.dueDate!)), style: WinType.labelM(s.onMuted)),
+                      const SizedBox(height: 8),
+                    ],
+                    if ((_hw.instructions ?? '').isNotEmpty) ...[
+                      WinCard(child: Text(_hw.instructions!, style: WinType.bodyM(s.onStrong))),
                       const SizedBox(height: 12),
                     ],
                     if (rows.isEmpty)
@@ -412,6 +429,128 @@ class _HomeworkProgressScreenState extends State<HomeworkProgressScreen> {
                         ]),
                       ),
                   ]),
+      ),
+    );
+  }
+}
+
+/// Modifier un devoir déjà donné (lot 5, étape 16c, comme le site) : titre,
+/// consignes, date limite. Le quiz et la classe ne changent pas et
+/// l'avancement des élèves est gardé. Ferme avec le devoir modifié.
+class HomeworkEditScreen extends StatefulWidget {
+  final InstitutionHomework homework;
+  const HomeworkEditScreen({super.key, required this.homework});
+
+  @override
+  State<HomeworkEditScreen> createState() => _HomeworkEditScreenState();
+}
+
+class _HomeworkEditScreenState extends State<HomeworkEditScreen> {
+  final _svc = InstitutionExamsService.instance;
+  late final _title = TextEditingController(text: widget.homework.title);
+  late final _instructions = TextEditingController(text: widget.homework.instructions ?? '');
+  late DateTime? _due = widget.homework.dueDate;
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _instructions.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDue() async {
+    final now = DateTime.now();
+    final start = _due != null && _due!.isAfter(now) ? _due! : now.add(const Duration(days: 7));
+    final d = await showDatePicker(
+        context: context, initialDate: start, firstDate: now, lastDate: now.add(const Duration(days: 365)));
+    if (d == null || !mounted) return;
+    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: start.hour, minute: start.minute));
+    if (t == null) return;
+    setState(() => _due = DateTime(d.year, d.month, d.day, t.hour, t.minute));
+  }
+
+  Future<void> _save() async {
+    final l = context.l10n;
+    final changedDue = _due != widget.homework.dueDate;
+    String? error;
+    if (_title.text.trim().isEmpty) {
+      error = l.ihwNeedTitle;
+    } else if (changedDue && _due != null && !_due!.isAfter(DateTime.now())) {
+      error = l.ihwDueFuture;
+    }
+    setState(() => _error = error);
+    if (error != null) return;
+    setState(() => _saving = true);
+    try {
+      await _svc.updateHomework(widget.homework.id,
+          title: _title.text,
+          instructions: _instructions.text,
+          dueDate: changedDue ? _due : null,
+          clearDue: changedDue && _due == null);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.ihwSaved)));
+      final h = widget.homework;
+      final instructions = _instructions.text.trim();
+      Navigator.of(context).pop(InstitutionHomework(
+        id: h.id,
+        title: _title.text.trim(),
+        instructions: instructions.isEmpty ? null : instructions,
+        dueDate: _due,
+        groupName: h.groupName,
+        subject: h.subject,
+        students: h.students,
+        done: h.done,
+        average: h.average,
+      ));
+    } on InstitutionExamsException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = WinTheme.of(context);
+    final l = context.l10n;
+    Widget label(String t) => Padding(
+          padding: const EdgeInsets.only(top: 14, bottom: 6),
+          child: Text(t, style: WinType.labelM(s.onMuted)),
+        );
+    return Scaffold(
+      backgroundColor: s.bg,
+      appBar: AppBar(title: Text(l.ihwEdit)),
+      body: SafeArea(
+        child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
+          Text(l.ihwEditNote, style: WinType.labelM(s.onFaint)),
+          label(l.mockTitleLabel),
+          TextField(key: const ValueKey('hw-edit-title'), controller: _title, maxLength: 200),
+          label(l.ihwInstructions),
+          TextField(key: const ValueKey('hw-edit-instructions'), controller: _instructions, minLines: 2, maxLines: 5),
+          label(l.ihwDueLabel),
+          WinCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: const Icon(PhosphorIconsRegular.calendarCheck),
+              title: Text(_due == null ? l.ihwNoDue : WinFormat.dayMonthTime(_due!)),
+              trailing: _due == null
+                  ? null
+                  : IconButton(
+                      tooltip: l.ihwRemoveDue,
+                      onPressed: () => setState(() => _due = null),
+                      icon: const Icon(PhosphorIconsRegular.x)),
+              onTap: _pickDue,
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 10),
+            WinAlert(_error!, type: BadgeColor.error),
+          ],
+          const SizedBox(height: 12),
+          WinButton(l.commonSave, block: true, loading: _saving, onTap: _saving ? null : _save),
+        ]),
       ),
     );
   }

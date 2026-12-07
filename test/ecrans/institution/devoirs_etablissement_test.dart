@@ -69,4 +69,30 @@ void main() {
     await reseau(tester);
     expect(faux.recues('DELETE', '/institution/homework/3'), hasLength(1));
   });
+
+  // Lot 5 (étape 16c) : modifier un devoir déjà donné, comme sur le site.
+  testWidgets('modifier : titre vide refusé, puis PUT et titre mis à jour', (tester) async {
+    faux.repond('GET', '/institution/homework/3/progress', {'data': [], 'success': true});
+    faux.repond('PUT', '/institution/homework/3', {'success': true});
+    await monterEcran(tester,
+        const HomeworkProgressScreen(homework: InstitutionHomework(id: 3, title: 'Devoir derivees', instructions: 'Exercices 1 a 5')));
+    final l = L10n.current;
+    await tester.tap(find.byTooltip(l.ihwEdit));
+    await reseau(tester);
+    expect(find.text(l.ihwEditNote), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('hw-edit-title')), '  ');
+    await tester.tap(find.widgetWithText(WinButton, l.commonSave));
+    await pomper(tester);
+    expect(find.text(l.ihwNeedTitle), findsOneWidget);
+    expect(faux.recues('PUT', '/institution/homework/3'), isEmpty);
+    await tester.enterText(find.byKey(const ValueKey('hw-edit-title')), 'Devoir derivees (corrige)');
+    await tester.enterText(find.byKey(const ValueKey('hw-edit-instructions')), '');
+    await tester.tap(find.widgetWithText(WinButton, l.commonSave));
+    await reseau(tester);
+    await pomper(tester, const Duration(milliseconds: 400));
+    expect(faux.recues('PUT', '/institution/homework/3').single.data,
+        {'title': 'Devoir derivees (corrige)', 'instructions': ''});
+    expect(find.text('Devoir derivees (corrige)'), findsOneWidget);
+    expect(find.text('Exercices 1 a 5'), findsNothing);
+  });
 }

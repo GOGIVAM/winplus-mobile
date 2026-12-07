@@ -7075,5 +7075,14 @@
   "studGradesTitle": "Mes notes",
   "studGradesEmptyTitle": "Aucune note",
   "studGradesEmptyText": "Aucune note publiée pour le moment.",
-  "studGradesNoScore": "—"
+  "studGradesNoScore": "—",
+  "ihwEdit": "Modifier le devoir",
+  "ihwEditNote": "Le quiz et la classe ne changent pas ; l'avancement des élèves est gardé.",
+  "ihwNeedTitle": "Le titre ne peut pas être vide.",
+  "ihwSaved": "Devoir modifié.",
+  "annEdit": "Modifier",
+  "annEditTitle": "Modifier l'annonce",
+  "annEditNote": "Le public et la classe ne changent pas : les destinataires ont déjà été prévenus et ne le seront pas une seconde fois.",
+  "annUpdated": "Annonce modifiée.",
+  "annSaveError": "La modification n'a pas abouti. Réessayez."
 }
