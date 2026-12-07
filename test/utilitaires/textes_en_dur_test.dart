@@ -24,6 +24,8 @@ const _valeursTechniques = <String>{
   'Préparation concours', 'Structuré',
   // Ville proposée pour les zones d'intervention (nom propre).
   'Yaoundé',
+  // Région de la fiche établissement : liste des dix régions du serveur.
+  'Extrême-Nord',
   // Statuts et types de contenu renvoyés par le serveur.
   'Publié', 'En révision', 'Corrigé', 'Modéré', 'Épreuve', 'Épreuves',
   'épreuve', 'débutant', 'intermédiaire', 'avancé',
@@ -39,6 +41,16 @@ const _valeursTechniques = <String>{
   'HttpCache : réponse non gardée (\$e)',
 };
 
+/// Fichiers de valeurs enregistrées sur le compte, identiques à celles du site
+/// (classes, filières, concours, examens visés). Le libellé anglais affiché est
+/// à côté de chaque valeur dans le fichier ; les textes d'écran n'y sont pas.
+const _fichiersDeValeurs = <String>{
+  // Catalogue généré depuis le site (programme/index.ts, studies/catalog.ts).
+  'lib/data/study_catalog.dart',
+  // Objectifs proposés à la fin du profil élève (targetExam, niveau concours).
+  'lib/data/study_objectives.dart',
+};
+
 final _chaine = RegExp(
     r"""(['"])((?:\\.|(?!\1).)*?[àâäéèêëîïôöùûüçœÀÂÉÈÊÎÔÙÛÇ](?:\\.|(?!\1).)*?)\1""");
 
@@ -49,6 +61,7 @@ void main() {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       final chemin = f.path.replaceAll('\\', '/');
       if (chemin.contains('/l10n/')) continue;
+      if (_fichiersDeValeurs.any(chemin.endsWith)) continue;
       final lignes = f.readAsLinesSync();
       for (var i = 0; i < lignes.length; i++) {
         final l = lignes[i].trim();

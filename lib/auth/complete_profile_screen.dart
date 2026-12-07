@@ -6,6 +6,7 @@ import '../theme/win_motion.dart';
 import '../data/reference_data.dart';
 import '../data/models.dart';
 import '../data/study_catalog.dart';
+import '../data/study_objectives.dart';
 import '../services/session_manager.dart';
 import '../services/user_service.dart';
 import '../theme/win_theme.dart';
@@ -101,96 +102,49 @@ class _StudentProfileWizard extends StatefulWidget {
   State<_StudentProfileWizard> createState() => _StudentProfileWizardState();
 }
 
-class _PathOption {
-  final String id;
-  final String fr;
-  final String en;
-  final String hintFr;
-  final String hintEn;
-  final IconData icon;
-  const _PathOption(this.id, this.fr, this.en, this.hintFr, this.hintEn, this.icon);
-}
-
 class _StudentProfileWizardState extends State<_StudentProfileWizard> {
-  static const _concoursLevel = 'Préparation Concours';
-
-  static const _systems = [
-    _PathOption('primaire', 'Primaire', 'Primary', 'CM1, CM2, Class 5 et Class 6',
-        'CM1, CM2, Class 5 and Class 6', Icons.backpack_outlined),
-    _PathOption('general', 'Enseignement général', 'General education',
-        'De la 6ème à la Terminale', 'From 6ème to Terminale', Icons.menu_book_outlined),
-    _PathOption('technique', 'Enseignement technique', 'Technical education',
-        'CAP, séries F, G et industrielles', 'CAP, F, G and industrial series', Icons.build_outlined),
-    _PathOption('anglo', 'Sous-système anglophone', 'English-speaking sub-system',
-        'Form 1 à Upper Sixth, GCE', 'Form 1 to Upper Sixth, GCE', Icons.translate_outlined),
-    _PathOption('superieur', 'Enseignement supérieur', 'Higher education',
-        'Université, écoles, BTS, HND', 'University, schools, BTS, HND', Icons.school_outlined),
-    _PathOption('concours', 'Objectif concours', 'Competitive exam',
-        'Je prépare un concours, sans classe', 'I am preparing a competitive exam, with no class',
-        Icons.emoji_events_outlined),
+  /// Enseignements proposés à la première étape (libellés dans les fichiers de langue).
+  static const _systems = <(String, IconData)>[
+    ('primaire', PhosphorIconsRegular.backpack),
+    ('general', PhosphorIconsRegular.bookOpen),
+    ('technique', PhosphorIconsRegular.wrench),
+    ('anglo', PhosphorIconsRegular.translate),
+    ('superieur', PhosphorIconsRegular.graduationCap),
+    ('concours', PhosphorIconsRegular.trophy),
   ];
-
-  static const _trackHints = {
-    'universite': ['Licence, Master, Doctorat (LMD)', 'Bachelor, Master, PhD'],
-    'ingenieur': ['2 ans de prépa, puis 3 ans de spécialité', '2 preparatory years, then 3 years of specialisation'],
-    'court': ['Deux ans, diplôme professionnel', 'Two years, vocational diploma'],
-    'sante': ['Médecine, pharmacie, soins', 'Medicine, pharmacy, nursing'],
-  };
-  static const _trackIcons = {
-    'universite': Icons.school_outlined,
-    'ingenieur': Icons.settings_outlined,
-    'court': Icons.work_outline,
-    'sante': Icons.medical_services_outlined,
+  static const _trackIcons = <String, IconData>{
+    'universite': PhosphorIconsRegular.graduationCap,
+    'ingenieur': PhosphorIconsRegular.gear,
+    'court': PhosphorIconsRegular.briefcase,
+    'sante': PhosphorIconsRegular.firstAidKit,
   };
   static const _domainIcons = <String, IconData>{
-    'atom': Icons.science_outlined,
-    'cpu': Icons.memory_outlined,
-    'code': Icons.code,
-    'stethoscope': Icons.medical_services_outlined,
-    'heart': Icons.monitor_heart_outlined,
-    'scale': Icons.balance_outlined,
-    'trending': Icons.trending_up,
-    'languages': Icons.translate_outlined,
-    'users': Icons.groups_outlined,
-    'megaphone': Icons.campaign_outlined,
-    'school': Icons.school_outlined,
-    'sprout': Icons.spa_outlined,
-    'leaf': Icons.eco_outlined,
-    'ruler': Icons.architecture_outlined,
-    'sigma': Icons.functions,
-    'building': Icons.apartment_outlined,
-    'zap': Icons.bolt_outlined,
-    'cog': Icons.settings_outlined,
-    'flask': Icons.biotech_outlined,
-    'mountain': Icons.terrain_outlined,
-    'chart': Icons.bar_chart_outlined,
-    'briefcase': Icons.work_outline,
-    'wrench': Icons.build_outlined,
-    'utensils': Icons.restaurant_outlined,
+    'atom': PhosphorIconsRegular.atom,
+    'cpu': PhosphorIconsRegular.cpu,
+    'code': PhosphorIconsRegular.code,
+    'stethoscope': PhosphorIconsRegular.firstAidKit,
+    'heart': PhosphorIconsRegular.heartbeat,
+    'scale': PhosphorIconsRegular.scales,
+    'trending': PhosphorIconsRegular.trendUp,
+    'languages': PhosphorIconsRegular.translate,
+    'users': PhosphorIconsRegular.usersThree,
+    'megaphone': PhosphorIconsRegular.megaphone,
+    'school': PhosphorIconsRegular.graduationCap,
+    'sprout': PhosphorIconsRegular.plant,
+    'leaf': PhosphorIconsRegular.leaf,
+    'ruler': PhosphorIconsRegular.ruler,
+    'sigma': PhosphorIconsRegular.function,
+    'building': PhosphorIconsRegular.buildings,
+    'zap': PhosphorIconsRegular.lightning,
+    'cog': PhosphorIconsRegular.gear,
+    'flask': PhosphorIconsRegular.flask,
+    'mountain': PhosphorIconsRegular.mountains,
+    'chart': PhosphorIconsRegular.chartBar,
+    'briefcase': PhosphorIconsRegular.briefcase,
+    'wrench': PhosphorIconsRegular.wrench,
+    'utensils': PhosphorIconsRegular.forkKnife,
   };
   static const _primaryLevels = ['CM1', 'CM2', 'Class 5', 'Class 6'];
-  static const _generalSeries = {
-    'A': ['Lettres', 'Arts'],
-    'C': ['Maths et sciences physiques', 'Maths and physical sciences'],
-    'D': ['Maths et sciences naturelles', 'Maths and natural sciences'],
-    'E': ['Maths et technique', 'Maths and technology'],
-    'TI': ['Technologies de l’information', 'Information technology'],
-  };
-  /// Examen préparé dans une classe : proposé comme objectif.
-  static const _examOf = <String, String>{
-    '6e': 'BEPC', '5e': 'BEPC', '4e': 'BEPC', '3e': 'BEPC',
-    '2nde': 'Probatoire', '1ere': 'Probatoire', 'tle': 'Baccalauréat',
-    'tc1': 'CAP', 'tc2': 'CAP', 'tc3': 'CAP', 'tc4': 'CAP',
-    'tc2nde': 'Probatoire technique', 'tc1ere': 'Probatoire technique', 'tctle': 'Baccalauréat technique',
-    'f1': 'GCE O Level', 'f2': 'GCE O Level', 'f3': 'GCE O Level', 'f4': 'GCE O Level', 'f5': 'GCE O Level',
-    'ls': 'GCE A Level', 'us': 'GCE A Level',
-    'tf1': 'CAP', 'tf2': 'CAP', 'tf3': 'CAP', 'tf4': 'CAP',
-  };
-  static const _concours = [
-    'ENSP Yaoundé', 'ENSPM Maroua', 'FMSB', 'ENS Yaoundé', 'ENS Bambili', 'ENSET Douala', 'ENAM', 'IRIC',
-    'ESSTIC', 'ESSEC Douala', 'IUT Douala', 'IUT Ngaoundéré', 'FASA Dschang', 'EGEM Meiganga', 'ENIEG',
-    'IDE / IMSP', 'EMIA', 'Police nationale', 'Gendarmerie', 'Douanes', 'Trésor / MINFI', 'Impôts',
-  ];
 
   String _step = 'system';
   String? _system, _track, _primary, _series, _objectif;
@@ -213,7 +167,55 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
     super.dispose();
   }
 
+  /// Catalogue du site : libellé français enregistré, anglais pour l'affichage.
   String _t(String fr, String en) => L10n.isEn ? en : fr;
+
+  String _systemTitle(String id) {
+    final l = context.l10n;
+    return switch (id) {
+      'primaire' => l.cpfSysPrimary,
+      'general' => l.cpfSysGeneral,
+      'technique' => l.cpfSysTechnical,
+      'anglo' => l.cpfSysAnglo,
+      'superieur' => l.cpfSysHigher,
+      _ => l.cpfSysConcours,
+    };
+  }
+
+  String _systemHint(String id) {
+    final l = context.l10n;
+    return switch (id) {
+      'primaire' => l.cpfSysPrimaryHint,
+      'general' => l.cpfSysGeneralHint,
+      'technique' => l.cpfSysTechnicalHint,
+      'anglo' => l.cpfSysAngloHint,
+      'superieur' => l.cpfSysHigherHint,
+      _ => l.cpfSysConcoursHint,
+    };
+  }
+
+  String _trackHint(String id) {
+    final l = context.l10n;
+    return switch (id) {
+      'universite' => l.cpfTrackUniversityHint,
+      'ingenieur' => l.cpfTrackEngineerHint,
+      'court' => l.cpfTrackShortHint,
+      _ => l.cpfTrackHealthHint,
+    };
+  }
+
+  /// Nom d'une série de l'enseignement général (A, C, D, E, TI).
+  String? _generalSeriesName(String code) {
+    final l = context.l10n;
+    return switch (code) {
+      'A' => l.cpfSeriesA,
+      'C' => l.cpfSeriesC,
+      'D' => l.cpfSeriesD,
+      'E' => l.cpfSeriesE,
+      'TI' => l.cpfSeriesTI,
+      _ => null,
+    };
+  }
   bool get _higher => _system == 'superieur';
   bool get _needsSeries => _level != null && _level!.series.isNotEmpty;
 
@@ -249,7 +251,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
 
   /// Niveau enregistré sur le profil : « Terminale C », « Licence 2 », « CM2 ».
   String get _profileLevel {
-    if (_system == 'concours') return _concoursLevel;
+    if (_system == 'concours') return studyConcoursLevel;
     if (_system == 'primaire') return _primary ?? '';
     final label = _level?.label ?? '';
     return _needsSeries && _series != null ? '$label $_series' : label;
@@ -257,11 +259,11 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
 
   /// Série ou filière enregistrée sur le profil, dans la même forme que le site.
   String get _specialization {
-    if (_system == 'concours') return _concoursLevel;
+    if (_system == 'concours') return studyConcoursLevel;
     if (_higher) return _filiere.trim();
     if (_needsSeries && _series != null) {
       final name = studySeriesLabels[_series];
-      return name != null ? '$_series · $name' : 'Série $_series';
+      return name != null ? '$_series · $name' : studySeriesValue(_series!);
     }
     return '';
   }
@@ -374,38 +376,31 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
     if (picked != null) setState(() => _dateOfBirth = picked);
   }
 
-  String get _title => switch (_step) {
-        'system' => _t('Quel enseignement suis-tu ?', 'Which type of education are you in?'),
-        'track' => _t('Quel est ton parcours ?', 'What is your path?'),
-        'level' => _higher
-            ? _t('En quelle année es-tu ?', 'Which year are you in?')
-            : _t('En quelle classe es-tu ?', 'Which class are you in?'),
-        'series' => _t('Quelle est ta série ?', 'What is your series?'),
-        'filiere' => (_level?.id.startsWith('prepa') ?? false)
-            ? _t('Quel cycle préparatoire suis-tu ?', 'Which preparatory cycle are you in?')
-            : _t('Quelle est ta filière ?', 'What is your field of study?'),
-        _ => context.l10n.authStudentGoalTitle,
-      };
+  String get _title {
+    final l = context.l10n;
+    return switch (_step) {
+      'system' => l.cpfTitleSystem,
+      'track' => l.cpfTitleTrack,
+      'level' => _higher ? l.cpfTitleYear : l.cpfTitleClass,
+      'series' => l.cpfTitleSeries,
+      'filiere' => (_level?.id.startsWith('prepa') ?? false) ? l.cpfTitlePrepa : l.cpfTitleFiliere,
+      _ => l.authStudentGoalTitle,
+    };
+  }
 
-  String get _subtitle => switch (_step) {
-        'system' => _t('Du primaire au supérieur : on commence par ton enseignement, puis ta classe.',
-            'From primary to higher education: we start with your type of education, then your class.'),
-        'track' => _t('Chaque parcours a ses années et ses filières.',
-            'Each path has its own years and programmes.'),
-        'level' => _t('Le programme, les annales et WinAI s’adaptent à ta classe.',
-            'The syllabus, past papers and WinAI adapt to your class.'),
-        'series' => _t('Ta série règle les matières, les épreuves et les coefficients.',
-            'Your series sets your subjects, papers and coefficients.'),
-        'filiere' => (_level?.id.startsWith('prepa') ?? false)
-            ? _t('Les deux années de prépa forment un tronc commun. La spécialité se choisit à l’entrée en cycle ingénieur.',
-                'The two preparatory years are a common core. You choose your specialisation when you enter the engineering cycle.')
-            : _track == 'ingenieur'
-                ? _t('Le cycle ingénieur dure trois ans : choisis ta spécialité.',
-                    'The engineering cycle lasts three years: choose your specialisation.')
-                : _t('Choisis ton domaine, puis ta filière. Tu peux aussi la rechercher.',
-                    'Choose your domain, then your programme. You can also search for it.'),
-        _ => context.l10n.authStudentGoalHint,
-      };
+  String get _subtitle {
+    final l = context.l10n;
+    return switch (_step) {
+      'system' => l.cpfSubSystem,
+      'track' => l.cpfSubTrack,
+      'level' => l.cpfSubLevel,
+      'series' => l.cpfSubSeries,
+      'filiere' => (_level?.id.startsWith('prepa') ?? false)
+          ? l.cpfSubPrepa
+          : (_track == 'ingenieur' ? l.cpfSubEngineer : l.cpfSubFiliere),
+      _ => l.authStudentGoalHint,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -423,8 +418,8 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
             height: 40,
             child: IconButton(
               padding: EdgeInsets.zero,
-              icon: Icon(Icons.arrow_back, color: s.onStrong),
-              tooltip: _t('Étape précédente', 'Previous step'),
+              icon: Icon(PhosphorIconsRegular.arrowLeft, color: s.onStrong),
+              tooltip: l10n.cpfPrevStep,
               onPressed: _saving ? null : _back,
             ),
           ),
@@ -461,21 +456,21 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
     switch (_step) {
       case 'system':
         return Column(children: [
-          for (final o in _systems)
+          for (final (id, icon) in _systems)
             _card(s,
-                title: _t(o.fr, o.en),
-                hint: _t(o.hintFr, o.hintEn),
-                icon: o.icon,
-                active: _system == o.id,
-                onTap: () => _pickSystem(o.id)),
+                title: _systemTitle(id),
+                hint: _systemHint(id),
+                icon: icon,
+                active: _system == id,
+                onTap: () => _pickSystem(id)),
         ]);
       case 'track':
         return Column(children: [
           for (final t in studyTracks)
             _card(s,
                 title: _t(t.label, t.labelEn),
-                hint: _t(_trackHints[t.id]![0], _trackHints[t.id]![1]),
-                icon: _trackIcons[t.id] ?? Icons.school_outlined,
+                hint: _trackHint(t.id),
+                icon: _trackIcons[t.id] ?? PhosphorIconsRegular.graduationCap,
                 active: _track == t.id,
                 onTap: () => _pickTrack(t.id)),
         ]);
@@ -509,10 +504,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
           for (final code in level.series)
             (
               code,
-              studySeriesLabels[code] ??
-                  (_generalSeries[code] == null
-                      ? null
-                      : _t(_generalSeries[code]![0], _generalSeries[code]![1])),
+              studySeriesLabels[code] ?? _generalSeriesName(code),
               _series == code,
               () => setState(() {
                     _series = code;
@@ -544,9 +536,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
       list = hits.isEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Text(
-                  _t('Aucune filière trouvée. Saisis la tienne ci-dessous.',
-                      'No programme found. Type yours below.'),
+              child: Text(context.l10n.cpfNoFiliere,
                   style: WinType.bodyM(s.onMuted)),
             )
           : _chips(s, [
@@ -573,8 +563,8 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
               title: _t(d.fr, d.en),
               hint: d.items.any((f) => f.fr == _filiere)
                   ? _filiere
-                  : _t('${d.items.length} filières', '${d.items.length} programmes'),
-              icon: _domainIcons[d.icon] ?? Icons.school_outlined,
+                  : context.l10n.cpfFiliereCount(d.items.length),
+              icon: _domainIcons[d.icon] ?? PhosphorIconsRegular.graduationCap,
               active: d.items.any((f) => f.fr == _filiere),
               onTap: () => setState(() => _domain = d)),
       ]);
@@ -583,9 +573,8 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
       TextField(
         onChanged: (v) => setState(() => _query = v),
         decoration: InputDecoration(
-          hintText: _t('Rechercher une filière (ex. génie civil, droit…)',
-              'Search for a programme (e.g. civil engineering, law…)'),
-          prefixIcon: Icon(Icons.search, color: s.onMuted, size: 20),
+          hintText: context.l10n.cpfSearchFiliere,
+          prefixIcon: Icon(PhosphorIconsRegular.magnifyingGlass, color: s.onMuted, size: 20),
           filled: true,
           fillColor: s.surface,
           border: OutlineInputBorder(
@@ -599,7 +588,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
       list,
       const SizedBox(height: 18),
       // Filière absente du catalogue : saisie libre, gardée telle quelle.
-      Text(_t('Autre filière (à préciser)', 'Another programme (please specify)'),
+      Text(context.l10n.cpfOtherFiliere,
           style: WinType.labelS(s.onStrong).copyWith(fontWeight: FontWeight.w700)),
       const SizedBox(height: 6),
       Row(children: [
@@ -610,7 +599,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               counterText: '',
-              hintText: _t('Ex. Génie pétrolier', 'E.g. Petroleum engineering'),
+              hintText: context.l10n.cpfOtherFiliereHint,
               filled: true,
               fillColor: s.surface,
               border: OutlineInputBorder(
@@ -626,7 +615,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
           onPressed: _otherFiliereCtrl.text.trim().isEmpty
               ? null
               : () => _pickFiliere(_otherFiliereCtrl.text),
-          child: Text(_t('Utiliser', 'Use')),
+          child: Text(context.l10n.cpfUse),
         ),
       ]),
     ]);
@@ -634,36 +623,20 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
 
   /// Objectifs proposés : l'examen ou le diplôme de la classe, puis les concours.
   List<String> get _objectifs {
-    if (_system == 'concours') return [..._concours, 'Autre'];
+    if (_system == 'concours') return [...studyConcours, 'Autre'];
     if (_system == 'primaire') {
       return (_primary ?? '').startsWith('Class')
-          ? ['FSLC', 'Common Entrance', 'Autre']
-          : ['CEP', 'Concours d’entrée en 6ème', 'Autre'];
+          ? [...studyPrimaryExamsEn, 'Autre']
+          : [...studyPrimaryExamsFr, 'Autre'];
     }
     final level = _level;
     if (level == null) return ['Autre'];
-    if (level.track != null) {
-      final diploma = switch (level.id) {
-        'l1' || 'l2' || 'l3' => 'Licence',
-        'm1' || 'm2' => 'Master',
-        'doc' => 'Doctorat',
-        'prepa1' || 'prepa2' => 'Admission en cycle ingénieur',
-        'ing1' || 'ing2' || 'ing3' => 'Diplôme d’ingénieur',
-        'bts1' || 'bts2' => 'BTS',
-        'hnd1' || 'hnd2' => 'HND',
-        'dut1' || 'dut2' => 'DUT',
-        _ => 'Doctorat en médecine ou diplôme de santé',
-      };
-      return [diploma, ..._concours, 'Autre'];
-    }
-    final exam = _examOf[level.id];
-    final official = exam != null && exam.startsWith('Baccalauréat') && _series != null
-        ? 'Baccalauréat $_series'
-        : exam;
+    if (level.track != null) return [studyDiplomaOf(level.id), ...studyConcours, 'Autre'];
+    final official = studyOfficialExam(level.id, _series);
     const lycee = ['2nde', '1ere', 'tle', 'tc2nde', 'tc1ere', 'tctle', 'ls', 'us'];
     return [
       if (official != null) official,
-      if (lycee.contains(level.id)) ..._concours.take(8),
+      if (lycee.contains(level.id)) ...studyConcours.take(8),
       'Autre',
     ];
   }
@@ -687,7 +660,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             counterText: '',
-            hintText: _t('Ex. Concours des douanes, MINFI, ENIEG…', 'E.g. Customs exam, MINFI, ENIEG…'),
+            hintText: context.l10n.cpfOtherGoalHint,
             filled: true,
             fillColor: s.surface,
             border: OutlineInputBorder(
@@ -775,7 +748,7 @@ class _StudentProfileWizardState extends State<_StudentProfileWizard> {
                             : s.onMuted)),
               ]),
             ),
-            Icon(Icons.arrow_forward,
+            Icon(PhosphorIconsRegular.arrowRight,
                 size: 18, color: active ? WinColors.cream50 : s.onMuted),
           ]),
         ),

@@ -23907,6 +23907,264 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'La modification n\'a pas abouti. Réessayez.'**
   String get annSaveError;
+
+  /// No description provided for @cpfSysPrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Primaire'**
+  String get cpfSysPrimary;
+
+  /// No description provided for @cpfSysPrimaryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'CM1, CM2, Class 5 et Class 6'**
+  String get cpfSysPrimaryHint;
+
+  /// No description provided for @cpfSysGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enseignement général'**
+  String get cpfSysGeneral;
+
+  /// No description provided for @cpfSysGeneralHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'De la 6ème à la Terminale'**
+  String get cpfSysGeneralHint;
+
+  /// No description provided for @cpfSysTechnical.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enseignement technique'**
+  String get cpfSysTechnical;
+
+  /// No description provided for @cpfSysTechnicalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'CAP, séries F, G et industrielles'**
+  String get cpfSysTechnicalHint;
+
+  /// No description provided for @cpfSysAnglo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-système anglophone'**
+  String get cpfSysAnglo;
+
+  /// No description provided for @cpfSysAngloHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Form 1 à Upper Sixth, GCE'**
+  String get cpfSysAngloHint;
+
+  /// No description provided for @cpfSysHigher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enseignement supérieur'**
+  String get cpfSysHigher;
+
+  /// No description provided for @cpfSysHigherHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Université, écoles, BTS, HND'**
+  String get cpfSysHigherHint;
+
+  /// No description provided for @cpfSysConcours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif concours'**
+  String get cpfSysConcours;
+
+  /// No description provided for @cpfSysConcoursHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je prépare un concours, sans classe'**
+  String get cpfSysConcoursHint;
+
+  /// No description provided for @cpfTrackUniversityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Licence, Master, Doctorat (LMD)'**
+  String get cpfTrackUniversityHint;
+
+  /// No description provided for @cpfTrackEngineerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 ans de prépa, puis 3 ans de spécialité'**
+  String get cpfTrackEngineerHint;
+
+  /// No description provided for @cpfTrackShortHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux ans, diplôme professionnel'**
+  String get cpfTrackShortHint;
+
+  /// No description provided for @cpfTrackHealthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecine, pharmacie, soins'**
+  String get cpfTrackHealthHint;
+
+  /// No description provided for @cpfSeriesA.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres'**
+  String get cpfSeriesA;
+
+  /// No description provided for @cpfSeriesC.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maths et sciences physiques'**
+  String get cpfSeriesC;
+
+  /// No description provided for @cpfSeriesD.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maths et sciences naturelles'**
+  String get cpfSeriesD;
+
+  /// No description provided for @cpfSeriesE.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maths et technique'**
+  String get cpfSeriesE;
+
+  /// No description provided for @cpfSeriesTI.
+  ///
+  /// In fr, this message translates to:
+  /// **'Technologies de l’information'**
+  String get cpfSeriesTI;
+
+  /// No description provided for @cpfTitleSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel enseignement suis-tu ?'**
+  String get cpfTitleSystem;
+
+  /// No description provided for @cpfTitleTrack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel est ton parcours ?'**
+  String get cpfTitleTrack;
+
+  /// No description provided for @cpfTitleYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'En quelle année es-tu ?'**
+  String get cpfTitleYear;
+
+  /// No description provided for @cpfTitleClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'En quelle classe es-tu ?'**
+  String get cpfTitleClass;
+
+  /// No description provided for @cpfTitleSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle est ta série ?'**
+  String get cpfTitleSeries;
+
+  /// No description provided for @cpfTitlePrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel cycle préparatoire suis-tu ?'**
+  String get cpfTitlePrepa;
+
+  /// No description provided for @cpfTitleFiliere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle est ta filière ?'**
+  String get cpfTitleFiliere;
+
+  /// No description provided for @cpfSubSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du primaire au supérieur : on commence par ton enseignement, puis ta classe.'**
+  String get cpfSubSystem;
+
+  /// No description provided for @cpfSubTrack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque parcours a ses années et ses filières.'**
+  String get cpfSubTrack;
+
+  /// No description provided for @cpfSubLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le programme, les annales et WinAI s’adaptent à ta classe.'**
+  String get cpfSubLevel;
+
+  /// No description provided for @cpfSubSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta série règle les matières, les épreuves et les coefficients.'**
+  String get cpfSubSeries;
+
+  /// No description provided for @cpfSubPrepa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux années de prépa forment un tronc commun. La spécialité se choisit à l’entrée en cycle ingénieur.'**
+  String get cpfSubPrepa;
+
+  /// No description provided for @cpfSubEngineer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le cycle ingénieur dure trois ans : choisis ta spécialité.'**
+  String get cpfSubEngineer;
+
+  /// No description provided for @cpfSubFiliere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ton domaine, puis ta filière. Tu peux aussi la rechercher.'**
+  String get cpfSubFiliere;
+
+  /// No description provided for @cpfPrevStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape précédente'**
+  String get cpfPrevStep;
+
+  /// No description provided for @cpfNoFiliere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune filière trouvée. Saisis la tienne ci-dessous.'**
+  String get cpfNoFiliere;
+
+  /// No description provided for @cpfFiliereCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 filière} other{{count} filières}}'**
+  String cpfFiliereCount(int count);
+
+  /// No description provided for @cpfSearchFiliere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une filière (ex. génie civil, droit…)'**
+  String get cpfSearchFiliere;
+
+  /// No description provided for @cpfOtherFiliere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre filière (à préciser)'**
+  String get cpfOtherFiliere;
+
+  /// No description provided for @cpfOtherFiliereHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Génie pétrolier'**
+  String get cpfOtherFiliereHint;
+
+  /// No description provided for @cpfUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser'**
+  String get cpfUse;
+
+  /// No description provided for @cpfOtherGoalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Concours des douanes, MINFI, ENIEG…'**
+  String get cpfOtherGoalHint;
 }
 
 class _AppLocalizationsDelegate

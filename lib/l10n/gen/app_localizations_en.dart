@@ -14194,4 +14194,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get annSaveError => 'The change could not be saved. Try again.';
+
+  @override
+  String get cpfSysPrimary => 'Primary';
+
+  @override
+  String get cpfSysPrimaryHint => 'CM1, CM2, Class 5 and Class 6';
+
+  @override
+  String get cpfSysGeneral => 'General education';
+
+  @override
+  String get cpfSysGeneralHint => 'From 6ème to Terminale';
+
+  @override
+  String get cpfSysTechnical => 'Technical education';
+
+  @override
+  String get cpfSysTechnicalHint => 'CAP, F, G and industrial series';
+
+  @override
+  String get cpfSysAnglo => 'English-speaking sub-system';
+
+  @override
+  String get cpfSysAngloHint => 'Form 1 to Upper Sixth, GCE';
+
+  @override
+  String get cpfSysHigher => 'Higher education';
+
+  @override
+  String get cpfSysHigherHint => 'University, schools, BTS, HND';
+
+  @override
+  String get cpfSysConcours => 'Competitive exam';
+
+  @override
+  String get cpfSysConcoursHint =>
+      'I am preparing a competitive exam, with no class';
+
+  @override
+  String get cpfTrackUniversityHint => 'Bachelor, Master, PhD';
+
+  @override
+  String get cpfTrackEngineerHint =>
+      '2 preparatory years, then 3 years of specialisation';
+
+  @override
+  String get cpfTrackShortHint => 'Two years, vocational diploma';
+
+  @override
+  String get cpfTrackHealthHint => 'Medicine, pharmacy, nursing';
+
+  @override
+  String get cpfSeriesA => 'Arts';
+
+  @override
+  String get cpfSeriesC => 'Maths and physical sciences';
+
+  @override
+  String get cpfSeriesD => 'Maths and natural sciences';
+
+  @override
+  String get cpfSeriesE => 'Maths and technology';
+
+  @override
+  String get cpfSeriesTI => 'Information technology';
+
+  @override
+  String get cpfTitleSystem => 'Which type of education are you in?';
+
+  @override
+  String get cpfTitleTrack => 'What is your path?';
+
+  @override
+  String get cpfTitleYear => 'Which year are you in?';
+
+  @override
+  String get cpfTitleClass => 'Which class are you in?';
+
+  @override
+  String get cpfTitleSeries => 'What is your series?';
+
+  @override
+  String get cpfTitlePrepa => 'Which preparatory cycle are you in?';
+
+  @override
+  String get cpfTitleFiliere => 'What is your field of study?';
+
+  @override
+  String get cpfSubSystem =>
+      'From primary to higher education: we start with your type of education, then your class.';
+
+  @override
+  String get cpfSubTrack => 'Each path has its own years and programmes.';
+
+  @override
+  String get cpfSubLevel =>
+      'The syllabus, past papers and WinAI adapt to your class.';
+
+  @override
+  String get cpfSubSeries =>
+      'Your series sets your subjects, papers and coefficients.';
+
+  @override
+  String get cpfSubPrepa =>
+      'The two preparatory years are a common core. You choose your specialisation when you enter the engineering cycle.';
+
+  @override
+  String get cpfSubEngineer =>
+      'The engineering cycle lasts three years: choose your specialisation.';
+
+  @override
+  String get cpfSubFiliere =>
+      'Choose your domain, then your programme. You can also search for it.';
+
+  @override
+  String get cpfPrevStep => 'Previous step';
+
+  @override
+  String get cpfNoFiliere => 'No programme found. Type yours below.';
+
+  @override
+  String cpfFiliereCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count programmes',
+      one: '1 programme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cpfSearchFiliere =>
+      'Search for a programme (e.g. civil engineering, law…)';
+
+  @override
+  String get cpfOtherFiliere => 'Another programme (please specify)';
+
+  @override
+  String get cpfOtherFiliereHint => 'E.g. Petroleum engineering';
+
+  @override
+  String get cpfUse => 'Use';
+
+  @override
+  String get cpfOtherGoalHint => 'E.g. Customs exam, MINFI, ENIEG…';
 }

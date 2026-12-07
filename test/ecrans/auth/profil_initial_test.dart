@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:winplus/auth/complete_profile_screen.dart';
 import 'package:winplus/auth/onboarding_success_screen.dart';
@@ -20,62 +21,117 @@ void main() {
   group('Eleve', () {
     setUp(() => sessionRole('student'));
 
-    testWidgets('etape 1 : niveau, date de naissance facultative, « Continuer » inactif jusqu\'au choix', (tester) async {
+    /// Écran haut : toutes les cartes et pastilles restent visibles sans défiler.
+    Future<void> monterProfil(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(800, 3200);
       await monterEcran(tester, const CompleteProfileScreen());
-      final l = L10n.current;
-      expect(find.text(l.authStudentLevelTitle), findsOneWidget);
-      expect(find.text(l.authStudentLevelHint), findsOneWidget);
-      expect(find.text(l.authDobOptional), findsOneWidget);
-      expect(tester.widget<WinButton>(_bouton(l.commonContinue)).onTap, isNull);
-      await tester.tap(find.text('BAC'));
+      tester.view.physicalSize = const Size(800, 3200);
       await pomper(tester);
-      expect(tester.widget<WinButton>(_bouton(l.commonContinue)).onTap, isNotNull);
+    }
+
+    Future<void> toucher(WidgetTester tester, Finder f) async {
+      await tester.tap(f);
+      await pomper(tester);
+    }
+
+    testWidgets('etape 1 : enseignement, puis classe ; « Continuer » inactif tant que rien n\'est choisi', (tester) async {
+      await monterProfil(tester);
+      final l = L10n.current;
+      expect(find.text(l.cpfTitleSystem), findsOneWidget);
+      expect(find.text(l.cpfSubSystem), findsOneWidget);
+      for (final t in [l.cpfSysPrimary, l.cpfSysGeneral, l.cpfSysTechnical, l.cpfSysAnglo, l.cpfSysHigher, l.cpfSysConcours]) {
+        expect(find.text(t), findsOneWidget);
+      }
+      expect(find.text(l.authDobOptional), findsNothing, reason: 'la date de naissance est demandee a la derniere etape');
+      expect(find.byTooltip(l.cpfPrevStep), findsNothing);
+      expect(tester.widget<WinButton>(_bouton(l.commonContinue)).onTap, isNull);
+      await toucher(tester, find.text(l.cpfSysGeneral));
+      expect(find.text(l.cpfTitleClass), findsOneWidget);
+      expect(tester.widget<WinButton>(_bouton(l.commonContinue)).onTap, isNull);
+      expect(find.byTooltip(l.cpfPrevStep), findsOneWidget);
     });
 
-    testWidgets('trois etapes puis « Terminer » : profil enregistre avec niveau, filiere et objectif, ecran de succes', (tester) async {
+    testWidgets('Terminale C : classe, serie puis objectif ; profil et « Mon programme » enregistres, ecran de succes', (tester) async {
       faux.repond('PUT', '/users/profile', {});
-      await monterEcran(tester, const CompleteProfileScreen());
+      faux.repond('PUT', '/curriculum/me/selection', {});
+      await monterProfil(tester);
       final l = L10n.current;
-      await tester.tap(find.text('BAC'));
-      await pomper(tester);
-      await tester.tap(_bouton(l.commonContinue));
-      await pomper(tester);
-      expect(find.text(l.authStudentStreamTitle), findsOneWidget);
-      expect(find.text(l.authDobOptional), findsNothing, reason: 'la date de naissance n\'est demandee qu\'a l\'etape 1');
-      expect(tester.widget<WinButton>(_bouton(l.commonContinue)).onTap, isNull);
-      await tester.tap(find.text(l.authOptScience));
-      await pomper(tester);
-      await tester.tap(_bouton(l.commonContinue));
-      await pomper(tester);
+      await toucher(tester, find.text(l.cpfSysGeneral));
+      await toucher(tester, find.text('Terminale'));
+      expect(find.text(l.cpfTitleSeries), findsOneWidget);
+      expect(find.text(l.cpfSeriesC), findsOneWidget);
+      await toucher(tester, find.text('C'));
       expect(find.text(l.authStudentGoalTitle), findsOneWidget);
-      expect(_bouton(l.authFinish), findsOneWidget);
-      await tester.tap(find.text('BAC C'));
-      await pomper(tester);
+      expect(find.text(l.authDobOptional), findsOneWidget);
+      expect(tester.widget<WinButton>(_bouton(l.authFinish)).onTap, isNull);
+      await toucher(tester, find.text('Baccalauréat C'));
       await tester.tap(_bouton(l.authFinish));
       await reseau(tester);
       await pomper(tester, const Duration(milliseconds: 500));
-      expect(faux.recues('PUT', '/users/profile').single.data, {'level': 'BAC', 'specialization': 'Scientifique', 'targetExam': 'BAC C'});
+      expect(faux.recues('PUT', '/users/profile').single.data,
+          {'level': 'Terminale C', 'specialization': 'Série C', 'targetExam': 'Baccalauréat C'});
+      expect(faux.recues('PUT', '/curriculum/me/selection').single.data, {'level': 'tle', 'series': 'C'});
       expect(find.byType(OnboardingSuccessScreen), findsOneWidget);
     });
 
-    testWidgets('changer de choix a la meme etape remplace le precedent', (tester) async {
+    testWidgets('revenir en arriere et changer de classe remplace le choix et son objectif', (tester) async {
       faux.repond('PUT', '/users/profile', {});
-      await monterEcran(tester, const CompleteProfileScreen());
+      faux.repond('PUT', '/curriculum/me/selection', {});
+      await monterProfil(tester);
       final l = L10n.current;
-      await tester.tap(find.text('BEPC'));
-      await tester.tap(find.text('BTS'));
-      await pomper(tester);
-      await tester.tap(_bouton(l.commonContinue));
-      await pomper(tester);
-      await tester.tap(find.text(l.authOptLiterary));
-      await pomper(tester);
-      await tester.tap(_bouton(l.commonContinue));
-      await pomper(tester);
-      await tester.tap(find.text('ENSP'));
-      await pomper(tester);
+      await toucher(tester, find.text(l.cpfSysGeneral));
+      await toucher(tester, find.text('3ème'));
+      await toucher(tester, find.text('BEPC'));
+      await toucher(tester, find.byTooltip(l.cpfPrevStep));
+      expect(find.text(l.cpfTitleClass), findsOneWidget);
+      await toucher(tester, find.text('4ème'));
+      expect(tester.widget<WinButton>(_bouton(l.authFinish)).onTap, isNull, reason: 'une autre classe efface l\'objectif');
+      await toucher(tester, find.text('BEPC'));
       await tester.tap(_bouton(l.authFinish));
       await reseau(tester);
-      expect((faux.recues('PUT', '/users/profile').single.data as Map)['level'], 'BTS');
+      expect(faux.recues('PUT', '/users/profile').single.data,
+          {'level': '4ème', 'specialization': '', 'targetExam': 'BEPC'});
+      expect(faux.recues('PUT', '/curriculum/me/selection').single.data, {'level': '4e', 'series': null});
+    });
+
+    testWidgets('objectif concours : directement les concours, sans classe ni « Mon programme »', (tester) async {
+      faux.repond('PUT', '/users/profile', {});
+      await monterProfil(tester);
+      final l = L10n.current;
+      await toucher(tester, find.text(l.cpfSysConcours));
+      expect(find.text(l.authStudentGoalTitle), findsOneWidget);
+      await toucher(tester, find.text('ENSP Yaoundé'));
+      await tester.tap(_bouton(l.authFinish));
+      await reseau(tester);
+      expect(faux.recues('PUT', '/users/profile').single.data,
+          {'level': 'Préparation Concours', 'specialization': 'Préparation Concours', 'targetExam': 'ENSP Yaoundé'});
+      expect(faux.recues('PUT', '/curriculum/me/selection'), isEmpty);
+    });
+
+    testWidgets('superieur : parcours, annee, filiere trouvee par la recherche, diplome vise', (tester) async {
+      faux.repond('PUT', '/users/profile', {});
+      faux.repond('PUT', '/curriculum/me/selection', {});
+      await monterProfil(tester);
+      final l = L10n.current;
+      await toucher(tester, find.text(l.cpfSysHigher));
+      expect(find.text(l.cpfTitleTrack), findsOneWidget);
+      expect(find.text(l.cpfTrackUniversityHint), findsOneWidget);
+      await toucher(tester, find.text('Université'));
+      expect(find.text(l.cpfTitleYear), findsOneWidget);
+      await toucher(tester, find.text('Licence 1'));
+      expect(find.text(l.cpfTitleFiliere), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'introuvable');
+      await pomper(tester);
+      expect(find.text(l.cpfNoFiliere), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'droit priv');
+      await pomper(tester);
+      await toucher(tester, find.text('Droit privé'));
+      await toucher(tester, find.text('Licence'));
+      await tester.tap(_bouton(l.authFinish));
+      await reseau(tester);
+      expect(faux.recues('PUT', '/users/profile').single.data,
+          {'level': 'Licence 1', 'specialization': 'Droit privé', 'targetExam': 'Licence'});
+      expect(faux.recues('PUT', '/curriculum/me/selection').single.data, {'level': 'l1', 'series': null});
     });
   });
 
@@ -113,7 +169,7 @@ void main() {
     testWidgets('role inconnu ou absent : parcours eleve par defaut', (tester) async {
       sessionRole('autre');
       await monterEcran(tester, const CompleteProfileScreen());
-      expect(find.text(L10n.current.authStudentLevelTitle), findsOneWidget);
+      expect(find.text(L10n.current.cpfTitleSystem), findsOneWidget);
     });
 
     testWidgets('chargement du role : indicateur avant lecture de la session', (tester) async {

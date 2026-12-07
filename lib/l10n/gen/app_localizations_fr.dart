@@ -14290,4 +14290,149 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get annSaveError => 'La modification n\'a pas abouti. Réessayez.';
+
+  @override
+  String get cpfSysPrimary => 'Primaire';
+
+  @override
+  String get cpfSysPrimaryHint => 'CM1, CM2, Class 5 et Class 6';
+
+  @override
+  String get cpfSysGeneral => 'Enseignement général';
+
+  @override
+  String get cpfSysGeneralHint => 'De la 6ème à la Terminale';
+
+  @override
+  String get cpfSysTechnical => 'Enseignement technique';
+
+  @override
+  String get cpfSysTechnicalHint => 'CAP, séries F, G et industrielles';
+
+  @override
+  String get cpfSysAnglo => 'Sous-système anglophone';
+
+  @override
+  String get cpfSysAngloHint => 'Form 1 à Upper Sixth, GCE';
+
+  @override
+  String get cpfSysHigher => 'Enseignement supérieur';
+
+  @override
+  String get cpfSysHigherHint => 'Université, écoles, BTS, HND';
+
+  @override
+  String get cpfSysConcours => 'Objectif concours';
+
+  @override
+  String get cpfSysConcoursHint => 'Je prépare un concours, sans classe';
+
+  @override
+  String get cpfTrackUniversityHint => 'Licence, Master, Doctorat (LMD)';
+
+  @override
+  String get cpfTrackEngineerHint => '2 ans de prépa, puis 3 ans de spécialité';
+
+  @override
+  String get cpfTrackShortHint => 'Deux ans, diplôme professionnel';
+
+  @override
+  String get cpfTrackHealthHint => 'Médecine, pharmacie, soins';
+
+  @override
+  String get cpfSeriesA => 'Lettres';
+
+  @override
+  String get cpfSeriesC => 'Maths et sciences physiques';
+
+  @override
+  String get cpfSeriesD => 'Maths et sciences naturelles';
+
+  @override
+  String get cpfSeriesE => 'Maths et technique';
+
+  @override
+  String get cpfSeriesTI => 'Technologies de l’information';
+
+  @override
+  String get cpfTitleSystem => 'Quel enseignement suis-tu ?';
+
+  @override
+  String get cpfTitleTrack => 'Quel est ton parcours ?';
+
+  @override
+  String get cpfTitleYear => 'En quelle année es-tu ?';
+
+  @override
+  String get cpfTitleClass => 'En quelle classe es-tu ?';
+
+  @override
+  String get cpfTitleSeries => 'Quelle est ta série ?';
+
+  @override
+  String get cpfTitlePrepa => 'Quel cycle préparatoire suis-tu ?';
+
+  @override
+  String get cpfTitleFiliere => 'Quelle est ta filière ?';
+
+  @override
+  String get cpfSubSystem =>
+      'Du primaire au supérieur : on commence par ton enseignement, puis ta classe.';
+
+  @override
+  String get cpfSubTrack => 'Chaque parcours a ses années et ses filières.';
+
+  @override
+  String get cpfSubLevel =>
+      'Le programme, les annales et WinAI s’adaptent à ta classe.';
+
+  @override
+  String get cpfSubSeries =>
+      'Ta série règle les matières, les épreuves et les coefficients.';
+
+  @override
+  String get cpfSubPrepa =>
+      'Les deux années de prépa forment un tronc commun. La spécialité se choisit à l’entrée en cycle ingénieur.';
+
+  @override
+  String get cpfSubEngineer =>
+      'Le cycle ingénieur dure trois ans : choisis ta spécialité.';
+
+  @override
+  String get cpfSubFiliere =>
+      'Choisis ton domaine, puis ta filière. Tu peux aussi la rechercher.';
+
+  @override
+  String get cpfPrevStep => 'Étape précédente';
+
+  @override
+  String get cpfNoFiliere =>
+      'Aucune filière trouvée. Saisis la tienne ci-dessous.';
+
+  @override
+  String cpfFiliereCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filières',
+      one: '1 filière',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cpfSearchFiliere =>
+      'Rechercher une filière (ex. génie civil, droit…)';
+
+  @override
+  String get cpfOtherFiliere => 'Autre filière (à préciser)';
+
+  @override
+  String get cpfOtherFiliereHint => 'Ex. Génie pétrolier';
+
+  @override
+  String get cpfUse => 'Utiliser';
+
+  @override
+  String get cpfOtherGoalHint => 'Ex. Concours des douanes, MINFI, ENIEG…';
 }
