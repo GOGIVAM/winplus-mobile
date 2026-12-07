@@ -14632,4 +14632,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tinEmptyText =>
       'When a school, a prep course or a tutoring group invites you, the invitation shows up here.';
+
+  @override
+  String get ccTitle => 'Class council';
+
+  @override
+  String get ccIntro =>
+      'Report cards for the whole class over the period, ranked: review them, add comments, then share them with students and their parents.';
+
+  @override
+  String get ccPrepare => 'Prepare the council';
+
+  @override
+  String get ccNoStudentText => 'Add students to this class first.';
+
+  @override
+  String ccStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ccRowMeta(int quiz, String homework, int days) {
+    return '$quiz quizzes · homework $homework · $days active days';
+  }
+
+  @override
+  String get ccPreview => 'Preview';
+
+  @override
+  String get ccSuggestAll => 'Comments with WinAI';
+
+  @override
+  String get ccWriting => 'Writing';
+
+  @override
+  String get ccShareAll => 'Share all';
+
+  @override
+  String get ccSharing => 'Sharing';
+
+  @override
+  String get ccShare => 'Share';
+
+  @override
+  String ccShareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share $count report cards?',
+      one: 'Share 1 report card?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ccShareText =>
+      'Each student receives their report card, and their linked parents are notified.';
+
+  @override
+  String ccShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count report cards shared.',
+      one: '1 report card shared.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ccSharePartial(int done, int failed) {
+    return '$done report card(s) shared, $failed failed: try again for those.';
+  }
 }

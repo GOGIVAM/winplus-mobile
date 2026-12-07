@@ -10,6 +10,7 @@ import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
 import '../widgets/winai_floating_widget.dart';
+import 'class_council_screen.dart';
 
 /// « Bulletins » de l'établissement (lot 7), comme InstitutionBulletins du
 /// site : bulletins déjà partagés, et préparation d'un bulletin (élève,
@@ -45,6 +46,11 @@ class _InstitutionBulletinsScreenState extends State<InstitutionBulletinsScreen>
 
   Future<void> _prepare() async {
     final shared = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const BulletinPrepareScreen()));
+    if (shared == true) await _load();
+  }
+
+  Future<void> _council() async {
+    final shared = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const ClassCouncilScreen()));
     if (shared == true) await _load();
   }
 
@@ -98,7 +104,14 @@ class _InstitutionBulletinsScreenState extends State<InstitutionBulletinsScreen>
     }
     return Scaffold(
       backgroundColor: s.bg,
-      appBar: AppBar(title: Text(l.bullTitle)),
+      appBar: AppBar(title: Text(l.bullTitle), actions: [
+        // Lot 5 (16g) : bulletins de toute une classe d'un coup.
+        IconButton(
+          tooltip: l.ccTitle,
+          icon: Icon(PhosphorIconsRegular.usersThree, color: s.onMuted),
+          onPressed: _council,
+        ),
+      ]),
       floatingActionButton: items == null || items.isEmpty
           ? null
           : // Le bouton WinAI flottant se retire : deux boutons se superposaient.

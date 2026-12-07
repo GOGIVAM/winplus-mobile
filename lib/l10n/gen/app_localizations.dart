@@ -24627,6 +24627,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Quand une école, une prépa ou un groupe de tutorat vous invite, l\'invitation apparaît ici.'**
   String get tinEmptyText;
+
+  /// No description provided for @ccTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseil de classe'**
+  String get ccTitle;
+
+  /// No description provided for @ccIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les bulletins de toute la classe sur la période, classés : relisez-les, ajoutez les appréciations, puis partagez-les aux élèves et à leurs parents.'**
+  String get ccIntro;
+
+  /// No description provided for @ccPrepare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparer le conseil'**
+  String get ccPrepare;
+
+  /// No description provided for @ccNoStudentText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez d\'abord des élèves à cette classe.'**
+  String get ccNoStudentText;
+
+  /// No description provided for @ccStudents.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 élève} other{{count} élèves}}'**
+  String ccStudents(int count);
+
+  /// No description provided for @ccRowMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{quiz} quiz · devoirs {homework} · {days} jours actifs'**
+  String ccRowMeta(int quiz, String homework, int days);
+
+  /// No description provided for @ccPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
+  String get ccPreview;
+
+  /// No description provided for @ccSuggestAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appréciations avec WinAI'**
+  String get ccSuggestAll;
+
+  /// No description provided for @ccWriting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rédaction'**
+  String get ccWriting;
+
+  /// No description provided for @ccShareAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager tout'**
+  String get ccShareAll;
+
+  /// No description provided for @ccSharing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partage'**
+  String get ccSharing;
+
+  /// No description provided for @ccShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get ccShare;
+
+  /// No description provided for @ccShareTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Partager 1 bulletin ?} other{Partager {count} bulletins ?}}'**
+  String ccShareTitle(int count);
+
+  /// No description provided for @ccShareText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque élève reçoit son bulletin, et ses parents reliés sont prévenus.'**
+  String get ccShareText;
+
+  /// No description provided for @ccShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 bulletin partagé.} other{{count} bulletins partagés.}}'**
+  String ccShared(int count);
+
+  /// No description provided for @ccSharePartial.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} bulletin(s) partagé(s), {failed} en échec : réessayez pour ceux-là.'**
+  String ccSharePartial(int done, int failed);
 }
 
 class _AppLocalizationsDelegate

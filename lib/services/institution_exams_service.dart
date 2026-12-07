@@ -442,6 +442,14 @@ class InstitutionExamsService {
         return BulletinData.fromJson(d is Map<String, dynamic> ? d : const {});
       });
 
+  /// Conseil de classe (lot 5, étape 16g) : bulletins calculés de tous les
+  /// élèves d'une classe, du mieux classé au moins bien classé.
+  Future<List<BulletinData>> classPreview(int groupId, DateTime from, DateTime to) => _guard(() async {
+        final res = await _api.dio.post('/institution/bulletins/class-preview',
+            data: {'groupId': groupId, 'from': _day(from), 'to': _day(to)});
+        return _list(res.data).map(BulletinData.fromJson).toList();
+      });
+
   /// Appréciation proposée par WinAI (ou calculée si WinAI ne répond pas).
   Future<String> appreciation(int studentId, DateTime from, DateTime to, String periodLabel) => _guard(() async {
         final res = await _api.dio.post('/institution/bulletins/appreciation', data: {

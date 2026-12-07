@@ -14746,4 +14746,82 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tinEmptyText =>
       'Quand une école, une prépa ou un groupe de tutorat vous invite, l\'invitation apparaît ici.';
+
+  @override
+  String get ccTitle => 'Conseil de classe';
+
+  @override
+  String get ccIntro =>
+      'Les bulletins de toute la classe sur la période, classés : relisez-les, ajoutez les appréciations, puis partagez-les aux élèves et à leurs parents.';
+
+  @override
+  String get ccPrepare => 'Préparer le conseil';
+
+  @override
+  String get ccNoStudentText => 'Ajoutez d\'abord des élèves à cette classe.';
+
+  @override
+  String ccStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ccRowMeta(int quiz, String homework, int days) {
+    return '$quiz quiz · devoirs $homework · $days jours actifs';
+  }
+
+  @override
+  String get ccPreview => 'Aperçu';
+
+  @override
+  String get ccSuggestAll => 'Appréciations avec WinAI';
+
+  @override
+  String get ccWriting => 'Rédaction';
+
+  @override
+  String get ccShareAll => 'Partager tout';
+
+  @override
+  String get ccSharing => 'Partage';
+
+  @override
+  String get ccShare => 'Partager';
+
+  @override
+  String ccShareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Partager $count bulletins ?',
+      one: 'Partager 1 bulletin ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ccShareText =>
+      'Chaque élève reçoit son bulletin, et ses parents reliés sont prévenus.';
+
+  @override
+  String ccShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulletins partagés.',
+      one: '1 bulletin partagé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ccSharePartial(int done, int failed) {
+    return '$done bulletin(s) partagé(s), $failed en échec : réessayez pour ceux-là.';
+  }
 }
