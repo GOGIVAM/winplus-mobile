@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @winaiTutorsHeading.
@@ -1051,7 +1051,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'J’ai échoué {failures} fois à l’examen « {exam} » de la formation « {course} ». Les points qui me posent problème :\n{points}\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.'**
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points);
+    int failures,
+    String exam,
+    String course,
+    String points,
+  );
 
   /// No description provided for @studentExamPracticePrompt.
   ///
@@ -4844,7 +4848,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons · {duration}'**
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration);
+    Object sections,
+    Object lessons,
+    Object duration,
+  );
 
   /// No description provided for @studentCourseEnrolError.
   ///
@@ -9956,8 +9963,14 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'Limites fixées par WinPlus : remboursement total entre {fullMin} h et {fullMax} h avant, part remboursée de {partialMin} à {partialMax} %, aucun remboursement en dessous de {noMin} à {noMax} h.'**
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax);
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  );
 
   /// No description provided for @teacherProfilePolicyIntro.
   ///
@@ -10000,7 +10013,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{rate} XAF/h suggéré ({low}-{high}). {explanation}'**
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation);
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  );
 
   /// No description provided for @teacherProfileRating.
   ///
@@ -14381,7 +14398,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} envoyés vers {operator} {phone}{date}.'**
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date);
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  );
 
   /// No description provided for @walletOnDate.
   ///
@@ -14406,7 +14427,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} vers {operator} {phone}. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.'**
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone);
+    String amount,
+    String operator,
+    String phone,
+  );
 
   /// No description provided for @walletClose.
   ///
@@ -17215,7 +17239,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rédige un résumé à écouter en {subject}, niveau {level}. Chapitre ou notion : {topic}. Longueur : environ {words} mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.'**
   String winaiPromptAudio(
-      String subject, String level, String topic, int words);
+    String subject,
+    String level,
+    String topic,
+    int words,
+  );
 
   /// No description provided for @winaiPromptExercises.
   ///
@@ -20816,7 +20844,9 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons'**
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections);
+    Object lessons,
+    Object sections,
+  );
 
   /// No description provided for @studentSessionHistoryLineNoDuration.
   ///
@@ -24860,8 +24890,13 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'{days} jours restants sur {total} : {amount}. La licence passera à {students} sièges élèves et {teachers} sièges enseignants.'**
-  String ilxAddQuote(String days, String total, String amount, String students,
-      String teachers);
+  String ilxAddQuote(
+    String days,
+    String total,
+    String amount,
+    String students,
+    String teachers,
+  );
 
   /// No description provided for @ilxAddButton.
   ///
@@ -24969,8 +25004,230 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'WinPlus : reçu de paiement {number}\nPayé par : {payer}\nDate : {date}\nNature : {kind}\nPériode : {period}\nMontant TTC : {amount}\nMontant débité du portefeuille WinPlus de l\'établissement.'**
-  String ilxReceiptText(String number, String payer, String date, String kind,
-      String period, String amount);
+  String ilxReceiptText(
+    String number,
+    String payer,
+    String date,
+    String kind,
+    String period,
+    String amount,
+  );
+
+  /// No description provided for @instAbsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absences'**
+  String get instAbsTitle;
+
+  /// No description provided for @instAbsClassSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classe'**
+  String get instAbsClassSection;
+
+  /// No description provided for @instAbsNoClasses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune classe pour l\'instant.'**
+  String get instAbsNoClasses;
+
+  /// No description provided for @instAbsPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période'**
+  String get instAbsPeriod;
+
+  /// No description provided for @instAbsWholeYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute l\'année'**
+  String get instAbsWholeYear;
+
+  /// No description provided for @instAbsYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année {year}'**
+  String instAbsYear(String year);
+
+  /// No description provided for @instAbsSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune séance avec appel} =1{1 séance avec appel} other{{count} séances avec appel}}'**
+  String instAbsSessions(int count);
+
+  /// No description provided for @instAbsNoSessionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun appel sur cette période'**
+  String get instAbsNoSessionsTitle;
+
+  /// No description provided for @instAbsNoSessionsText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les absences apparaissent ici dès que l\'appel est fait dans les séances.'**
+  String get instAbsNoSessionsText;
+
+  /// No description provided for @instAbsTotalsSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par élève'**
+  String get instAbsTotalsSection;
+
+  /// No description provided for @instAbsAllPresent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune absence ni aucun retard sur cette période.'**
+  String get instAbsAllPresent;
+
+  /// No description provided for @instAbsTotalsLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{absences} absence(s) dont {justified} justifiée(s) · {late} retard(s)'**
+  String instAbsTotalsLine(int absences, int justified, int late);
+
+  /// No description provided for @instAbsUnjustifiedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} non justifiée(s)'**
+  String instAbsUnjustifiedCount(int count);
+
+  /// No description provided for @instAbsDetailSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absences'**
+  String get instAbsDetailSection;
+
+  /// No description provided for @instAbsOnlyUnjustified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non justifiées seulement'**
+  String get instAbsOnlyUnjustified;
+
+  /// No description provided for @instAbsAllJustified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune absence non justifiée sur cette période.'**
+  String get instAbsAllJustified;
+
+  /// No description provided for @instAbsReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif : {reason}'**
+  String instAbsReason(String reason);
+
+  /// No description provided for @instAbsJustified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justifiée'**
+  String get instAbsJustified;
+
+  /// No description provided for @instAbsUnjustified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non justifiée'**
+  String get instAbsUnjustified;
+
+  /// No description provided for @instAbsExcused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excusée à l\'appel'**
+  String get instAbsExcused;
+
+  /// No description provided for @instAbsJustify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justifier'**
+  String get instAbsJustify;
+
+  /// No description provided for @instAbsUnjustify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la justification'**
+  String get instAbsUnjustify;
+
+  /// No description provided for @instAbsJustifyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justifier l\'absence de {name}'**
+  String instAbsJustifyTitle(String name);
+
+  /// No description provided for @instAbsReasonLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (facultatif)'**
+  String get instAbsReasonLabel;
+
+  /// No description provided for @instAbsReasonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certificat médical, convocation…'**
+  String get instAbsReasonHint;
+
+  /// No description provided for @instAbsUnjustifyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la justification ?'**
+  String get instAbsUnjustifyTitle;
+
+  /// No description provided for @instAbsUnjustifyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'absence de {name} redeviendra non justifiée.'**
+  String instAbsUnjustifyText(String name);
+
+  /// No description provided for @instAbsJustifiedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence justifiée.'**
+  String get instAbsJustifiedDone;
+
+  /// No description provided for @instAbsUnjustifiedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justification retirée.'**
+  String get instAbsUnjustifiedDone;
+
+  /// No description provided for @studAbsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes absences'**
+  String get studAbsTitle;
+
+  /// No description provided for @studAbsTitleChild.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absences'**
+  String get studAbsTitleChild;
+
+  /// No description provided for @studAbsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun appel pour l\'instant'**
+  String get studAbsEmptyTitle;
+
+  /// No description provided for @studAbsEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les présences et absences relevées par l\'établissement apparaîtront ici.'**
+  String get studAbsEmptyText;
+
+  /// No description provided for @studAbsClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classe'**
+  String get studAbsClass;
+
+  /// No description provided for @studAbsSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{present} présence(s) · {late} retard(s) · {absences} absence(s)'**
+  String studAbsSummary(int absences, int late, int present);
+
+  /// No description provided for @studAbsSplit.
+  ///
+  /// In fr, this message translates to:
+  /// **'{justified} justifiée(s), {unjustified} non justifiée(s)'**
+  String studAbsSplit(int justified, int unjustified);
 }
 
 class _AppLocalizationsDelegate
@@ -25000,8 +25257,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

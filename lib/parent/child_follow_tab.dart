@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import '../services/parent_follow_service.dart';
+import '../shared/student_absences_screen.dart';
 import '../shared/student_grades_screen.dart';
 import '../theme/win_colors.dart';
 import '../theme/win_theme.dart';
@@ -94,6 +95,20 @@ class _ChildFollowTabState extends State<ChildFollowTab> {
             Icon(PhosphorIconsRegular.exam, color: s.primary, size: 22),
             const SizedBox(width: 12),
             Expanded(child: Text(l.studGradesTitle, style: WinType.titleS(s.onStrong))),
+            Icon(PhosphorIconsRegular.caretRight, color: s.onFaint, size: 18),
+          ]),
+        ),
+        const SizedBox(height: 10),
+        // Lot 4, étape 14 : absences relevées à l'appel.
+        WinCard(
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => StudentAbsencesScreen(
+                childId: widget.childId.toString(), title: l.studAbsTitleChild),
+          )),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.userMinus, color: s.primary, size: 22),
+            const SizedBox(width: 12),
+            Expanded(child: Text(l.studAbsTitleChild, style: WinType.titleS(s.onStrong))),
             Icon(PhosphorIconsRegular.caretRight, color: s.onFaint, size: 18),
           ]),
         ),

@@ -19,6 +19,7 @@ import 'download_history_screen.dart';
 import 'favorites_screen.dart';
 import '../shared/concours_screen.dart';
 import '../shared/bulletin_view.dart';
+import '../shared/student_absences_screen.dart';
 import '../shared/student_grades_screen.dart';
 import 'achievements_screen.dart';
 import 'certificates_screen.dart';
@@ -517,6 +518,11 @@ class _StudentSpaceTabState extends State<StudentSpaceTab> {
                     icon: PhosphorIconsRegular.exam,
                     label: context.l10n.studGradesTitle,
                     onTap: () => _open(const StudentGradesScreen())),
+                // Lot 4, étape 14 : absences relevées à l'appel.
+                MoreLine(
+                    icon: PhosphorIconsRegular.userMinus,
+                    label: context.l10n.studAbsTitle,
+                    onTap: () => _open(const StudentAbsencesScreen())),
                 MoreLine(
                     icon: PhosphorIconsRegular.trophy,
                     label: context.l10n.studentHomeBadges,

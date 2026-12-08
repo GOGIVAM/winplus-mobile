@@ -31,6 +31,7 @@ import '../services/institution_profile_service.dart';
 import 'getting_started_card.dart';
 import 'institution_analytics_view.dart';
 import 'session_exam_screen.dart';
+import 'absences_screen.dart';
 import 'grades_screen.dart';
 
 class _GroupRow extends StatelessWidget {
@@ -304,6 +305,11 @@ class _InstitutionDashTabState extends State<InstitutionDashTab> {
               label: l.instGradesTitle,
               icon: PhosphorIconsDuotone.notePencil,
               onTap: () => _push(const InstitutionGradesScreen())),
+          // Lot 4, étape 14 : registre des absences.
+          MobileShortcut(
+              label: l.instAbsTitle,
+              icon: PhosphorIconsDuotone.userMinus,
+              onTap: () => _push(const InstitutionAbsencesScreen())),
           MobileShortcut(
               label: l.studentGroupsCreate,
               icon: PhosphorIconsDuotone.usersThree,

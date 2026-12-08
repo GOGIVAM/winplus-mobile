@@ -540,7 +540,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points) {
+    int failures,
+    String exam,
+    String course,
+    String points,
+  ) {
     return 'I failed the exam \"$exam\" of the course \"$course\" $failures times. The points I struggle with:\n$points\nSuggest a short revision plan: the lessons to review, study tips and a few exercises to fill these gaps.';
   }
 
@@ -2783,7 +2787,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration) {
+    Object sections,
+    Object lessons,
+    Object duration,
+  ) {
     return '$sections sections · $lessons lessons · $duration';
   }
 
@@ -5752,8 +5759,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherProfilePartialRefund => 'After that, share refunded';
 
   @override
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax) {
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  ) {
     return 'Limits set by WinPlus: full refund between $fullMin h and $fullMax h before, refunded share from $partialMin to $partialMax%, no refund below $noMin to $noMax h.';
   }
 
@@ -5779,7 +5792,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation) {
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  ) {
     return '$rate XAF/h suggested ($low-$high). $explanation';
   }
 
@@ -8355,7 +8372,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date) {
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  ) {
     return '$amount sent to $operator $phone$date.';
   }
 
@@ -8374,7 +8395,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone) {
+    String amount,
+    String operator,
+    String phone,
+  ) {
     return '$amount to $operator $phone. The transfer continues even if you leave the app; you\'ll be notified of the outcome.';
   }
 
@@ -10049,7 +10073,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-      String subject, String level, String topic, int words) {
+    String subject,
+    String level,
+    String topic,
+    int words,
+  ) {
     return 'Write a summary to listen to in $subject, level $level. Chapter or topic: $topic. Length: about $words words. The text will be read aloud: short sentences, no headings, no lists, no symbols, and formulas spoken in words.';
   }
 
@@ -12288,7 +12316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections) {
+    Object lessons,
+    Object sections,
+  ) {
     return '$sections sections · $lessons lessons';
   }
 
@@ -14790,8 +14820,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxAddCount => 'Student seats to add';
 
   @override
-  String ilxAddQuote(String days, String total, String amount, String students,
-      String teachers) {
+  String ilxAddQuote(
+    String days,
+    String total,
+    String amount,
+    String students,
+    String teachers,
+  ) {
     return '$days days left out of $total: $amount. The licence will have $students student seats and $teachers teacher seats.';
   }
 
@@ -14855,8 +14890,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxReceiptShare => 'Share the receipt';
 
   @override
-  String ilxReceiptText(String number, String payer, String date, String kind,
-      String period, String amount) {
+  String ilxReceiptText(
+    String number,
+    String payer,
+    String date,
+    String kind,
+    String period,
+    String amount,
+  ) {
     return 'WinPlus: payment receipt $number\nPaid by: $payer\nDate: $date\nType: $kind\nPeriod: $period\nAmount incl. tax: $amount\nAmount charged to the institution\'s WinPlus wallet.';
+  }
+
+  @override
+  String get instAbsTitle => 'Absences';
+
+  @override
+  String get instAbsClassSection => 'Class';
+
+  @override
+  String get instAbsNoClasses => 'No class yet.';
+
+  @override
+  String get instAbsPeriod => 'Period';
+
+  @override
+  String get instAbsWholeYear => 'Whole year';
+
+  @override
+  String instAbsYear(String year) {
+    return 'Year $year';
+  }
+
+  @override
+  String instAbsSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions with a roll call',
+      one: '1 session with a roll call',
+      zero: 'No session with a roll call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instAbsNoSessionsTitle => 'No roll call in this period';
+
+  @override
+  String get instAbsNoSessionsText =>
+      'Absences show up here as soon as the roll call is taken in the sessions.';
+
+  @override
+  String get instAbsTotalsSection => 'By student';
+
+  @override
+  String get instAbsAllPresent => 'No absence or late arrival in this period.';
+
+  @override
+  String instAbsTotalsLine(int absences, int justified, int late) {
+    return '$absences absence(s), $justified justified · $late late';
+  }
+
+  @override
+  String instAbsUnjustifiedCount(int count) {
+    return '$count unjustified';
+  }
+
+  @override
+  String get instAbsDetailSection => 'Absences';
+
+  @override
+  String get instAbsOnlyUnjustified => 'Unjustified only';
+
+  @override
+  String get instAbsAllJustified => 'No unjustified absence in this period.';
+
+  @override
+  String instAbsReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get instAbsJustified => 'Justified';
+
+  @override
+  String get instAbsUnjustified => 'Unjustified';
+
+  @override
+  String get instAbsExcused => 'Excused at roll call';
+
+  @override
+  String get instAbsJustify => 'Justify';
+
+  @override
+  String get instAbsUnjustify => 'Remove the justification';
+
+  @override
+  String instAbsJustifyTitle(String name) {
+    return 'Justify $name\'s absence';
+  }
+
+  @override
+  String get instAbsReasonLabel => 'Reason (optional)';
+
+  @override
+  String get instAbsReasonHint => 'Medical certificate, summons…';
+
+  @override
+  String get instAbsUnjustifyTitle => 'Remove the justification?';
+
+  @override
+  String instAbsUnjustifyText(String name) {
+    return '$name\'s absence will be unjustified again.';
+  }
+
+  @override
+  String get instAbsJustifiedDone => 'Absence justified.';
+
+  @override
+  String get instAbsUnjustifiedDone => 'Justification removed.';
+
+  @override
+  String get studAbsTitle => 'My absences';
+
+  @override
+  String get studAbsTitleChild => 'Absences';
+
+  @override
+  String get studAbsEmptyTitle => 'No roll call yet';
+
+  @override
+  String get studAbsEmptyText =>
+      'Attendance and absences recorded by the school will show up here.';
+
+  @override
+  String get studAbsClass => 'Class';
+
+  @override
+  String studAbsSummary(int absences, int late, int present) {
+    return '$present present · $late late · $absences absence(s)';
+  }
+
+  @override
+  String studAbsSplit(int justified, int unjustified) {
+    return '$justified justified, $unjustified unjustified';
   }
 }
