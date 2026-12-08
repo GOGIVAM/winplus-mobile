@@ -7,6 +7,7 @@ import '../theme/win_theme.dart';
 import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
+import 'report_card_widgets.dart';
 
 /// Notes de séquences de l'élève connecté, ou d'un enfant (childId) côté parent
 /// (lot 4, étape 13b). Lecture seule, comme la vue élève/parent du site.
@@ -23,6 +24,7 @@ class StudentGradesScreen extends StatefulWidget {
 class _StudentGradesScreenState extends State<StudentGradesScreen> {
   final _svc = InstitutionGradesService.instance;
   StudentGradesYear? _data;
+  List<MyReportCard> _reports = const [];
   bool _error = false;
 
   @override
@@ -35,7 +37,17 @@ class _StudentGradesScreenState extends State<StudentGradesScreen> {
     setState(() => _error = false);
     try {
       final data = await _svc.mine(childId: widget.childId);
-      if (mounted) setState(() => _data = data);
+      // Bulletins publiés (étapes 13c/d/e) : leur absence ne bloque pas les notes.
+      List<MyReportCard> reports = const [];
+      try {
+        reports = await _svc.myReportCards(childId: widget.childId);
+      } catch (_) {}
+      if (mounted) {
+        setState(() {
+          _data = data;
+          _reports = reports;
+        });
+      }
     } catch (_) {
       if (mounted && _data == null) setState(() => _error = true);
     }
@@ -70,6 +82,16 @@ class _StudentGradesScreenState extends State<StudentGradesScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: WinBadge(data.year!),
               ),
+            if (_reports.isNotEmpty) ...[
+              WinSectionHeader(l.rcMyTitle),
+              const SizedBox(height: 8),
+              for (final r in _reports)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: MyReportCardTile(report: r, onPdf: () => _openPdf(r)),
+                ),
+              const SizedBox(height: 10),
+            ],
             for (final cls in data.classes) ...[
               if (cls.groupName != null && cls.groupName!.isNotEmpty) ...[
                 WinSectionHeader(cls.groupName!),
@@ -111,6 +133,16 @@ class _StudentGradesScreenState extends State<StudentGradesScreen> {
       appBar: AppBar(title: Text(widget.title ?? l.studGradesTitle)),
       body: SafeArea(child: body),
     );
+  }
+
+  void _openPdf(MyReportCard r) {
+    final l = context.l10n;
+    final lang = reportLang(context);
+    final period = reportPeriodName(l, r.cls);
+    openReportPdf(context,
+        title: '$period · ${r.cls.groupName}',
+        fileName: reportFileName(r.student.name, period),
+        load: () => _svc.myPdf(r.cls.groupId, r.cls.periodId, lang, childId: widget.childId));
   }
 
   List<StudentGradesPeriod> _sorted(List<StudentGradesPeriod> periods) {

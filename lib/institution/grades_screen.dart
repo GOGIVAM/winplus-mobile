@@ -9,6 +9,7 @@ import '../theme/win_theme.dart';
 import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
+import 'report_results_screen.dart';
 
 /// Notes du mode École (lot 4, étape 13b), comme InstitutionGrades du site :
 /// année scolaire, périodes (séquences / trimestres), coefficients par classe
@@ -218,6 +219,12 @@ class _InstitutionGradesScreenState extends State<InstitutionGradesScreen> {
             _classPicker(s, l),
             const SizedBox(height: 12),
             if (_group != null) _periodsCard(s, l),
+            if (_group != null && (_periods ?? const <GradingPeriod>[]).any((p) => p.isSequence)) ...[
+              const SizedBox(height: 20),
+              WinSectionHeader(l.rcSection),
+              const SizedBox(height: 8),
+              _resultsCard(s, l),
+            ],
           ],
         ),
       );
@@ -226,6 +233,52 @@ class _InstitutionGradesScreenState extends State<InstitutionGradesScreen> {
       backgroundColor: s.bg,
       appBar: AppBar(title: Text(l.instGradesTitle)),
       body: SafeArea(child: body),
+    );
+  }
+
+  Future<void> _openResults(int? periodId, String title) async {
+    final g = _group;
+    if (g == null) return;
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => ReportResultsScreen(group: g, periodId: periodId, title: title),
+    ));
+  }
+
+  /// Moyennes, rang et bulletins (étapes 13c/d/e) : trimestres, séquences, bilan annuel.
+  Widget _resultsCard(WinScheme s, AppLocalizations l) {
+    final periods = _periods ?? const <GradingPeriod>[];
+    int byOrdinal(GradingPeriod a, GradingPeriod b) => a.ordinal.compareTo(b.ordinal);
+    final terms = periods.where((p) => p.kind == 'term').toList()..sort(byOrdinal);
+    final sequences = periods.where((p) => p.isSequence).toList()..sort(byOrdinal);
+    final rows = <(int?, String, String)>[
+      for (final t in terms) (t.id, t.name, l.rcTermMeta),
+      for (final q in sequences) (q.id, q.name, l.rcSequenceMeta),
+      (null, l.rcAnnual, _activeYear?.label ?? ''),
+    ];
+    return WinCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(l.rcSectionHint, style: WinType.bodyM(s.onMuted)),
+        const SizedBox(height: 8),
+        for (var i = 0; i < rows.length; i++) ...[
+          if (i > 0) const WinDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(rows[i].$2, style: WinType.bodyL(s.onStrong).copyWith(fontWeight: FontWeight.w600)),
+                  if (rows[i].$3.isNotEmpty) Text(rows[i].$3, style: WinType.labelM(s.onFaint)),
+                ]),
+              ),
+              WinButton(l.rcOpen,
+                  small: true,
+                  variant: WinButtonVariant.ghost,
+                  icon: PhosphorIconsRegular.medal,
+                  onTap: () => _openResults(rows[i].$1, rows[i].$2)),
+            ]),
+          ),
+        ],
+      ]),
     );
   }
 

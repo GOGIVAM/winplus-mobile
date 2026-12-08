@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import '../l10n/l10n.dart';
@@ -186,6 +188,141 @@ class StudentGradesYear {
 /// Notes de séquences, coefficients, périodes et années scolaires du mode École
 /// (lot 4, étape 13b) : InstitutionGradesController et InstitutionSchoolYears
 /// du serveur, comme institutionGradesService.ts du site.
+// ── Moyennes, rang et bulletin (lot 4, étapes 13c/d/e) : /institution/report-cards ──
+
+/// Ligne d'une matière du bulletin d'un élève.
+class ReportSubjectLine {
+  final String subject;
+  final double coefficient;
+  final double? average;
+  final int? rank;
+  final bool exAequo;
+  final String? appreciation;
+  const ReportSubjectLine(this.subject, this.coefficient, this.average, this.rank, this.exAequo, this.appreciation);
+
+  factory ReportSubjectLine.fromJson(Map<String, dynamic> j) => ReportSubjectLine(
+        _str(j['subject']),
+        _num(j['coefficient']) ?? 1,
+        _num(j['average']),
+        (j['rank'] as num?)?.toInt(),
+        j['exAequo'] == true,
+        j['appreciation'] as String?,
+      );
+}
+
+/// Résultat d'un élève pour une période (moyenne générale, rang, appréciation…).
+class ReportStudent {
+  final int studentId;
+  final String name;
+  final double? average;
+  final int? rank;
+  final bool exAequo;
+  final String? appreciation;
+  final String? distinction;
+  final int? absences;
+  final int? unjustified;
+  final List<ReportSubjectLine> subjects;
+  const ReportStudent({
+    required this.studentId,
+    required this.name,
+    required this.average,
+    required this.rank,
+    required this.exAequo,
+    required this.appreciation,
+    required this.distinction,
+    required this.absences,
+    required this.unjustified,
+    required this.subjects,
+  });
+
+  factory ReportStudent.fromJson(Map<String, dynamic> j) {
+    final abs = j['absences'] is Map<String, dynamic> ? j['absences'] as Map<String, dynamic> : null;
+    return ReportStudent(
+      studentId: _int(j['studentId']),
+      name: _str(j['name']),
+      average: _num(j['average']),
+      rank: (j['rank'] as num?)?.toInt(),
+      exAequo: j['exAequo'] == true,
+      appreciation: j['appreciation'] as String?,
+      distinction: j['distinction'] as String?,
+      absences: abs == null ? null : _int(abs['total']),
+      unjustified: abs == null ? null : _int(abs['unjustified']),
+      subjects: (j['subjects'] is List ? j['subjects'] as List : const [])
+          .whereType<Map<String, dynamic>>()
+          .map(ReportSubjectLine.fromJson)
+          .toList(),
+    );
+  }
+}
+
+/// Classe et période d'un bulletin, avec les statistiques de la classe.
+class ReportClass {
+  final int groupId;
+  final String groupName;
+  final String year;
+  final int? periodId; // null = bilan annuel
+  final String periodKind; // sequence | term | annual
+  final String periodName;
+  final DateTime? publishedAt;
+  final int students;
+  final int ranked;
+  final double? classAverage;
+  final double? highest;
+  final double? lowest;
+  final double? passRate;
+  const ReportClass({
+    required this.groupId,
+    required this.groupName,
+    required this.year,
+    required this.periodId,
+    required this.periodKind,
+    required this.periodName,
+    required this.publishedAt,
+    required this.students,
+    required this.ranked,
+    required this.classAverage,
+    required this.highest,
+    required this.lowest,
+    required this.passRate,
+  });
+
+  bool get isAnnual => periodKind == 'annual';
+
+  factory ReportClass.fromJson(Map<String, dynamic> j) {
+    final period = j['period'] is Map<String, dynamic> ? j['period'] as Map<String, dynamic> : const <String, dynamic>{};
+    final stats = j['stats'] is Map<String, dynamic> ? j['stats'] as Map<String, dynamic> : const <String, dynamic>{};
+    return ReportClass(
+      groupId: _int(j['groupId']),
+      groupName: _str(j['groupName']),
+      year: _str(j['year']),
+      periodId: (period['id'] as num?)?.toInt(),
+      periodKind: _str(period['kind']),
+      periodName: _str(period['name']),
+      publishedAt: DateTime.tryParse(_str(j['publishedAt']))?.toLocal(),
+      students: _int(stats['students']),
+      ranked: _int(stats['ranked']),
+      classAverage: _num(stats['classAverage']),
+      highest: _num(stats['highest']),
+      lowest: _num(stats['lowest']),
+      passRate: _num(stats['passRate']),
+    );
+  }
+}
+
+/// Résultats d'une classe (vue de l'établissement).
+class ClassReportResults {
+  final ReportClass cls;
+  final List<ReportStudent> students;
+  const ClassReportResults(this.cls, this.students);
+}
+
+/// Bulletin publié d'un élève (vue de l'élève ou du parent).
+class MyReportCard {
+  final ReportClass cls;
+  final ReportStudent student;
+  const MyReportCard(this.cls, this.student);
+}
+
 class InstitutionGradesService {
   InstitutionGradesService._();
   static final InstitutionGradesService instance = InstitutionGradesService._();
@@ -324,6 +461,72 @@ class InstitutionGradesService {
       });
 
   /// Notes de l'élève connecté, ou d'un enfant (childId = UUID public).
+  // ── Moyennes, rang et bulletins (étapes 13c/d/e) ─────────────────────────
+  Future<ClassReportResults> results(int groupId, int? periodId) => _guard(() async {
+        final res = await _api.dio.get('/institution/report-cards/results', queryParameters: {
+          'groupId': groupId,
+          if (periodId != null) 'periodId': periodId,
+        });
+        final d = _mapOf(res.data);
+        final cls = ReportClass.fromJson(d['class'] is Map<String, dynamic> ? d['class'] as Map<String, dynamic> : const {});
+        final students = (d['students'] is List ? d['students'] as List : const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ReportStudent.fromJson)
+            .toList();
+        return ClassReportResults(cls, students);
+      });
+
+  Future<void> publish(int groupId, int? periodId) => _guard(() async {
+        await _api.dio.post('/institution/report-cards/publish', data: {'groupId': groupId, 'periodId': periodId});
+      });
+
+  Future<void> unpublish(int groupId, int? periodId) => _guard(() async {
+        await _api.dio.delete('/institution/report-cards/publish', queryParameters: {
+          'groupId': groupId,
+          if (periodId != null) 'periodId': periodId,
+        });
+      });
+
+  /// Bulletins PDF de la classe (studentId nul) ou d'un élève.
+  Future<Uint8List> pdf(int groupId, int? periodId, String lang, {int? studentId}) => _guard(() async {
+        final res = await _api.dio.get<List<int>>('/institution/report-cards/pdf',
+            queryParameters: {
+              'groupId': groupId,
+              if (periodId != null) 'periodId': periodId,
+              if (studentId != null) 'studentId': studentId,
+              'lang': lang,
+            },
+            options: Options(responseType: ResponseType.bytes));
+        return Uint8List.fromList(res.data ?? const []);
+      });
+
+  /// Bulletins publiés de l'élève connecté, ou de l'enfant (childId) côté parent.
+  Future<List<MyReportCard>> myReportCards({String? childId}) => _guard(() async {
+        final res = await _api.dio.get('/institution/report-cards/mine', queryParameters: {
+          if (childId != null) 'childId': childId,
+        });
+        final d = _mapOf(res.data);
+        return (d['reports'] is List ? d['reports'] as List : const [])
+            .whereType<Map<String, dynamic>>()
+            .map((r) => MyReportCard(
+                  ReportClass.fromJson(r['class'] is Map<String, dynamic> ? r['class'] as Map<String, dynamic> : const {}),
+                  ReportStudent.fromJson(r['student'] is Map<String, dynamic> ? r['student'] as Map<String, dynamic> : const {}),
+                ))
+            .toList();
+      });
+
+  Future<Uint8List> myPdf(int groupId, int? periodId, String lang, {String? childId}) => _guard(() async {
+        final res = await _api.dio.get<List<int>>('/institution/report-cards/mine/pdf',
+            queryParameters: {
+              'groupId': groupId,
+              if (periodId != null) 'periodId': periodId,
+              if (childId != null) 'childId': childId,
+              'lang': lang,
+            },
+            options: Options(responseType: ResponseType.bytes));
+        return Uint8List.fromList(res.data ?? const []);
+      });
+
   Future<StudentGradesYear> mine({String? childId, String? year}) => _guard(() async {
         final res = await _api.dio.get('/institution/grades/mine', queryParameters: {
           if (childId != null && childId.isNotEmpty) 'childId': childId,

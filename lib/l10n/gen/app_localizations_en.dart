@@ -540,7 +540,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points) {
+    int failures,
+    String exam,
+    String course,
+    String points,
+  ) {
     return 'I failed the exam \"$exam\" of the course \"$course\" $failures times. The points I struggle with:\n$points\nSuggest a short revision plan: the lessons to review, study tips and a few exercises to fill these gaps.';
   }
 
@@ -2783,7 +2787,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration) {
+    Object sections,
+    Object lessons,
+    Object duration,
+  ) {
     return '$sections sections · $lessons lessons · $duration';
   }
 
@@ -5752,8 +5759,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherProfilePartialRefund => 'After that, share refunded';
 
   @override
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax) {
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  ) {
     return 'Limits set by WinPlus: full refund between $fullMin h and $fullMax h before, refunded share from $partialMin to $partialMax%, no refund below $noMin to $noMax h.';
   }
 
@@ -5779,7 +5792,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation) {
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  ) {
     return '$rate XAF/h suggested ($low-$high). $explanation';
   }
 
@@ -8355,7 +8372,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date) {
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  ) {
     return '$amount sent to $operator $phone$date.';
   }
 
@@ -8374,7 +8395,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone) {
+    String amount,
+    String operator,
+    String phone,
+  ) {
     return '$amount to $operator $phone. The transfer continues even if you leave the app; you\'ll be notified of the outcome.';
   }
 
@@ -10049,7 +10073,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-      String subject, String level, String topic, int words) {
+    String subject,
+    String level,
+    String topic,
+    int words,
+  ) {
     return 'Write a summary to listen to in $subject, level $level. Chapter or topic: $topic. Length: about $words words. The text will be read aloud: short sentences, no headings, no lists, no symbols, and formulas spoken in words.';
   }
 
@@ -12288,7 +12316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections) {
+    Object lessons,
+    Object sections,
+  ) {
     return '$sections sections · $lessons lessons';
   }
 
@@ -14167,6 +14197,161 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studGradesNoScore => '—';
 
   @override
+  String get pdfShare => 'Share';
+
+  @override
+  String get rcSection => 'Averages, rank and report cards';
+
+  @override
+  String get rcSectionHint =>
+      'Computed from the grades and the class coefficients.';
+
+  @override
+  String get rcAnnual => 'Annual report';
+
+  @override
+  String get rcTermMeta => 'Term: average of its sequences';
+
+  @override
+  String get rcSequenceMeta => 'Sequence';
+
+  @override
+  String get rcOpen => 'Results';
+
+  @override
+  String get rcNotPublished =>
+      'Not published: students and parents only see their grades.';
+
+  @override
+  String rcPublishedOn(String date) {
+    return 'Published on $date: visible to students and their parents.';
+  }
+
+  @override
+  String rcClassAverage(String avg) {
+    return 'Class average: $avg';
+  }
+
+  @override
+  String rcHighLow(String high, String low) {
+    return 'Highest $high · lowest $low';
+  }
+
+  @override
+  String rcPassRate(String rate) {
+    return 'Pass rate: $rate%';
+  }
+
+  @override
+  String rcRanked(String ranked, String students) {
+    return '$ranked ranked out of $students';
+  }
+
+  @override
+  String get rcPdfClass => 'Class report cards (PDF)';
+
+  @override
+  String get rcPdfStudent => 'PDF report card';
+
+  @override
+  String get rcPublish => 'Publish';
+
+  @override
+  String get rcUnpublish => 'Withdraw publication';
+
+  @override
+  String get rcPublishTitle => 'Publish the results?';
+
+  @override
+  String rcPublishText(String count) {
+    return 'The $count students of the class and their parents will see the overall average, rank and report card, and will be notified.';
+  }
+
+  @override
+  String get rcUnpublishTitle => 'Withdraw the publication?';
+
+  @override
+  String get rcUnpublishText =>
+      'Students and their parents will no longer see the overall average, rank or report card for this period.';
+
+  @override
+  String get rcPublished => 'Results published, students and parents notified.';
+
+  @override
+  String get rcUnpublished => 'Publication withdrawn.';
+
+  @override
+  String get rcUnranked => 'Unranked';
+
+  @override
+  String rcRankOf(String rank, String ranked) {
+    return 'Rank $rank of $ranked';
+  }
+
+  @override
+  String rcRankTieOf(String rank, String ranked) {
+    return 'Rank $rank (tie) of $ranked';
+  }
+
+  @override
+  String rcAverage(String avg) {
+    return 'Average $avg/20';
+  }
+
+  @override
+  String rcAbsences(String total, String unjustified) {
+    return '$total absences ($unjustified unexcused)';
+  }
+
+  @override
+  String get rcNoStudents => 'No students in this class.';
+
+  @override
+  String get rcRanking => 'Ranking';
+
+  @override
+  String get rcMyTitle => 'Report cards';
+
+  @override
+  String get rcPdfError => 'The report card could not be loaded.';
+
+  @override
+  String get rcApprExcellent => 'Excellent';
+
+  @override
+  String get rcApprVeryGood => 'Very good';
+
+  @override
+  String get rcApprGood => 'Good';
+
+  @override
+  String get rcApprFairlyGood => 'Fairly good';
+
+  @override
+  String get rcApprFair => 'Fair';
+
+  @override
+  String get rcApprInsufficient => 'Insufficient';
+
+  @override
+  String get rcApprWeak => 'Weak';
+
+  @override
+  String get rcApprVeryWeak => 'Very weak';
+
+  @override
+  String get rcDistCongratulations => 'Congratulations';
+
+  @override
+  String get rcDistEncouragements => 'Encouragement';
+
+  @override
+  String get rcDistHonourRoll => 'Honour roll';
+
+  @override
+  String get rcDistWarning => 'Warning';
+
+  @override
   String get ihwEdit => 'Edit the homework';
 
   @override
@@ -14790,8 +14975,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxAddCount => 'Student seats to add';
 
   @override
-  String ilxAddQuote(String days, String total, String amount, String students,
-      String teachers) {
+  String ilxAddQuote(
+    String days,
+    String total,
+    String amount,
+    String students,
+    String teachers,
+  ) {
     return '$days days left out of $total: $amount. The licence will have $students student seats and $teachers teacher seats.';
   }
 
@@ -14855,8 +15045,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxReceiptShare => 'Share the receipt';
 
   @override
-  String ilxReceiptText(String number, String payer, String date, String kind,
-      String period, String amount) {
+  String ilxReceiptText(
+    String number,
+    String payer,
+    String date,
+    String kind,
+    String period,
+    String amount,
+  ) {
     return 'WinPlus: payment receipt $number\nPaid by: $payer\nDate: $date\nType: $kind\nPeriod: $period\nAmount incl. tax: $amount\nAmount charged to the institution\'s WinPlus wallet.';
   }
 

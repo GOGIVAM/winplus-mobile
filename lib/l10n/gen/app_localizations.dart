@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @winaiTutorsHeading.
@@ -1051,7 +1051,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'J’ai échoué {failures} fois à l’examen « {exam} » de la formation « {course} ». Les points qui me posent problème :\n{points}\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.'**
   String studentExamPlanPrompt(
-      int failures, String exam, String course, String points);
+    int failures,
+    String exam,
+    String course,
+    String points,
+  );
 
   /// No description provided for @studentExamPracticePrompt.
   ///
@@ -4844,7 +4848,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons · {duration}'**
   String studentCourseCurriculumSummary(
-      Object sections, Object lessons, Object duration);
+    Object sections,
+    Object lessons,
+    Object duration,
+  );
 
   /// No description provided for @studentCourseEnrolError.
   ///
@@ -9956,8 +9963,14 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'Limites fixées par WinPlus : remboursement total entre {fullMin} h et {fullMax} h avant, part remboursée de {partialMin} à {partialMax} %, aucun remboursement en dessous de {noMin} à {noMax} h.'**
-  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
-      Object partialMin, Object partialMax, Object noMin, Object noMax);
+  String teacherProfilePolicyBounds(
+    Object fullMin,
+    Object fullMax,
+    Object partialMin,
+    Object partialMax,
+    Object noMin,
+    Object noMax,
+  );
 
   /// No description provided for @teacherProfilePolicyIntro.
   ///
@@ -10000,7 +10013,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{rate} XAF/h suggéré ({low}-{high}). {explanation}'**
   String teacherProfileRateSuggested(
-      Object rate, Object low, Object high, Object explanation);
+    Object rate,
+    Object low,
+    Object high,
+    Object explanation,
+  );
 
   /// No description provided for @teacherProfileRating.
   ///
@@ -14381,7 +14398,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} envoyés vers {operator} {phone}{date}.'**
   String walletWithdrawalDoneDetail(
-      String amount, String operator, String phone, String date);
+    String amount,
+    String operator,
+    String phone,
+    String date,
+  );
 
   /// No description provided for @walletOnDate.
   ///
@@ -14406,7 +14427,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} vers {operator} {phone}. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.'**
   String walletWithdrawalProgressDetail(
-      String amount, String operator, String phone);
+    String amount,
+    String operator,
+    String phone,
+  );
 
   /// No description provided for @walletClose.
   ///
@@ -17215,7 +17239,11 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rédige un résumé à écouter en {subject}, niveau {level}. Chapitre ou notion : {topic}. Longueur : environ {words} mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.'**
   String winaiPromptAudio(
-      String subject, String level, String topic, int words);
+    String subject,
+    String level,
+    String topic,
+    int words,
+  );
 
   /// No description provided for @winaiPromptExercises.
   ///
@@ -20816,7 +20844,9 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons'**
   String studentCourseCurriculumSummaryNoDuration(
-      Object lessons, Object sections);
+    Object lessons,
+    Object sections,
+  );
 
   /// No description provided for @studentSessionHistoryLineNoDuration.
   ///
@@ -23854,6 +23884,270 @@ abstract class AppLocalizations {
   /// **'—'**
   String get studGradesNoScore;
 
+  /// No description provided for @pdfShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get pdfShare;
+
+  /// No description provided for @rcSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyennes, rang et bulletins'**
+  String get rcSection;
+
+  /// No description provided for @rcSectionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculés à partir des notes et des coefficients de la classe.'**
+  String get rcSectionHint;
+
+  /// No description provided for @rcAnnual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bilan annuel'**
+  String get rcAnnual;
+
+  /// No description provided for @rcTermMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trimestre : moyenne de ses séquences'**
+  String get rcTermMeta;
+
+  /// No description provided for @rcSequenceMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séquence'**
+  String get rcSequenceMeta;
+
+  /// No description provided for @rcOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats'**
+  String get rcOpen;
+
+  /// No description provided for @rcNotPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non publiés : les élèves et les parents voient seulement leurs notes.'**
+  String get rcNotPublished;
+
+  /// No description provided for @rcPublishedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiés le {date} : visibles par les élèves et leurs parents.'**
+  String rcPublishedOn(String date);
+
+  /// No description provided for @rcClassAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne de la classe : {avg}'**
+  String rcClassAverage(String avg);
+
+  /// No description provided for @rcHighLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus forte {high} · plus faible {low}'**
+  String rcHighLow(String high, String low);
+
+  /// No description provided for @rcPassRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de réussite : {rate} %'**
+  String rcPassRate(String rate);
+
+  /// No description provided for @rcRanked.
+  ///
+  /// In fr, this message translates to:
+  /// **'{ranked} classés sur {students}'**
+  String rcRanked(String ranked, String students);
+
+  /// No description provided for @rcPdfClass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bulletins de la classe (PDF)'**
+  String get rcPdfClass;
+
+  /// No description provided for @rcPdfStudent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bulletin PDF'**
+  String get rcPdfStudent;
+
+  /// No description provided for @rcPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get rcPublish;
+
+  /// No description provided for @rcUnpublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la publication'**
+  String get rcUnpublish;
+
+  /// No description provided for @rcPublishTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier les résultats ?'**
+  String get rcPublishTitle;
+
+  /// No description provided for @rcPublishText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les {count} élèves de la classe et leurs parents verront la moyenne générale, le rang et le bulletin, et seront prévenus.'**
+  String rcPublishText(String count);
+
+  /// No description provided for @rcUnpublishTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la publication ?'**
+  String get rcUnpublishTitle;
+
+  /// No description provided for @rcUnpublishText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les élèves et leurs parents ne verront plus la moyenne générale, le rang ni le bulletin de cette période.'**
+  String get rcUnpublishText;
+
+  /// No description provided for @rcPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats publiés, élèves et parents prévenus.'**
+  String get rcPublished;
+
+  /// No description provided for @rcUnpublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication retirée.'**
+  String get rcUnpublished;
+
+  /// No description provided for @rcUnranked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non classé'**
+  String get rcUnranked;
+
+  /// No description provided for @rcRankOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rang {rank} sur {ranked}'**
+  String rcRankOf(String rank, String ranked);
+
+  /// No description provided for @rcRankTieOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rang {rank} ex æquo sur {ranked}'**
+  String rcRankTieOf(String rank, String ranked);
+
+  /// No description provided for @rcAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne {avg}/20'**
+  String rcAverage(String avg);
+
+  /// No description provided for @rcAbsences.
+  ///
+  /// In fr, this message translates to:
+  /// **'{total} absences ({unjustified} non justifiées)'**
+  String rcAbsences(String total, String unjustified);
+
+  /// No description provided for @rcNoStudents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun élève dans cette classe.'**
+  String get rcNoStudents;
+
+  /// No description provided for @rcRanking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classement'**
+  String get rcRanking;
+
+  /// No description provided for @rcMyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bulletins'**
+  String get rcMyTitle;
+
+  /// No description provided for @rcPdfError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le bulletin n\'a pas pu être chargé.'**
+  String get rcPdfError;
+
+  /// No description provided for @rcApprExcellent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excellent'**
+  String get rcApprExcellent;
+
+  /// No description provided for @rcApprVeryGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très bien'**
+  String get rcApprVeryGood;
+
+  /// No description provided for @rcApprGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bien'**
+  String get rcApprGood;
+
+  /// No description provided for @rcApprFairlyGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assez bien'**
+  String get rcApprFairlyGood;
+
+  /// No description provided for @rcApprFair.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passable'**
+  String get rcApprFair;
+
+  /// No description provided for @rcApprInsufficient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Insuffisant'**
+  String get rcApprInsufficient;
+
+  /// No description provided for @rcApprWeak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faible'**
+  String get rcApprWeak;
+
+  /// No description provided for @rcApprVeryWeak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très faible'**
+  String get rcApprVeryWeak;
+
+  /// No description provided for @rcDistCongratulations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Félicitations'**
+  String get rcDistCongratulations;
+
+  /// No description provided for @rcDistEncouragements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encouragements'**
+  String get rcDistEncouragements;
+
+  /// No description provided for @rcDistHonourRoll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau d\'honneur'**
+  String get rcDistHonourRoll;
+
+  /// No description provided for @rcDistWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get rcDistWarning;
+
   /// No description provided for @ihwEdit.
   ///
   /// In fr, this message translates to:
@@ -24860,8 +25154,13 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'{days} jours restants sur {total} : {amount}. La licence passera à {students} sièges élèves et {teachers} sièges enseignants.'**
-  String ilxAddQuote(String days, String total, String amount, String students,
-      String teachers);
+  String ilxAddQuote(
+    String days,
+    String total,
+    String amount,
+    String students,
+    String teachers,
+  );
 
   /// No description provided for @ilxAddButton.
   ///
@@ -24969,8 +25268,14 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'WinPlus : reçu de paiement {number}\nPayé par : {payer}\nDate : {date}\nNature : {kind}\nPériode : {period}\nMontant TTC : {amount}\nMontant débité du portefeuille WinPlus de l\'établissement.'**
-  String ilxReceiptText(String number, String payer, String date, String kind,
-      String period, String amount);
+  String ilxReceiptText(
+    String number,
+    String payer,
+    String date,
+    String kind,
+    String period,
+    String amount,
+  );
 
   /// No description provided for @instAbsTitle.
   ///
@@ -25726,8 +26031,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
