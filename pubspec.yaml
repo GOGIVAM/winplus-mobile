@@ -34,6 +34,8 @@ dependencies:
   flutter_foreground_task: ^10.0.0
   app_links: ^7.0.0
   url_launcher: ^6.3.3
+  # Onglet intégré aux couleurs WinPlus (Chrome Custom Tabs sur Android) pour la salle de visio.
+  flutter_custom_tabs: ^2.1.0
   share_plus: ^12.0.2
   google_sign_in: ^7.2.0
   speech_to_text: ^7.4.0

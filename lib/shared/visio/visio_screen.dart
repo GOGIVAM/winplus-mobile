@@ -36,10 +36,11 @@ class VisioScreen extends StatefulWidget {
       Navigator.of(context).push(WinPageRoute(
           builder: (_) => VisioScreen(type: type, id: id, title: title)));
 
-  /// Ouverture de la salle. Navigateur du téléphone : Chrome gère la caméra,
-  /// le micro et le partage d'écran de Jitsi. Remplaçable dans les tests.
+  /// Ouverture de la salle. Android : onglet intégré aux couleurs WinPlus
+  /// (Chrome Custom Tabs) ; iOS : Safari plein (la caméra/micro de Jitsi y
+  /// fonctionnent). Remplaçable dans les tests.
   static Future<bool> Function(ApiVisioAccess access) launcher =
-      (access) => ExternalLinks.open(access.webUrl.toString());
+      (access) => ExternalLinks.openVisio(access.webUrl.toString());
 
   /// Signaux de présence (appel du professeur). Les tests qui ne portent
   /// pas dessus les coupent : le signal de départ part à la fermeture de
