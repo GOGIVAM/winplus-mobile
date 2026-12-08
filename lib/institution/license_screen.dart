@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../data/models.dart' show fmtXaf;
 import '../services/api_client.dart';
 import '../theme/win_colors.dart';
@@ -17,6 +18,8 @@ import '../services/wallet_service.dart';
 /// libération, renouvellement automatique par le portefeuille de
 /// l'établissement, ou souscription au tarif par volume et essai gratuit.
 /// Remplace la carte « Licences utilisées » qui affichait des données fictives.
+/// Lot 5, étape 17 : sièges ajoutés en cours d'année (prorata), résiliation à
+/// l'échéance avec reprise possible, reçus de paiement partageables.
 class LicenseScreen extends StatefulWidget {
   const LicenseScreen({super.key});
   @override
@@ -32,6 +35,10 @@ class _LicenseScreenState extends State<LicenseScreen> {
   int? _wallet;
   final _seatsCtrl = TextEditingController(text: '20');
   final _promoCtrl = TextEditingController();
+  final _extraCtrl = TextEditingController(text: '5');
+  Map<String, dynamic>? _seatsQuote;
+  List<Map<String, dynamic>>? _receipts;
+  Map<String, dynamic>? _payer;
   String _term = 'year';
   bool _autoRenew = true;
   bool _busy = false;
@@ -46,6 +53,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
   void dispose() {
     _seatsCtrl.dispose();
     _promoCtrl.dispose();
+    _extraCtrl.dispose();
     super.dispose();
   }
 
@@ -72,6 +80,8 @@ class _LicenseScreenState extends State<LicenseScreen> {
         _loadQuote();
       } else {
         _loadWallet();
+        _loadReceipts();
+        if (_canAddSeats) _loadSeatsQuote();
       }
     } catch (e) {
       if (mounted) setState(() => _error = _msg(e, L10n.current.instLicenseUnavailable));
@@ -87,6 +97,97 @@ class _LicenseScreenState extends State<LicenseScreen> {
     } catch (_) {
       // Sans solde, la carte du renouvellement reste affichée sans lui.
     }
+  }
+
+  Map? get _license => _data?['license'] as Map?;
+  bool get _priced => ((_license?['pricePerSeatTtc'] as num?) ?? 0) > 0;
+  bool get _canAddSeats => _license?['status'] == 'active' && _priced;
+  bool get _paid => ['active', 'past_due'].contains(_license?['status']) && _priced;
+
+  Future<void> _loadReceipts() async {
+    try {
+      final res = await _api.dio.get('/institution/license/receipts');
+      final d = (res.data as Map).cast<String, dynamic>();
+      if (!mounted) return;
+      setState(() {
+        _payer = (d['institution'] as Map?)?.cast<String, dynamic>();
+        _receipts = (d['receipts'] as List? ?? []).map((e) => (e as Map).cast<String, dynamic>()).toList();
+      });
+    } catch (_) {
+      if (mounted) setState(() => _receipts = const []);
+    }
+  }
+
+  Future<void> _loadSeatsQuote() async {
+    final n = int.tryParse(_extraCtrl.text) ?? 0;
+    if (n < 1) {
+      setState(() => _seatsQuote = null);
+      return;
+    }
+    try {
+      final res = await _api.dio.get('/institution/license/add-seats/quote', queryParameters: {'students': n});
+      if (mounted) setState(() => _seatsQuote = (res.data as Map).cast<String, dynamic>());
+    } catch (e) {
+      if (mounted) setState(() => _seatsQuote = {'error': _msg(e, L10n.current.ilxAddError)});
+    }
+  }
+
+  Future<bool> _confirm(String title, String text, String action) async {
+    final l = context.l10n;
+    return await showDialog<bool>(
+          context: context,
+          builder: (d) => AlertDialog(
+            title: Text(title),
+            content: Text(text),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.commonCancel)),
+              TextButton(onPressed: () => Navigator.pop(d, true), child: Text(action)),
+            ],
+          ),
+        ) ==
+        true;
+  }
+
+  Future<void> _addSeats() async {
+    final q = _seatsQuote;
+    final n = int.tryParse(_extraCtrl.text) ?? 0;
+    if (q == null || q['error'] != null || n < 1) return;
+    final l = context.l10n;
+    final amount = fmtXaf((q['amountDueTtc'] as num).round());
+    if (!await _confirm(l.ilxAddConfirmTitle, l.ilxAddConfirm('$n', amount), l.ilxAddButton)) return;
+    await _act(() => _api.dio.post('/institution/license/add-seats', data: {'students': n}), l.ilxAddError);
+  }
+
+  Future<void> _toggleCancel(Map license) async {
+    final l = context.l10n;
+    final cancel = license['cancelAtPeriodEnd'] != true;
+    if (cancel && !await _confirm(l.ilxCancelTitle, l.ilxCancelConfirm(_date(license['endDate'])), l.ilxCancelButton)) return;
+    await _act(() => _api.dio.put('/institution/license/cancel', data: {'cancel': cancel}), l.ilxCancelError);
+  }
+
+  String _kind(String? k) {
+    final l = context.l10n;
+    return switch (k) {
+      'purchase' => l.ilxKindPurchase,
+      'renewal' => l.ilxKindRenewal,
+      'seats' => l.ilxKindSeats,
+      _ => k ?? '',
+    };
+  }
+
+  /// Reçu partagé en texte (même contenu que le reçu imprimable du site).
+  Future<void> _shareReceipt(Map<String, dynamic> r) async {
+    final l = context.l10n;
+    final payer = [_payer?['name'], _payer?['city']].where((v) => v is String && v.isNotEmpty).join(', ');
+    final text = l.ilxReceiptText(
+      '${r['number']}',
+      payer,
+      _date(r['paidAt']),
+      _kind(r['kind'] as String?),
+      l.ilxReceiptPeriod(_date(r['periodStart']), _date(r['periodEnd'])),
+      fmtXaf((r['amountTtc'] as num? ?? 0).round()),
+    );
+    await SharePlus.instance.share(ShareParams(text: text, subject: '${r['number']}'));
   }
 
   Future<void> _loadQuote() async {
@@ -143,23 +244,25 @@ class _LicenseScreenState extends State<LicenseScreen> {
   }
 
   /// Une jauge : libellé à gauche, « utilisé sur total » à droite, barre dessous.
-  Widget _gauge(WinScheme s, String label, String value, double percent,
-          {bool warn = false}) =>
+  Widget _gauge(WinScheme s, String label, String value, double percent, {bool warn = false}) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Text(label, style: WinType.bodyM(s.onSurface))),
-          Text(value,
-              style: WinType.bodyM(s.onStrong)
-                  .copyWith(fontWeight: FontWeight.w700)),
+          Text(value, style: WinType.bodyM(s.onStrong).copyWith(fontWeight: FontWeight.w700)),
         ]),
         const SizedBox(height: 6),
-        WinProgressBar(percent,
-            height: 6, color: warn ? winTone(s, BadgeColor.warn).fg : null),
+        WinProgressBar(percent, height: 6, color: warn ? winTone(s, BadgeColor.warn).fg : null),
       ]);
 
   List<Widget> _current(WinScheme s, Map license) {
     final l = context.l10n;
-    final status = {'trialing': l.parentSubTrial, 'active': l.teacherVerifActive, 'past_due': l.parentSubPaymentPending, 'expired': l.tutoringStatusExpired, 'cancelled': l.instLicenseStatusEnded};
+    final status = {
+      'trialing': l.parentSubTrial,
+      'active': l.teacherVerifActive,
+      'past_due': l.parentSubPaymentPending,
+      'expired': l.tutoringStatusExpired,
+      'cancelled': l.instLicenseStatusEnded
+    };
     final tone = switch (license['status']) {
       'active' => BadgeColor.success,
       'trialing' => BadgeColor.blue,
@@ -170,11 +273,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
     final end = DateTime.tryParse(license['endDate'] as String? ?? '')?.toLocal();
     final now = DateTime.now();
     // Jours pleins jusqu'à la fin, comptés de date à date.
-    final daysLeft = end == null
-        ? null
-        : DateTime(end.year, end.month, end.day)
-            .difference(DateTime(now.year, now.month, now.day))
-            .inDays;
+    final daysLeft = end == null ? null : DateTime(end.year, end.month, end.day).difference(DateTime(now.year, now.month, now.day)).inDays;
     final studentSeats = (license['studentSeats'] as num? ?? 0);
     final studentUsed = (license['studentSeatsUsed'] as num? ?? 0);
     final teacherSeats = (license['teacherSeats'] as num? ?? 0);
@@ -183,9 +282,10 @@ class _LicenseScreenState extends State<LicenseScreen> {
     double part(num used, num total) => total <= 0 ? 0 : used / total * 100;
     final amount = (license['totalPriceTtc'] as num?)?.round();
     final autoRenew = license['autoRenew'] == true;
-    final missing = autoRenew && amount != null && _wallet != null && _wallet! < amount
-        ? amount - _wallet!
-        : null;
+    final cancelled = license['cancelAtPeriodEnd'] == true;
+    final sq = _seatsQuote;
+    final receipts = _receipts;
+    final missing = !cancelled && autoRenew && amount != null && _wallet != null && _wallet! < amount ? amount - _wallet! : null;
     return [
       WinCard(
         padding: const EdgeInsets.all(16),
@@ -201,8 +301,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(l.instLicenseDaysLeft(daysLeft),
-                  style: WinType.bodyS(daysLeft <= 30 ? winTone(s, BadgeColor.warn).fg : s.onMuted)
-                      .copyWith(fontWeight: FontWeight.w600)),
+                  style: WinType.bodyS(daysLeft <= 30 ? winTone(s, BadgeColor.warn).fg : s.onMuted).copyWith(fontWeight: FontWeight.w600)),
             ),
           if (license['status'] == 'past_due')
             Padding(
@@ -229,21 +328,26 @@ class _LicenseScreenState extends State<LicenseScreen> {
         WinCard(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: autoRenew,
-              onChanged: _busy
-                  ? null
-                  : (v) => _act(() => _api.dio.put('/institution/license/auto-renew', data: {'enabled': v}), l.instLicenseUpdateError),
-              title: Text(l.instLicenseAutoRenewTitle),
-            ),
-            Text(
-                !autoRenew
-                    ? l.instLicenseRenewOff(_date(license['endDate']))
-                    : amount != null
-                        ? l.instLicenseRenewOn(_date(license['endDate']), fmtXaf(amount))
-                        : l.instLicenseRenewOnNoAmount(_date(license['endDate'])),
-                style: WinType.bodyS(s.onMuted)),
+            if (cancelled)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: WinAlert(l.ilxCancelled(_date(license['endDate'])), type: BadgeColor.warn),
+              )
+            else ...[
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: autoRenew,
+                onChanged: _busy ? null : (v) => _act(() => _api.dio.put('/institution/license/auto-renew', data: {'enabled': v}), l.instLicenseUpdateError),
+                title: Text(l.instLicenseAutoRenewTitle),
+              ),
+              Text(
+                  !autoRenew
+                      ? l.instLicenseRenewOff(_date(license['endDate']))
+                      : amount != null
+                          ? l.instLicenseRenewOn(_date(license['endDate']), fmtXaf(amount))
+                          : l.instLicenseRenewOnNoAmount(_date(license['endDate'])),
+                  style: WinType.bodyS(s.onMuted)),
+            ],
             if (_wallet != null) ...[
               const SizedBox(height: 8),
               Text(l.instLicenseWalletBalance(fmtXaf(_wallet!)), style: WinType.bodyS(s.onSurface)),
@@ -253,14 +357,45 @@ class _LicenseScreenState extends State<LicenseScreen> {
                 padding: const EdgeInsets.only(top: 10),
                 child: WinAlert(l.instLicenseWalletShort(fmtXaf(missing)), type: BadgeColor.warn),
               ),
+            if (_paid)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: TextButton(
+                  onPressed: _busy ? null : () => _toggleCancel(license),
+                  child: Text(cancelled ? l.ilxResumeButton : l.ilxCancelButton),
+                ),
+              ),
+          ]),
+        ),
+      ],
+      if (_canAddSeats) ...[
+        const SizedBox(height: 12),
+        WinCard(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.ilxAddTitle, style: WinType.titleL(s.onStrong)),
+            const SizedBox(height: 6),
+            Text(l.ilxAddText(_date(license['endDate']), '${(_data?['grid'] as Map?)?['studentsPerTeacherSeat'] ?? ''}'), style: WinType.bodyS(s.onMuted)),
+            const SizedBox(height: 10),
+            WinTextField(controller: _extraCtrl, label: l.ilxAddCount, keyboardType: TextInputType.number, onChanged: (_) => _loadSeatsQuote()),
+            if (sq != null) ...[
+              const SizedBox(height: 10),
+              sq['error'] != null
+                  ? WinAlert('${sq['error']}', type: BadgeColor.error)
+                  : Text(
+                      l.ilxAddQuote('${sq['daysLeft']}', '${sq['termDays']}', fmtXaf((sq['amountDueTtc'] as num).round()), '${sq['studentSeats']}',
+                          '${sq['teacherSeats']}'),
+                      style: WinType.bodyM(s.onSurface)),
+            ],
+            const SizedBox(height: 12),
+            WinButton(l.ilxAddButton, block: true, onTap: _busy || sq == null || sq['error'] != null ? null : _addSeats),
           ]),
         ),
       ],
       const SizedBox(height: 16),
       Text(l.instLicenseSeatsTitle, style: WinType.headlineS(s.onStrong)),
       const SizedBox(height: 4),
-      Text(l.instLicenseSeatsInfo,
-          style: WinType.labelM(s.onMuted)),
+      Text(l.instLicenseSeatsInfo, style: WinType.labelM(s.onMuted)),
       const SizedBox(height: 8),
       ...seats.map((seat) => Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -277,6 +412,35 @@ class _LicenseScreenState extends State<LicenseScreen> {
               ]),
             ),
           )),
+      if (receipts != null) ...[
+        const SizedBox(height: 16),
+        Text(l.ilxReceiptsTitle, style: WinType.headlineS(s.onStrong)),
+        const SizedBox(height: 8),
+        if (receipts.isEmpty)
+          Text(l.ilxReceiptsEmpty, style: WinType.bodyS(s.onMuted))
+        else
+          ...receipts.map((r) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: WinCard(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('${r['number']}', style: WinType.titleM(s.onStrong)),
+                        Text('${_date(r['paidAt'])} · ${_kind(r['kind'] as String?)}', style: WinType.bodyS(s.onMuted)),
+                        Text(l.ilxReceiptPeriod(_date(r['periodStart']), _date(r['periodEnd'])), style: WinType.bodyS(s.onMuted)),
+                      ]),
+                    ),
+                    Text(fmtXaf((r['amountTtc'] as num? ?? 0).round()), style: WinType.bodyM(s.onStrong).copyWith(fontWeight: FontWeight.w700)),
+                    IconButton(
+                      tooltip: l.ilxReceiptShare,
+                      icon: Icon(PhosphorIconsRegular.shareNetwork, size: 20, color: s.primary),
+                      onPressed: () => _shareReceipt(r),
+                    ),
+                  ]),
+                ),
+              )),
+      ],
     ];
   }
 
@@ -343,8 +507,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
             onTap: _busy ? null : () => _act(() => _api.dio.post('/institution/license/trial', data: {}), l.instLicenseTrialError)),
       ],
       const SizedBox(height: 12),
-      Text(l.instLicenseSeatBenefits,
-          style: WinType.labelM(s.onFaint)),
+      Text(l.instLicenseSeatBenefits, style: WinType.labelM(s.onFaint)),
       const SizedBox(height: 4),
       Text(l.instLicensePaymentFrom, style: WinType.labelM(WinColors.ink400)),
     ];

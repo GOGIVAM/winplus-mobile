@@ -274,6 +274,103 @@ void main() {
       expect(faux.recues('POST', '/institution/license/purchase').single.data, {'studentSeats': 20, 'term': 'year', 'autoRenew': true});
     });
 
+    group('etape 17 : sieges ajoutes, resiliation, recus', () {
+      Map<String, dynamic> payante([Map<String, dynamic> en = const {}]) => licence({'pricePerSeatTtc': 1500, ...en})
+        ..['grid'] = {'studentsPerTeacherSeat': 25};
+      const devisSieges = {'addedSeats': 5, 'studentSeats': 105, 'teacherSeats': 5, 'pricePerSeatTtc': 1500, 'daysLeft': 100, 'termDays': 365, 'amountDueTtc': 2055, 'endsAt': '2027-01-05T12:00:00Z'};
+      const recus = {
+        'institution': {'name': 'Lycee Bonamoussadi', 'city': 'Douala'},
+        'receipts': [
+          {'id': 3, 'number': 'WP-LIC-2026-000003', 'paidAt': '2026-03-10T12:00:00Z', 'amountTtc': 2055, 'kind': 'seats', 'periodStart': '2026-03-10T12:00:00Z', 'periodEnd': '2027-01-05T12:00:00Z'},
+          {'id': 2, 'number': 'WP-LIC-2026-000002', 'paidAt': '2026-01-05T12:00:00Z', 'amountTtc': 150000, 'kind': 'purchase', 'periodStart': '2026-01-05T12:00:00Z', 'periodEnd': '2027-01-05T12:00:00Z'},
+        ],
+      };
+
+      Future<void> confirmer(WidgetTester tester) async {
+        final actions = find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextButton));
+        await tester.tap(actions.last);
+        await reseau(tester);
+      }
+
+      testWidgets('licence payante : devis au prorata puis ajout confirme', (tester) async {
+        faux.repond('GET', '/institution/license', payante());
+        faux.repond('GET', '/institution/license/add-seats/quote', devisSieges);
+        faux.repond('POST', '/institution/license/add-seats', {'message': '5 sieges ajoutes'});
+        await monterEcran(tester, const LicenseScreen());
+        final l = L10n.current;
+        expect(faux.recues('GET', '/institution/license/add-seats/quote').single.queryParameters, {'students': 5});
+        final devis = find.text(l.ilxAddQuote('100', '365', fmtXaf(2055), '105', '5'));
+        await tester.scrollUntilVisible(devis, 300, scrollable: find.byType(Scrollable).first);
+        final bouton = _bouton(l.ilxAddButton);
+        await tester.ensureVisible(bouton);
+        await pomper(tester);
+        await tester.tap(bouton);
+        await reseau(tester);
+        expect(find.text(l.ilxAddConfirm('5', fmtXaf(2055))), findsOneWidget);
+        expect(faux.recues('POST', '/institution/license/add-seats'), isEmpty);
+        await confirmer(tester);
+        expect(faux.recues('POST', '/institution/license/add-seats').single.data, {'students': 5});
+        expect(find.text('5 sieges ajoutes'), findsOneWidget);
+      });
+
+      testWidgets('resilier : confirmation puis cancel: true', (tester) async {
+        faux.repond('GET', '/institution/license', payante());
+        faux.repond('PUT', '/institution/license/cancel', {'cancelAtPeriodEnd': true});
+        await monterEcran(tester, const LicenseScreen());
+        final l = L10n.current;
+        final bouton = find.text(l.ilxCancelButton);
+        await tester.ensureVisible(bouton);
+        await pomper(tester);
+        await tester.tap(bouton);
+        await reseau(tester);
+        expect(find.text(l.ilxCancelConfirm(WinFormat.date(DateTime.utc(2027, 1, 5, 12)))), findsOneWidget);
+        await confirmer(tester);
+        expect(faux.recues('PUT', '/institution/license/cancel').single.data, {'cancel': true});
+      });
+
+      testWidgets('licence resiliee : fin annoncee, plus d\'interrupteur, reprise sans confirmation', (tester) async {
+        faux.repond('GET', '/institution/license', payante({'cancelAtPeriodEnd': true}));
+        faux.repond('PUT', '/institution/license/cancel', {'cancelAtPeriodEnd': false});
+        await monterEcran(tester, const LicenseScreen());
+        final l = L10n.current;
+        expect(find.text(l.ilxCancelled(WinFormat.date(DateTime.utc(2027, 1, 5, 12)))), findsOneWidget);
+        expect(find.byType(SwitchListTile), findsNothing);
+        final bouton = find.text(l.ilxResumeButton);
+        await tester.ensureVisible(bouton);
+        await pomper(tester);
+        await tester.tap(bouton);
+        await reseau(tester);
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(faux.recues('PUT', '/institution/license/cancel').single.data, {'cancel': false});
+      });
+
+      testWidgets('recus : numero, nature, montant et bouton de partage', (tester) async {
+        faux.repond('GET', '/institution/license', payante());
+        faux.repond('GET', '/institution/license/receipts', recus);
+        await monterEcran(tester, const LicenseScreen());
+        final l = L10n.current;
+        await tester.scrollUntilVisible(find.text('WP-LIC-2026-000002'), 300, scrollable: find.byType(Scrollable).first);
+        expect(find.text('WP-LIC-2026-000003'), findsOneWidget);
+        expect(find.text('${WinFormat.date(DateTime.utc(2026, 3, 10, 12))} · ${l.ilxKindSeats}'), findsOneWidget);
+        expect(find.text(fmtXaf(150000)), findsWidgets);
+        expect(find.byTooltip(l.ilxReceiptShare), findsNWidgets(2));
+      });
+
+      testWidgets('essai : ni ajout de sieges ni resiliation ; aucun recu annonce', (tester) async {
+        faux.repond('GET', '/institution/license', {
+          'license': {'status': 'trialing', 'studentSeats': 10, 'studentSeatsUsed': 1, 'teacherSeats': 1, 'teacherSeatsUsed': 0, 'aiBudgetUsedPercent': 0},
+          'seats': [],
+        });
+        faux.repond('GET', '/institution/license/receipts', {'institution': {}, 'receipts': []});
+        await monterEcran(tester, const LicenseScreen());
+        final l = L10n.current;
+        expect(find.text(l.ilxAddTitle), findsNothing);
+        expect(find.text(l.ilxCancelButton), findsNothing);
+        expect(faux.recues('GET', '/institution/license/add-seats/quote'), isEmpty);
+        await tester.scrollUntilVisible(find.text(l.ilxReceiptsEmpty), 300, scrollable: find.byType(Scrollable).first);
+      });
+    });
+
     testWidgets('devis refuse : alerte d\'erreur et achat inactif', (tester) async {
       faux.repond('GET', '/institution/license', {
         'license': null,

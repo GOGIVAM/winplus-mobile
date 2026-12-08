@@ -24837,6 +24837,140 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Partager le CSV'**
   String get irpShareCsv;
+
+  /// No description provided for @ilxAddTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des sièges'**
+  String get ilxAddTitle;
+
+  /// No description provided for @ilxAddText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les sièges ajoutés courent jusqu\'à la fin de la licence ({date}), au prix de votre licence, au prorata des jours restants. Un siège enseignant suit tous les {perTeacher} élèves.'**
+  String ilxAddText(String date, String perTeacher);
+
+  /// No description provided for @ilxAddCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sièges élèves à ajouter'**
+  String get ilxAddCount;
+
+  /// No description provided for @ilxAddQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} jours restants sur {total} : {amount}. La licence passera à {students} sièges élèves et {teachers} sièges enseignants.'**
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers);
+
+  /// No description provided for @ilxAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter et payer'**
+  String get ilxAddButton;
+
+  /// No description provided for @ilxAddConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des sièges ?'**
+  String get ilxAddConfirmTitle;
+
+  /// No description provided for @ilxAddConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {seats} sièges élèves pour {amount}, débités du portefeuille de l\'établissement ?'**
+  String ilxAddConfirm(String seats, String amount);
+
+  /// No description provided for @ilxAddError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les sièges n\'ont pas pu être ajoutés.'**
+  String get ilxAddError;
+
+  /// No description provided for @ilxCancelButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résilier en fin de période'**
+  String get ilxCancelButton;
+
+  /// No description provided for @ilxCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résilier la licence ?'**
+  String get ilxCancelTitle;
+
+  /// No description provided for @ilxCancelConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'La licence et ses sièges restent jusqu\'au {date}, puis elle prend fin sans renouvellement ni débit. Vous pourrez reprendre d\'ici là.'**
+  String ilxCancelConfirm(String date);
+
+  /// No description provided for @ilxCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résiliée : la licence prend fin le {date}, sans renouvellement.'**
+  String ilxCancelled(String date);
+
+  /// No description provided for @ilxResumeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre la licence'**
+  String get ilxResumeButton;
+
+  /// No description provided for @ilxCancelError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La résiliation n\'a pas pu être enregistrée.'**
+  String get ilxCancelError;
+
+  /// No description provided for @ilxReceiptsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçus'**
+  String get ilxReceiptsTitle;
+
+  /// No description provided for @ilxReceiptsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun paiement de licence pour l\'instant.'**
+  String get ilxReceiptsEmpty;
+
+  /// No description provided for @ilxKindPurchase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Souscription'**
+  String get ilxKindPurchase;
+
+  /// No description provided for @ilxKindRenewal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouvellement'**
+  String get ilxKindRenewal;
+
+  /// No description provided for @ilxKindSeats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sièges ajoutés'**
+  String get ilxKindSeats;
+
+  /// No description provided for @ilxReceiptPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'du {start} au {end}'**
+  String ilxReceiptPeriod(String start, String end);
+
+  /// No description provided for @ilxReceiptShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le reçu'**
+  String get ilxReceiptShare;
+
+  /// No description provided for @ilxReceiptText.
+  ///
+  /// In fr, this message translates to:
+  /// **'WinPlus : reçu de paiement {number}\nPayé par : {payer}\nDate : {date}\nNature : {kind}\nPériode : {period}\nMontant TTC : {amount}\nMontant débité du portefeuille WinPlus de l\'établissement.'**
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount);
 }
 
 class _AppLocalizationsDelegate

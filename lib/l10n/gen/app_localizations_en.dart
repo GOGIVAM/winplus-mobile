@@ -14777,4 +14777,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get irpShareCsv => 'Share the CSV';
+
+  @override
+  String get ilxAddTitle => 'Add seats';
+
+  @override
+  String ilxAddText(String date, String perTeacher) {
+    return 'Added seats run until the licence ends ($date), at your licence price, prorated to the days left. One teacher seat comes with every $perTeacher students.';
+  }
+
+  @override
+  String get ilxAddCount => 'Student seats to add';
+
+  @override
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers) {
+    return '$days days left out of $total: $amount. The licence will have $students student seats and $teachers teacher seats.';
+  }
+
+  @override
+  String get ilxAddButton => 'Add and pay';
+
+  @override
+  String get ilxAddConfirmTitle => 'Add seats?';
+
+  @override
+  String ilxAddConfirm(String seats, String amount) {
+    return 'Add $seats student seats for $amount, paid from the institution\'s wallet?';
+  }
+
+  @override
+  String get ilxAddError => 'The seats could not be added.';
+
+  @override
+  String get ilxCancelButton => 'Cancel at the end of the period';
+
+  @override
+  String get ilxCancelTitle => 'Cancel the licence?';
+
+  @override
+  String ilxCancelConfirm(String date) {
+    return 'The licence and its seats stay until $date, then it ends with no renewal and no charge. You can resume it until then.';
+  }
+
+  @override
+  String ilxCancelled(String date) {
+    return 'Cancelled: the licence ends on $date, with no renewal.';
+  }
+
+  @override
+  String get ilxResumeButton => 'Resume the licence';
+
+  @override
+  String get ilxCancelError => 'The cancellation could not be saved.';
+
+  @override
+  String get ilxReceiptsTitle => 'Receipts';
+
+  @override
+  String get ilxReceiptsEmpty => 'No licence payment yet.';
+
+  @override
+  String get ilxKindPurchase => 'Subscription';
+
+  @override
+  String get ilxKindRenewal => 'Renewal';
+
+  @override
+  String get ilxKindSeats => 'Added seats';
+
+  @override
+  String ilxReceiptPeriod(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String get ilxReceiptShare => 'Share the receipt';
+
+  @override
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount) {
+    return 'WinPlus: payment receipt $number\nPaid by: $payer\nDate: $date\nType: $kind\nPeriod: $period\nAmount incl. tax: $amount\nAmount charged to the institution\'s WinPlus wallet.';
+  }
 }

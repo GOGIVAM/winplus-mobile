@@ -14893,4 +14893,86 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get irpShareCsv => 'Partager le CSV';
+
+  @override
+  String get ilxAddTitle => 'Ajouter des sièges';
+
+  @override
+  String ilxAddText(String date, String perTeacher) {
+    return 'Les sièges ajoutés courent jusqu\'à la fin de la licence ($date), au prix de votre licence, au prorata des jours restants. Un siège enseignant suit tous les $perTeacher élèves.';
+  }
+
+  @override
+  String get ilxAddCount => 'Sièges élèves à ajouter';
+
+  @override
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers) {
+    return '$days jours restants sur $total : $amount. La licence passera à $students sièges élèves et $teachers sièges enseignants.';
+  }
+
+  @override
+  String get ilxAddButton => 'Ajouter et payer';
+
+  @override
+  String get ilxAddConfirmTitle => 'Ajouter des sièges ?';
+
+  @override
+  String ilxAddConfirm(String seats, String amount) {
+    return 'Ajouter $seats sièges élèves pour $amount, débités du portefeuille de l\'établissement ?';
+  }
+
+  @override
+  String get ilxAddError => 'Les sièges n\'ont pas pu être ajoutés.';
+
+  @override
+  String get ilxCancelButton => 'Résilier en fin de période';
+
+  @override
+  String get ilxCancelTitle => 'Résilier la licence ?';
+
+  @override
+  String ilxCancelConfirm(String date) {
+    return 'La licence et ses sièges restent jusqu\'au $date, puis elle prend fin sans renouvellement ni débit. Vous pourrez reprendre d\'ici là.';
+  }
+
+  @override
+  String ilxCancelled(String date) {
+    return 'Résiliée : la licence prend fin le $date, sans renouvellement.';
+  }
+
+  @override
+  String get ilxResumeButton => 'Reprendre la licence';
+
+  @override
+  String get ilxCancelError => 'La résiliation n\'a pas pu être enregistrée.';
+
+  @override
+  String get ilxReceiptsTitle => 'Reçus';
+
+  @override
+  String get ilxReceiptsEmpty => 'Aucun paiement de licence pour l\'instant.';
+
+  @override
+  String get ilxKindPurchase => 'Souscription';
+
+  @override
+  String get ilxKindRenewal => 'Renouvellement';
+
+  @override
+  String get ilxKindSeats => 'Sièges ajoutés';
+
+  @override
+  String ilxReceiptPeriod(String start, String end) {
+    return 'du $start au $end';
+  }
+
+  @override
+  String get ilxReceiptShare => 'Partager le reçu';
+
+  @override
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount) {
+    return 'WinPlus : reçu de paiement $number\nPayé par : $payer\nDate : $date\nNature : $kind\nPériode : $period\nMontant TTC : $amount\nMontant débité du portefeuille WinPlus de l\'établissement.';
+  }
 }
