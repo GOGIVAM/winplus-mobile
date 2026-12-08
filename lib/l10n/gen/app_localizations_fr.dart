@@ -14824,4 +14824,73 @@ class AppLocalizationsFr extends AppLocalizations {
   String ccSharePartial(int done, int failed) {
     return '$done bulletin(s) partagé(s), $failed en échec : réessayez pour ceux-là.';
   }
+
+  @override
+  String get irpTitle => 'Rapports à exporter';
+
+  @override
+  String get irpSub =>
+      'Calculés sur les données réelles, partagés en fichier CSV';
+
+  @override
+  String get irpPeriod => 'Période du rapport';
+
+  @override
+  String irpDays(int n) {
+    return '$n j';
+  }
+
+  @override
+  String get irpOneYear => '1 an';
+
+  @override
+  String get irpGlobal => 'Performance globale';
+
+  @override
+  String get irpGlobalSub =>
+      'Vue d\'ensemble de tous les élèves, toutes matières';
+
+  @override
+  String get irpGroup => 'Par classe ou groupe';
+
+  @override
+  String get irpGroupSub => 'Comparaison des groupes, effectifs et moyennes';
+
+  @override
+  String get irpAtRisk => 'Élèves à risque';
+
+  @override
+  String get irpAtRiskSub => 'Élèves sous 55 % de moyenne sur la période';
+
+  @override
+  String get irpIndividual => 'Rapport individuel';
+
+  @override
+  String get irpIndividualSub => 'Progression détaillée d\'un élève';
+
+  @override
+  String get irpGenerate => 'Générer';
+
+  @override
+  String get irpNeedStudent => 'Choisissez l\'élève du rapport individuel.';
+
+  @override
+  String get irpError => 'Le rapport n\'a pas pu être généré.';
+
+  @override
+  String get irpNoData => 'Aucune donnée sur cette période.';
+
+  @override
+  String irpReady(String title, int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rapport « $title » prêt : $count lignes, généré le $date.',
+      one: 'Rapport « $title » prêt : 1 ligne, généré le $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get irpShareCsv => 'Partager le CSV';
 }

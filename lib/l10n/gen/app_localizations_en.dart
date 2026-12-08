@@ -14710,4 +14710,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String ccSharePartial(int done, int failed) {
     return '$done report card(s) shared, $failed failed: try again for those.';
   }
+
+  @override
+  String get irpTitle => 'Reports to export';
+
+  @override
+  String get irpSub => 'Computed from real data, shared as a CSV file';
+
+  @override
+  String get irpPeriod => 'Report period';
+
+  @override
+  String irpDays(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get irpOneYear => '1 year';
+
+  @override
+  String get irpGlobal => 'Overall performance';
+
+  @override
+  String get irpGlobalSub => 'Overview of all students, all subjects';
+
+  @override
+  String get irpGroup => 'By class or group';
+
+  @override
+  String get irpGroupSub => 'Groups compared: headcounts and averages';
+
+  @override
+  String get irpAtRisk => 'Students at risk';
+
+  @override
+  String get irpAtRiskSub => 'Students under a 55% average over the period';
+
+  @override
+  String get irpIndividual => 'Individual report';
+
+  @override
+  String get irpIndividualSub => 'One student\'s detailed progress';
+
+  @override
+  String get irpGenerate => 'Generate';
+
+  @override
+  String get irpNeedStudent => 'Choose the student for the individual report.';
+
+  @override
+  String get irpError => 'The report could not be generated.';
+
+  @override
+  String get irpNoData => 'No data over this period.';
+
+  @override
+  String irpReady(String title, int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '“$title” report ready: $count rows, generated on $date.',
+      one: '“$title” report ready: 1 row, generated on $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get irpShareCsv => 'Share the CSV';
 }

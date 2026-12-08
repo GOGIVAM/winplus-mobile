@@ -24723,6 +24723,120 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{done} bulletin(s) partagé(s), {failed} en échec : réessayez pour ceux-là.'**
   String ccSharePartial(int done, int failed);
+
+  /// No description provided for @irpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapports à exporter'**
+  String get irpTitle;
+
+  /// No description provided for @irpSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculés sur les données réelles, partagés en fichier CSV'**
+  String get irpSub;
+
+  /// No description provided for @irpPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période du rapport'**
+  String get irpPeriod;
+
+  /// No description provided for @irpDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} j'**
+  String irpDays(int n);
+
+  /// No description provided for @irpOneYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 an'**
+  String get irpOneYear;
+
+  /// No description provided for @irpGlobal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Performance globale'**
+  String get irpGlobal;
+
+  /// No description provided for @irpGlobalSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue d\'ensemble de tous les élèves, toutes matières'**
+  String get irpGlobalSub;
+
+  /// No description provided for @irpGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par classe ou groupe'**
+  String get irpGroup;
+
+  /// No description provided for @irpGroupSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparaison des groupes, effectifs et moyennes'**
+  String get irpGroupSub;
+
+  /// No description provided for @irpAtRisk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élèves à risque'**
+  String get irpAtRisk;
+
+  /// No description provided for @irpAtRiskSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élèves sous 55 % de moyenne sur la période'**
+  String get irpAtRiskSub;
+
+  /// No description provided for @irpIndividual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapport individuel'**
+  String get irpIndividual;
+
+  /// No description provided for @irpIndividualSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Progression détaillée d\'un élève'**
+  String get irpIndividualSub;
+
+  /// No description provided for @irpGenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer'**
+  String get irpGenerate;
+
+  /// No description provided for @irpNeedStudent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez l\'élève du rapport individuel.'**
+  String get irpNeedStudent;
+
+  /// No description provided for @irpError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rapport n\'a pas pu être généré.'**
+  String get irpError;
+
+  /// No description provided for @irpNoData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune donnée sur cette période.'**
+  String get irpNoData;
+
+  /// No description provided for @irpReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Rapport « {title} » prêt : 1 ligne, généré le {date}.} other{Rapport « {title} » prêt : {count} lignes, généré le {date}.}}'**
+  String irpReady(String title, int count, String date);
+
+  /// No description provided for @irpShareCsv.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le CSV'**
+  String get irpShareCsv;
 }
 
 class _AppLocalizationsDelegate
