@@ -10,6 +10,7 @@ import '../theme/win_typography.dart';
 import '../widgets/win_screen.dart';
 import '../widgets/win_subject_picker.dart';
 import '../widgets/win_widgets.dart';
+import 'prepa_fees_screen.dart';
 import 'prepa_results_screen.dart';
 
 /// Note sur 20 à deux décimales au plus : « 14,67 » / « 14.67 » ; « – » sans valeur.
@@ -141,6 +142,11 @@ class _PrepaContestsScreenState extends State<PrepaContestsScreen> {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrepaResultsScreen())),
               icon: const Icon(PhosphorIconsRegular.trophy),
               label: Text(l.rrShort)),
+          // Lot 3 étape 12 : frais de session.
+          TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrepaFeesScreen())),
+              icon: const Icon(PhosphorIconsRegular.money),
+              label: Text(l.pfShort)),
         ]),
         body: SafeArea(child: body));
   }

@@ -41,6 +41,7 @@ import '../shared/winai/winai_screen.dart';
 import '../shell/sign_out.dart';
 import '../shared/meetings_screen.dart';
 import '../shared/my_prepa_contests_card.dart';
+import '../shared/my_prepa_fees_card.dart';
 import '../shared/my_prepa_progress_card.dart';
 
 /// ===================== ACCUEIL PARENT =====================
@@ -255,6 +256,9 @@ MobileForYou(slides: [
         // Lot 3 étape 11 : progression de prépa de chaque enfant ; rien sans session de prépa.
         for (final c in _children ?? const <ApiChild>[])
           MyPrepaProgressCard(key: ValueKey('prepa-progress-${c.id}'), childId: c.id),
+        // Lot 3 étape 12 : frais de prépa de chaque enfant ; rien sans frais fixés.
+        for (final c in _children ?? const <ApiChild>[])
+          MyPrepaFeesCard(key: ValueKey('prepa-fees-${c.id}'), childId: c.id),
         // Lot 3 étape 10 : concours blancs de prépa de chaque enfant ; rien sans concours.
         for (final c in _children ?? const <ApiChild>[])
           MyPrepaContestsCard(key: ValueKey('prepa-contests-${c.id}'), childId: c.id),

@@ -13,6 +13,7 @@ import '../widgets/win_screen.dart';
 import '../widgets/win_widgets.dart';
 import 'quiz_screen.dart';
 import '../shared/my_prepa_contests_card.dart';
+import '../shared/my_prepa_fees_card.dart';
 import '../shared/my_prepa_progress_card.dart';
 
 /// Lot 1 : note d'un devoir ramenée sur 20 (barème du professeur, 20 par
@@ -152,6 +153,7 @@ class _MyHomeworkScreenState extends State<MyHomeworkScreen> {
               child: WinEmptyState(
                   icon: PhosphorIconsRegular.clipboardText, title: l.hwEmpty, message: l.hwEmptyHint)),
           const MyPrepaProgressCard(),
+          const MyPrepaFeesCard(),
           const MyPrepaContestsCard(),
         ]),
       );
@@ -181,6 +183,7 @@ class _MyHomeworkScreenState extends State<MyHomeworkScreen> {
         ],
         // Lot 3 étapes 10 et 11 : progression et concours blancs de prépa ; rien sans session de prépa.
         const MyPrepaProgressCard(),
+        const MyPrepaFeesCard(),
         const MyPrepaContestsCard(),
       ]),
     );

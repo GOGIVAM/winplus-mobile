@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr'),
+    Locale('fr')
   ];
 
   /// No description provided for @winaiTutorsHeading.
@@ -1051,11 +1051,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'J’ai échoué {failures} fois à l’examen « {exam} » de la formation « {course} ». Les points qui me posent problème :\n{points}\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.'**
   String studentExamPlanPrompt(
-    int failures,
-    String exam,
-    String course,
-    String points,
-  );
+      int failures, String exam, String course, String points);
 
   /// No description provided for @studentExamPracticePrompt.
   ///
@@ -4848,10 +4844,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons · {duration}'**
   String studentCourseCurriculumSummary(
-    Object sections,
-    Object lessons,
-    Object duration,
-  );
+      Object sections, Object lessons, Object duration);
 
   /// No description provided for @studentCourseEnrolError.
   ///
@@ -9963,14 +9956,8 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'Limites fixées par WinPlus : remboursement total entre {fullMin} h et {fullMax} h avant, part remboursée de {partialMin} à {partialMax} %, aucun remboursement en dessous de {noMin} à {noMax} h.'**
-  String teacherProfilePolicyBounds(
-    Object fullMin,
-    Object fullMax,
-    Object partialMin,
-    Object partialMax,
-    Object noMin,
-    Object noMax,
-  );
+  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
+      Object partialMin, Object partialMax, Object noMin, Object noMax);
 
   /// No description provided for @teacherProfilePolicyIntro.
   ///
@@ -10013,11 +10000,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{rate} XAF/h suggéré ({low}-{high}). {explanation}'**
   String teacherProfileRateSuggested(
-    Object rate,
-    Object low,
-    Object high,
-    Object explanation,
-  );
+      Object rate, Object low, Object high, Object explanation);
 
   /// No description provided for @teacherProfileRating.
   ///
@@ -14398,11 +14381,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} envoyés vers {operator} {phone}{date}.'**
   String walletWithdrawalDoneDetail(
-    String amount,
-    String operator,
-    String phone,
-    String date,
-  );
+      String amount, String operator, String phone, String date);
 
   /// No description provided for @walletOnDate.
   ///
@@ -14427,10 +14406,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} vers {operator} {phone}. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.'**
   String walletWithdrawalProgressDetail(
-    String amount,
-    String operator,
-    String phone,
-  );
+      String amount, String operator, String phone);
 
   /// No description provided for @walletClose.
   ///
@@ -17239,11 +17215,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rédige un résumé à écouter en {subject}, niveau {level}. Chapitre ou notion : {topic}. Longueur : environ {words} mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.'**
   String winaiPromptAudio(
-    String subject,
-    String level,
-    String topic,
-    int words,
-  );
+      String subject, String level, String topic, int words);
 
   /// No description provided for @winaiPromptExercises.
   ///
@@ -20844,9 +20816,7 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{sections} sections · {lessons} leçons'**
   String studentCourseCurriculumSummaryNoDuration(
-    Object lessons,
-    Object sections,
-  );
+      Object lessons, Object sections);
 
   /// No description provided for @studentSessionHistoryLineNoDuration.
   ///
@@ -24890,13 +24860,8 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'{days} jours restants sur {total} : {amount}. La licence passera à {students} sièges élèves et {teachers} sièges enseignants.'**
-  String ilxAddQuote(
-    String days,
-    String total,
-    String amount,
-    String students,
-    String teachers,
-  );
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers);
 
   /// No description provided for @ilxAddButton.
   ///
@@ -25004,14 +24969,8 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'WinPlus : reçu de paiement {number}\nPayé par : {payer}\nDate : {date}\nNature : {kind}\nPériode : {period}\nMontant TTC : {amount}\nMontant débité du portefeuille WinPlus de l\'établissement.'**
-  String ilxReceiptText(
-    String number,
-    String payer,
-    String date,
-    String kind,
-    String period,
-    String amount,
-  );
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount);
 
   /// No description provided for @instAbsTitle.
   ///
@@ -25228,6 +25187,516 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{justified} justifiée(s), {unjustified} non justifiée(s)'**
   String studAbsSplit(int justified, int unjustified);
+
+  /// No description provided for @pfTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de session'**
+  String get pfTitle;
+
+  /// No description provided for @pfShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais'**
+  String get pfShort;
+
+  /// No description provided for @pfSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les candidats et leurs parents paient en Mobile Money dans WinPlus : l\'argent arrive sur votre portefeuille, sans commission. Vous notez aussi les paiements reçus hors ligne.'**
+  String get pfSub;
+
+  /// No description provided for @pfWithdrawable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais encaissés retirables'**
+  String get pfWithdrawable;
+
+  /// No description provided for @pfWalletHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les frais payés en ligne peuvent sortir du portefeuille (disponible sur le portefeuille : {amount}).'**
+  String pfWalletHint(String amount);
+
+  /// No description provided for @pfWithdrawableHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirable : {amount}'**
+  String pfWithdrawableHint(String amount);
+
+  /// No description provided for @pfPayoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des frais encaissés'**
+  String get pfPayoutTitle;
+
+  /// No description provided for @pfOperator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérateur'**
+  String get pfOperator;
+
+  /// No description provided for @pfPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro Mobile Money'**
+  String get pfPhone;
+
+  /// No description provided for @pfAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant (XAF)'**
+  String get pfAmount;
+
+  /// No description provided for @pfPayout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get pfPayout;
+
+  /// No description provided for @pfPayoutMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le retrait est d\'au moins {amount}.'**
+  String pfPayoutMin(String amount);
+
+  /// No description provided for @pfPayoutOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez retirer au plus {amount} de frais encaissés.'**
+  String pfPayoutOver(String amount);
+
+  /// No description provided for @pfPhoneInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro Mobile Money invalide : 9 chiffres commençant par 6.'**
+  String get pfPhoneInvalid;
+
+  /// No description provided for @pfPayoutSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait demandé : le transfert est en cours.'**
+  String get pfPayoutSent;
+
+  /// No description provided for @pfKindPayout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait'**
+  String get pfKindPayout;
+
+  /// No description provided for @pfKindRefund.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursement'**
+  String get pfKindRefund;
+
+  /// No description provided for @pfTransferDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effectué'**
+  String get pfTransferDone;
+
+  /// No description provided for @pfTransferFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échoué'**
+  String get pfTransferFailed;
+
+  /// No description provided for @pfTransferCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get pfTransferCancelled;
+
+  /// No description provided for @pfTransferInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get pfTransferInProgress;
+
+  /// No description provided for @pfNoSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune session'**
+  String get pfNoSession;
+
+  /// No description provided for @pfNoSessionText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez une session de prépa pour y fixer des frais.'**
+  String get pfNoSessionText;
+
+  /// No description provided for @pfNoSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun frais fixé'**
+  String get pfNoSchedule;
+
+  /// No description provided for @pfPerCandidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par candidat'**
+  String pfPerCandidate(String amount);
+
+  /// No description provided for @pfCollected.
+  ///
+  /// In fr, this message translates to:
+  /// **'{paid} reçus sur {expected}'**
+  String pfCollected(String paid, String expected);
+
+  /// No description provided for @pfLateCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 en retard} other{{count} en retard}}'**
+  String pfLateCount(int count);
+
+  /// No description provided for @pfScheduleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéancier'**
+  String get pfScheduleTitle;
+
+  /// No description provided for @pfSetSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fixer les frais'**
+  String get pfSetSchedule;
+
+  /// No description provided for @pfEditSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier les tranches'**
+  String get pfEditSchedule;
+
+  /// No description provided for @pfDueOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'avant le {date}'**
+  String pfDueOn(String date);
+
+  /// No description provided for @pfPickDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la date limite'**
+  String get pfPickDue;
+
+  /// No description provided for @pfNoCandidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun candidat'**
+  String get pfNoCandidate;
+
+  /// No description provided for @pfNoCandidateText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les candidats inscrits à la session apparaîtront ici avec leurs paiements.'**
+  String get pfNoCandidateText;
+
+  /// No description provided for @pfAllPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est payé'**
+  String get pfAllPaid;
+
+  /// No description provided for @pfLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard'**
+  String get pfLate;
+
+  /// No description provided for @pfPaidOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{paid} payés sur {total}'**
+  String pfPaidOf(String paid, String total);
+
+  /// No description provided for @pfPaidOfMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{paid} payés sur {total}'**
+  String pfPaidOfMine(String paid, String total);
+
+  /// No description provided for @pfLateTranche.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard : {label}, {amount} depuis le {date}'**
+  String pfLateTranche(String label, String amount, String date);
+
+  /// No description provided for @pfNextTranche.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} : {amount} avant le {date}'**
+  String pfNextTranche(String label, String amount, String date);
+
+  /// No description provided for @pfPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} en attente de confirmation'**
+  String pfPending(String amount);
+
+  /// No description provided for @pfPendingShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'en attente'**
+  String get pfPendingShort;
+
+  /// No description provided for @pfMethodOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mobile Money WinPlus'**
+  String get pfMethodOnline;
+
+  /// No description provided for @pfMethodCash.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces'**
+  String get pfMethodCash;
+
+  /// No description provided for @pfMethodMomoDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mobile Money direct'**
+  String get pfMethodMomoDirect;
+
+  /// No description provided for @pfMethodOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get pfMethodOther;
+
+  /// No description provided for @pfMethodLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de paiement'**
+  String get pfMethodLabel;
+
+  /// No description provided for @pfByParent.
+  ///
+  /// In fr, this message translates to:
+  /// **'par le parent'**
+  String get pfByParent;
+
+  /// No description provided for @pfRefunded.
+  ///
+  /// In fr, this message translates to:
+  /// **'remboursé'**
+  String get pfRefunded;
+
+  /// No description provided for @pfRefundFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'remboursement échoué, à relancer'**
+  String get pfRefundFailed;
+
+  /// No description provided for @pfRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter un paiement'**
+  String get pfRecord;
+
+  /// No description provided for @pfRecordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement de {name}'**
+  String pfRecordTitle(String name);
+
+  /// No description provided for @pfUpTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'à {amount}'**
+  String pfUpTo(String amount);
+
+  /// No description provided for @pfNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (ex. reçu n° 12)'**
+  String get pfNote;
+
+  /// No description provided for @pfRecordSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter'**
+  String get pfRecordSave;
+
+  /// No description provided for @pfRecordInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant entier, au plus {amount}.'**
+  String pfRecordInvalid(String amount);
+
+  /// No description provided for @pfRecorded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement noté.'**
+  String get pfRecorded;
+
+  /// No description provided for @pfRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce paiement ?'**
+  String get pfRemoveTitle;
+
+  /// No description provided for @pfRemoveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le paiement de {amount} noté pour {name} sera retiré.'**
+  String pfRemoveText(String amount, String name);
+
+  /// No description provided for @pfRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get pfRemove;
+
+  /// No description provided for @pfRemoveLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le paiement de {amount} de {name}'**
+  String pfRemoveLabel(String amount, String name);
+
+  /// No description provided for @pfRefund.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rembourser'**
+  String get pfRefund;
+
+  /// No description provided for @pfRefundTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rembourser {amount} à {name} ?'**
+  String pfRefundTitle(String amount, String name);
+
+  /// No description provided for @pfRefundText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'argent est renvoyé depuis votre portefeuille au numéro qui a payé. Le parent ou le candidat est prévenu.'**
+  String get pfRefundText;
+
+  /// No description provided for @pfRefundReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du remboursement'**
+  String get pfRefundReason;
+
+  /// No description provided for @pfRefundReasonRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le motif du remboursement.'**
+  String get pfRefundReasonRequired;
+
+  /// No description provided for @pfRefundSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursement envoyé.'**
+  String get pfRefundSent;
+
+  /// No description provided for @pfTrancheLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé de la tranche {n}'**
+  String pfTrancheLabel(int n);
+
+  /// No description provided for @pfTrancheAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant de la tranche {n} (XAF)'**
+  String pfTrancheAmount(int n);
+
+  /// No description provided for @pfRemoveTranche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la tranche {n}'**
+  String pfRemoveTranche(int n);
+
+  /// No description provided for @pfDefaultFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription'**
+  String get pfDefaultFirst;
+
+  /// No description provided for @pfDefaultNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tranche {n}'**
+  String pfDefaultNext(int n);
+
+  /// No description provided for @pfAddTranche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une tranche'**
+  String get pfAddTranche;
+
+  /// No description provided for @pfTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total par candidat : {amount}'**
+  String pfTotal(String amount);
+
+  /// No description provided for @pfSaveSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les frais'**
+  String get pfSaveSchedule;
+
+  /// No description provided for @pfTrancheInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque tranche a un libellé, un montant entier et une date limite.'**
+  String get pfTrancheInvalid;
+
+  /// No description provided for @pfScheduleSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais enregistrés.'**
+  String get pfScheduleSaved;
+
+  /// No description provided for @pfMyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de prépa'**
+  String get pfMyTitle;
+
+  /// No description provided for @pfMySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payez en Mobile Money : l\'argent va directement à l\'établissement.'**
+  String get pfMySub;
+
+  /// No description provided for @pfPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer'**
+  String get pfPay;
+
+  /// No description provided for @pfPayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer les frais de {name}'**
+  String pfPayTitle(String name);
+
+  /// No description provided for @pfPayNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer en Mobile Money'**
+  String get pfPayNow;
+
+  /// No description provided for @pfPayHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous confirmez ensuite le paiement sur votre téléphone (code MTN MoMo ou Orange Money).'**
+  String get pfPayHint;
+
+  /// No description provided for @pfAmountRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant entier entre {min} et {max}.'**
+  String pfAmountRange(String min, String max);
+
+  /// No description provided for @pfConfirmOnPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez le paiement sur votre téléphone.'**
+  String get pfConfirmOnPhone;
 }
 
 class _AppLocalizationsDelegate
@@ -25257,9 +25726,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

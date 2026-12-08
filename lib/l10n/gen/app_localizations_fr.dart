@@ -544,11 +544,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-    int failures,
-    String exam,
-    String course,
-    String points,
-  ) {
+      int failures, String exam, String course, String points) {
     return 'J’ai échoué $failures fois à l’examen « $exam » de la formation « $course ». Les points qui me posent problème :\n$points\nPropose-moi un plan de révision court : les leçons à revoir, des conseils de méthode et quelques exercices pour combler ces lacunes.';
   }
 
@@ -2805,10 +2801,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-    Object sections,
-    Object lessons,
-    Object duration,
-  ) {
+      Object sections, Object lessons, Object duration) {
     return '$sections sections · $lessons leçons · $duration';
   }
 
@@ -5806,14 +5799,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get teacherProfilePartialRefund => 'Ensuite, part remboursée';
 
   @override
-  String teacherProfilePolicyBounds(
-    Object fullMin,
-    Object fullMax,
-    Object partialMin,
-    Object partialMax,
-    Object noMin,
-    Object noMax,
-  ) {
+  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
+      Object partialMin, Object partialMax, Object noMin, Object noMax) {
     return 'Limites fixées par WinPlus : remboursement total entre $fullMin h et $fullMax h avant, part remboursée de $partialMin à $partialMax %, aucun remboursement en dessous de $noMin à $noMax h.';
   }
 
@@ -5838,11 +5825,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-    Object rate,
-    Object low,
-    Object high,
-    Object explanation,
-  ) {
+      Object rate, Object low, Object high, Object explanation) {
     return '$rate XAF/h suggéré ($low-$high). $explanation';
   }
 
@@ -8437,11 +8420,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-    String amount,
-    String operator,
-    String phone,
-    String date,
-  ) {
+      String amount, String operator, String phone, String date) {
     return '$amount envoyés vers $operator $phone$date.';
   }
 
@@ -8460,10 +8439,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-    String amount,
-    String operator,
-    String phone,
-  ) {
+      String amount, String operator, String phone) {
     return '$amount vers $operator $phone. L\'opération se poursuit même si vous quittez l\'application ; vous serez notifié de son issue.';
   }
 
@@ -10159,11 +10135,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-    String subject,
-    String level,
-    String topic,
-    int words,
-  ) {
+      String subject, String level, String topic, int words) {
     return 'Rédige un résumé à écouter en $subject, niveau $level. Chapitre ou notion : $topic. Longueur : environ $words mots. Le texte sera lu à voix haute : phrases courtes, pas de titres, pas de listes, pas de symboles, et les formules dites en mots.';
   }
 
@@ -12408,9 +12380,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-    Object lessons,
-    Object sections,
-  ) {
+      Object lessons, Object sections) {
     return '$sections sections · $lessons leçons';
   }
 
@@ -14936,13 +14906,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ilxAddCount => 'Sièges élèves à ajouter';
 
   @override
-  String ilxAddQuote(
-    String days,
-    String total,
-    String amount,
-    String students,
-    String teachers,
-  ) {
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers) {
     return '$days jours restants sur $total : $amount. La licence passera à $students sièges élèves et $teachers sièges enseignants.';
   }
 
@@ -15006,14 +14971,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ilxReceiptShare => 'Partager le reçu';
 
   @override
-  String ilxReceiptText(
-    String number,
-    String payer,
-    String date,
-    String kind,
-    String period,
-    String amount,
-  ) {
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount) {
     return 'WinPlus : reçu de paiement $number\nPayé par : $payer\nDate : $date\nNature : $kind\nPériode : $period\nMontant TTC : $amount\nMontant débité du portefeuille WinPlus de l\'établissement.';
   }
 
@@ -15153,4 +15112,325 @@ class AppLocalizationsFr extends AppLocalizations {
   String studAbsSplit(int justified, int unjustified) {
     return '$justified justifiée(s), $unjustified non justifiée(s)';
   }
+
+  @override
+  String get pfTitle => 'Frais de session';
+
+  @override
+  String get pfShort => 'Frais';
+
+  @override
+  String get pfSub =>
+      'Les candidats et leurs parents paient en Mobile Money dans WinPlus : l\'argent arrive sur votre portefeuille, sans commission. Vous notez aussi les paiements reçus hors ligne.';
+
+  @override
+  String get pfWithdrawable => 'Frais encaissés retirables';
+
+  @override
+  String pfWalletHint(String amount) {
+    return 'Seuls les frais payés en ligne peuvent sortir du portefeuille (disponible sur le portefeuille : $amount).';
+  }
+
+  @override
+  String pfWithdrawableHint(String amount) {
+    return 'Retirable : $amount';
+  }
+
+  @override
+  String get pfPayoutTitle => 'Retirer des frais encaissés';
+
+  @override
+  String get pfOperator => 'Opérateur';
+
+  @override
+  String get pfPhone => 'Numéro Mobile Money';
+
+  @override
+  String get pfAmount => 'Montant (XAF)';
+
+  @override
+  String get pfPayout => 'Retirer';
+
+  @override
+  String pfPayoutMin(String amount) {
+    return 'Le retrait est d\'au moins $amount.';
+  }
+
+  @override
+  String pfPayoutOver(String amount) {
+    return 'Vous pouvez retirer au plus $amount de frais encaissés.';
+  }
+
+  @override
+  String get pfPhoneInvalid =>
+      'Numéro Mobile Money invalide : 9 chiffres commençant par 6.';
+
+  @override
+  String get pfPayoutSent => 'Retrait demandé : le transfert est en cours.';
+
+  @override
+  String get pfKindPayout => 'Retrait';
+
+  @override
+  String get pfKindRefund => 'Remboursement';
+
+  @override
+  String get pfTransferDone => 'Effectué';
+
+  @override
+  String get pfTransferFailed => 'Échoué';
+
+  @override
+  String get pfTransferCancelled => 'Annulé';
+
+  @override
+  String get pfTransferInProgress => 'En cours';
+
+  @override
+  String get pfNoSession => 'Aucune session';
+
+  @override
+  String get pfNoSessionText =>
+      'Créez une session de prépa pour y fixer des frais.';
+
+  @override
+  String get pfNoSchedule => 'Aucun frais fixé';
+
+  @override
+  String pfPerCandidate(String amount) {
+    return '$amount par candidat';
+  }
+
+  @override
+  String pfCollected(String paid, String expected) {
+    return '$paid reçus sur $expected';
+  }
+
+  @override
+  String pfLateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count en retard',
+      one: '1 en retard',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pfScheduleTitle => 'Échéancier';
+
+  @override
+  String get pfSetSchedule => 'Fixer les frais';
+
+  @override
+  String get pfEditSchedule => 'Modifier les tranches';
+
+  @override
+  String pfDueOn(String date) {
+    return 'avant le $date';
+  }
+
+  @override
+  String get pfPickDue => 'Choisir la date limite';
+
+  @override
+  String get pfNoCandidate => 'Aucun candidat';
+
+  @override
+  String get pfNoCandidateText =>
+      'Les candidats inscrits à la session apparaîtront ici avec leurs paiements.';
+
+  @override
+  String get pfAllPaid => 'Tout est payé';
+
+  @override
+  String get pfLate => 'En retard';
+
+  @override
+  String pfPaidOf(String paid, String total) {
+    return '$paid payés sur $total';
+  }
+
+  @override
+  String pfPaidOfMine(String paid, String total) {
+    return '$paid payés sur $total';
+  }
+
+  @override
+  String pfLateTranche(String label, String amount, String date) {
+    return 'En retard : $label, $amount depuis le $date';
+  }
+
+  @override
+  String pfNextTranche(String label, String amount, String date) {
+    return '$label : $amount avant le $date';
+  }
+
+  @override
+  String pfPending(String amount) {
+    return '$amount en attente de confirmation';
+  }
+
+  @override
+  String get pfPendingShort => 'en attente';
+
+  @override
+  String get pfMethodOnline => 'Mobile Money WinPlus';
+
+  @override
+  String get pfMethodCash => 'Espèces';
+
+  @override
+  String get pfMethodMomoDirect => 'Mobile Money direct';
+
+  @override
+  String get pfMethodOther => 'Autre';
+
+  @override
+  String get pfMethodLabel => 'Mode de paiement';
+
+  @override
+  String get pfByParent => 'par le parent';
+
+  @override
+  String get pfRefunded => 'remboursé';
+
+  @override
+  String get pfRefundFailed => 'remboursement échoué, à relancer';
+
+  @override
+  String get pfRecord => 'Noter un paiement';
+
+  @override
+  String pfRecordTitle(String name) {
+    return 'Paiement de $name';
+  }
+
+  @override
+  String pfUpTo(String amount) {
+    return 'Jusqu\'à $amount';
+  }
+
+  @override
+  String get pfNote => 'Note (ex. reçu n° 12)';
+
+  @override
+  String get pfRecordSave => 'Noter';
+
+  @override
+  String pfRecordInvalid(String amount) {
+    return 'Montant entier, au plus $amount.';
+  }
+
+  @override
+  String get pfRecorded => 'Paiement noté.';
+
+  @override
+  String get pfRemoveTitle => 'Retirer ce paiement ?';
+
+  @override
+  String pfRemoveText(String amount, String name) {
+    return 'Le paiement de $amount noté pour $name sera retiré.';
+  }
+
+  @override
+  String get pfRemove => 'Retirer';
+
+  @override
+  String pfRemoveLabel(String amount, String name) {
+    return 'Retirer le paiement de $amount de $name';
+  }
+
+  @override
+  String get pfRefund => 'Rembourser';
+
+  @override
+  String pfRefundTitle(String amount, String name) {
+    return 'Rembourser $amount à $name ?';
+  }
+
+  @override
+  String get pfRefundText =>
+      'L\'argent est renvoyé depuis votre portefeuille au numéro qui a payé. Le parent ou le candidat est prévenu.';
+
+  @override
+  String get pfRefundReason => 'Motif du remboursement';
+
+  @override
+  String get pfRefundReasonRequired => 'Indiquez le motif du remboursement.';
+
+  @override
+  String get pfRefundSent => 'Remboursement envoyé.';
+
+  @override
+  String pfTrancheLabel(int n) {
+    return 'Libellé de la tranche $n';
+  }
+
+  @override
+  String pfTrancheAmount(int n) {
+    return 'Montant de la tranche $n (XAF)';
+  }
+
+  @override
+  String pfRemoveTranche(int n) {
+    return 'Retirer la tranche $n';
+  }
+
+  @override
+  String get pfDefaultFirst => 'Inscription';
+
+  @override
+  String pfDefaultNext(int n) {
+    return 'Tranche $n';
+  }
+
+  @override
+  String get pfAddTranche => 'Ajouter une tranche';
+
+  @override
+  String pfTotal(String amount) {
+    return 'Total par candidat : $amount';
+  }
+
+  @override
+  String get pfSaveSchedule => 'Enregistrer les frais';
+
+  @override
+  String get pfTrancheInvalid =>
+      'Chaque tranche a un libellé, un montant entier et une date limite.';
+
+  @override
+  String get pfScheduleSaved => 'Frais enregistrés.';
+
+  @override
+  String get pfMyTitle => 'Frais de prépa';
+
+  @override
+  String get pfMySub =>
+      'Payez en Mobile Money : l\'argent va directement à l\'établissement.';
+
+  @override
+  String get pfPay => 'Payer';
+
+  @override
+  String pfPayTitle(String name) {
+    return 'Payer les frais de $name';
+  }
+
+  @override
+  String get pfPayNow => 'Payer en Mobile Money';
+
+  @override
+  String get pfPayHint =>
+      'Vous confirmez ensuite le paiement sur votre téléphone (code MTN MoMo ou Orange Money).';
+
+  @override
+  String pfAmountRange(String min, String max) {
+    return 'Montant entier entre $min et $max.';
+  }
+
+  @override
+  String get pfConfirmOnPhone => 'Confirmez le paiement sur votre téléphone.';
 }

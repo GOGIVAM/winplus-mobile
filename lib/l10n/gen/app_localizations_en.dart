@@ -540,11 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentExamPlanPrompt(
-    int failures,
-    String exam,
-    String course,
-    String points,
-  ) {
+      int failures, String exam, String course, String points) {
     return 'I failed the exam \"$exam\" of the course \"$course\" $failures times. The points I struggle with:\n$points\nSuggest a short revision plan: the lessons to review, study tips and a few exercises to fill these gaps.';
   }
 
@@ -2787,10 +2783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummary(
-    Object sections,
-    Object lessons,
-    Object duration,
-  ) {
+      Object sections, Object lessons, Object duration) {
     return '$sections sections · $lessons lessons · $duration';
   }
 
@@ -5759,14 +5752,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherProfilePartialRefund => 'After that, share refunded';
 
   @override
-  String teacherProfilePolicyBounds(
-    Object fullMin,
-    Object fullMax,
-    Object partialMin,
-    Object partialMax,
-    Object noMin,
-    Object noMax,
-  ) {
+  String teacherProfilePolicyBounds(Object fullMin, Object fullMax,
+      Object partialMin, Object partialMax, Object noMin, Object noMax) {
     return 'Limits set by WinPlus: full refund between $fullMin h and $fullMax h before, refunded share from $partialMin to $partialMax%, no refund below $noMin to $noMax h.';
   }
 
@@ -5792,11 +5779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teacherProfileRateSuggested(
-    Object rate,
-    Object low,
-    Object high,
-    Object explanation,
-  ) {
+      Object rate, Object low, Object high, Object explanation) {
     return '$rate XAF/h suggested ($low-$high). $explanation';
   }
 
@@ -8372,11 +8355,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalDoneDetail(
-    String amount,
-    String operator,
-    String phone,
-    String date,
-  ) {
+      String amount, String operator, String phone, String date) {
     return '$amount sent to $operator $phone$date.';
   }
 
@@ -8395,10 +8374,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletWithdrawalProgressDetail(
-    String amount,
-    String operator,
-    String phone,
-  ) {
+      String amount, String operator, String phone) {
     return '$amount to $operator $phone. The transfer continues even if you leave the app; you\'ll be notified of the outcome.';
   }
 
@@ -10073,11 +10049,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String winaiPromptAudio(
-    String subject,
-    String level,
-    String topic,
-    int words,
-  ) {
+      String subject, String level, String topic, int words) {
     return 'Write a summary to listen to in $subject, level $level. Chapter or topic: $topic. Length: about $words words. The text will be read aloud: short sentences, no headings, no lists, no symbols, and formulas spoken in words.';
   }
 
@@ -12316,9 +12288,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String studentCourseCurriculumSummaryNoDuration(
-    Object lessons,
-    Object sections,
-  ) {
+      Object lessons, Object sections) {
     return '$sections sections · $lessons lessons';
   }
 
@@ -14820,13 +14790,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxAddCount => 'Student seats to add';
 
   @override
-  String ilxAddQuote(
-    String days,
-    String total,
-    String amount,
-    String students,
-    String teachers,
-  ) {
+  String ilxAddQuote(String days, String total, String amount, String students,
+      String teachers) {
     return '$days days left out of $total: $amount. The licence will have $students student seats and $teachers teacher seats.';
   }
 
@@ -14890,14 +14855,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ilxReceiptShare => 'Share the receipt';
 
   @override
-  String ilxReceiptText(
-    String number,
-    String payer,
-    String date,
-    String kind,
-    String period,
-    String amount,
-  ) {
+  String ilxReceiptText(String number, String payer, String date, String kind,
+      String period, String amount) {
     return 'WinPlus: payment receipt $number\nPaid by: $payer\nDate: $date\nType: $kind\nPeriod: $period\nAmount incl. tax: $amount\nAmount charged to the institution\'s WinPlus wallet.';
   }
 
@@ -15035,4 +14994,324 @@ class AppLocalizationsEn extends AppLocalizations {
   String studAbsSplit(int justified, int unjustified) {
     return '$justified justified, $unjustified unjustified';
   }
+
+  @override
+  String get pfTitle => 'Session fees';
+
+  @override
+  String get pfShort => 'Fees';
+
+  @override
+  String get pfSub =>
+      'Candidates and their parents pay by Mobile Money in WinPlus: the money reaches your wallet, with no commission. You can also record payments received offline.';
+
+  @override
+  String get pfWithdrawable => 'Collected fees you can withdraw';
+
+  @override
+  String pfWalletHint(String amount) {
+    return 'Only fees paid online can leave the wallet (available in the wallet: $amount).';
+  }
+
+  @override
+  String pfWithdrawableHint(String amount) {
+    return 'You can withdraw: $amount';
+  }
+
+  @override
+  String get pfPayoutTitle => 'Withdraw collected fees';
+
+  @override
+  String get pfOperator => 'Operator';
+
+  @override
+  String get pfPhone => 'Mobile Money number';
+
+  @override
+  String get pfAmount => 'Amount (XAF)';
+
+  @override
+  String get pfPayout => 'Withdraw';
+
+  @override
+  String pfPayoutMin(String amount) {
+    return 'Withdrawals are at least $amount.';
+  }
+
+  @override
+  String pfPayoutOver(String amount) {
+    return 'You can withdraw at most $amount of collected fees.';
+  }
+
+  @override
+  String get pfPhoneInvalid =>
+      'Invalid Mobile Money number: 9 digits starting with 6.';
+
+  @override
+  String get pfPayoutSent => 'Withdrawal requested: the transfer is under way.';
+
+  @override
+  String get pfKindPayout => 'Withdrawal';
+
+  @override
+  String get pfKindRefund => 'Refund';
+
+  @override
+  String get pfTransferDone => 'Done';
+
+  @override
+  String get pfTransferFailed => 'Failed';
+
+  @override
+  String get pfTransferCancelled => 'Cancelled';
+
+  @override
+  String get pfTransferInProgress => 'In progress';
+
+  @override
+  String get pfNoSession => 'No sessions';
+
+  @override
+  String get pfNoSessionText => 'Create a prep session to set its fees.';
+
+  @override
+  String get pfNoSchedule => 'No fees set';
+
+  @override
+  String pfPerCandidate(String amount) {
+    return '$amount per candidate';
+  }
+
+  @override
+  String pfCollected(String paid, String expected) {
+    return '$paid received out of $expected';
+  }
+
+  @override
+  String pfLateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count behind',
+      one: '1 behind',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pfScheduleTitle => 'Payment schedule';
+
+  @override
+  String get pfSetSchedule => 'Set the fees';
+
+  @override
+  String get pfEditSchedule => 'Edit instalments';
+
+  @override
+  String pfDueOn(String date) {
+    return 'by $date';
+  }
+
+  @override
+  String get pfPickDue => 'Choose the due date';
+
+  @override
+  String get pfNoCandidate => 'No candidates';
+
+  @override
+  String get pfNoCandidateText =>
+      'Candidates enrolled in the session will appear here with their payments.';
+
+  @override
+  String get pfAllPaid => 'All paid';
+
+  @override
+  String get pfLate => 'Overdue';
+
+  @override
+  String pfPaidOf(String paid, String total) {
+    return '$paid paid of $total';
+  }
+
+  @override
+  String pfPaidOfMine(String paid, String total) {
+    return '$paid paid of $total';
+  }
+
+  @override
+  String pfLateTranche(String label, String amount, String date) {
+    return 'Overdue: $label, $amount since $date';
+  }
+
+  @override
+  String pfNextTranche(String label, String amount, String date) {
+    return '$label: $amount by $date';
+  }
+
+  @override
+  String pfPending(String amount) {
+    return '$amount awaiting confirmation';
+  }
+
+  @override
+  String get pfPendingShort => 'pending';
+
+  @override
+  String get pfMethodOnline => 'WinPlus Mobile Money';
+
+  @override
+  String get pfMethodCash => 'Cash';
+
+  @override
+  String get pfMethodMomoDirect => 'Direct Mobile Money';
+
+  @override
+  String get pfMethodOther => 'Other';
+
+  @override
+  String get pfMethodLabel => 'Payment method';
+
+  @override
+  String get pfByParent => 'by the parent';
+
+  @override
+  String get pfRefunded => 'refunded';
+
+  @override
+  String get pfRefundFailed => 'refund failed, try again';
+
+  @override
+  String get pfRecord => 'Record a payment';
+
+  @override
+  String pfRecordTitle(String name) {
+    return 'Payment from $name';
+  }
+
+  @override
+  String pfUpTo(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String get pfNote => 'Note (e.g. receipt no. 12)';
+
+  @override
+  String get pfRecordSave => 'Record';
+
+  @override
+  String pfRecordInvalid(String amount) {
+    return 'Whole amount, at most $amount.';
+  }
+
+  @override
+  String get pfRecorded => 'Payment recorded.';
+
+  @override
+  String get pfRemoveTitle => 'Remove this payment?';
+
+  @override
+  String pfRemoveText(String amount, String name) {
+    return 'The $amount payment recorded for $name will be removed.';
+  }
+
+  @override
+  String get pfRemove => 'Remove';
+
+  @override
+  String pfRemoveLabel(String amount, String name) {
+    return 'Remove the $amount payment of $name';
+  }
+
+  @override
+  String get pfRefund => 'Refund';
+
+  @override
+  String pfRefundTitle(String amount, String name) {
+    return 'Refund $amount to $name?';
+  }
+
+  @override
+  String get pfRefundText =>
+      'The money is sent back from your wallet to the number that paid. The parent or candidate is notified.';
+
+  @override
+  String get pfRefundReason => 'Reason for the refund';
+
+  @override
+  String get pfRefundReasonRequired => 'Give the reason for the refund.';
+
+  @override
+  String get pfRefundSent => 'Refund sent.';
+
+  @override
+  String pfTrancheLabel(int n) {
+    return 'Label of instalment $n';
+  }
+
+  @override
+  String pfTrancheAmount(int n) {
+    return 'Amount of instalment $n (XAF)';
+  }
+
+  @override
+  String pfRemoveTranche(int n) {
+    return 'Remove instalment $n';
+  }
+
+  @override
+  String get pfDefaultFirst => 'Registration';
+
+  @override
+  String pfDefaultNext(int n) {
+    return 'Instalment $n';
+  }
+
+  @override
+  String get pfAddTranche => 'Add an instalment';
+
+  @override
+  String pfTotal(String amount) {
+    return 'Total per candidate: $amount';
+  }
+
+  @override
+  String get pfSaveSchedule => 'Save fees';
+
+  @override
+  String get pfTrancheInvalid =>
+      'Each instalment needs a label, a whole amount and a due date.';
+
+  @override
+  String get pfScheduleSaved => 'Fees saved.';
+
+  @override
+  String get pfMyTitle => 'Prep fees';
+
+  @override
+  String get pfMySub =>
+      'Pay by Mobile Money: the money goes straight to the school.';
+
+  @override
+  String get pfPay => 'Pay';
+
+  @override
+  String pfPayTitle(String name) {
+    return 'Pay the fees for $name';
+  }
+
+  @override
+  String get pfPayNow => 'Pay by Mobile Money';
+
+  @override
+  String get pfPayHint =>
+      'You then confirm the payment on your phone (MTN MoMo or Orange Money code).';
+
+  @override
+  String pfAmountRange(String min, String max) {
+    return 'Whole amount between $min and $max.';
+  }
+
+  @override
+  String get pfConfirmOnPhone => 'Confirm the payment on your phone.';
 }
