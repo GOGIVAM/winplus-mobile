@@ -29,6 +29,20 @@ void main() {
     expect(DeepLinks.pageFor(Uri.parse('https://winplus.cm/visio/seance/abc')), isNull);
   });
 
+  test('lien en identifiant public (uuid) : salle ou fiche a resoudre par le serveur', () {
+    const u = '3f2b8c1e-9a4d-4e21-8b6f-0c1d2e3f4a5b';
+    expect(DeepLinks.pageFor(Uri.parse('https://winplus.cm/visio/tutorat/$u')), isNull);
+    final salle = DeepLinks.refPublique(Uri.parse('https://winplus.cm/visio/tutorat/$u'))!;
+    expect(salle.$1, VisioType.tutorat);
+    expect(salle.$2, u);
+    final fiche = DeepLinks.refPublique(Uri.parse('https://www.winplus.cm/sessions/$u'))!;
+    expect(fiche.$1, VisioType.seance);
+    expect(DeepLinks.refPublique(Uri.parse('https://winplus.cm/visio/seance/12')), isNull);
+    expect(DeepLinks.refPublique(Uri.parse('https://winplus.cm/visio/autre/$u')), isNull);
+    expect(DeepLinks.refPublique(Uri.parse('https://exemple.com/sessions/$u')), isNull);
+    expect(DeepLinks.refPublique(Uri.parse('https://winplus.cm/sessions/abc')), isNull);
+  });
+
   test('autre hote, autre chemin ou jeton absent : rien n\'est ouvert', () {
     expect(DeepLinks.pageFor(Uri.parse('https://exemple.com/reset-password/t')), isNull);
     expect(DeepLinks.pageFor(Uri.parse('https://winplus.cm/verify/ABC')), isNull);

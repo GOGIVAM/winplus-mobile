@@ -19,6 +19,8 @@ import '../theme/win_motion.dart';
 /// - /visio/{seance|tutorat}/{id} : salle d'un cours en direct.
 /// - /sessions/{id} : fiche d'une séance en direct (lien partagé par le
 ///   professeur) : inscription, puis entrée dans la salle.
+/// {id} est l'identifiant public (uuid) des liens actuels ou l'entier des
+/// anciens liens ; l'uuid est traduit en entier par le serveur ([_resoudre]).
 ///
 /// Un lien reçu au lancement attend que l'écran de démarrage ait fini son
 /// routage ([ready]), sinon son remplacement effacerait la page ouverte.
@@ -84,10 +86,37 @@ class DeepLinks {
     return null;
   }
 
+  static final _uuid = RegExp(r'^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$');
+
+  /// Salle ou fiche désignée par un identifiant public : (type, uuid), sinon null.
+  static (VisioType, String)? refPublique(Uri lien) {
+    if (!_hotes.contains(lien.host)) return null;
+    final s = lien.pathSegments.where((e) => e.isNotEmpty).toList();
+    if (s.length == 3 && s[0] == 'visio' && _uuid.hasMatch(s[2])) {
+      final type = visioTypeFrom(s[1]);
+      return type == null ? null : (type, s[2]);
+    }
+    if (s.length == 2 && s[0] == 'sessions' && _uuid.hasMatch(s[1])) return (VisioType.seance, s[1]);
+    return null;
+  }
+
   void _ouvrir(Uri lien) {
     final page = pageFor(lien);
     final nav = _navigator?.currentState;
-    if (page == null || nav == null) return;
-    nav.push(WinPageRoute(builder: (_) => page));
+    if (nav == null) return;
+    if (page != null) {
+      nav.push(WinPageRoute(builder: (_) => page));
+      return;
+    }
+    final ref = refPublique(lien);
+    if (ref != null) _resoudre(lien, ref.$1, ref.$2);
+  }
+
+  Future<void> _resoudre(Uri lien, VisioType type, String uuid) async {
+    final id = await VisioService.instance.resolveRef(type, uuid);
+    final nav = _navigator?.currentState;
+    if (id == null || nav == null) return;
+    final fiche = lien.pathSegments.where((e) => e.isNotEmpty).first == 'sessions';
+    nav.push(WinPageRoute(builder: (_) => fiche ? LiveSessionScreen(id: id) : VisioScreen(type: type, id: id)));
   }
 }

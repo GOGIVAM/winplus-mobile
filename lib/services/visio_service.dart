@@ -283,6 +283,31 @@ class VisioService {
         .toList();
   }
 
+  /// Identifiant entier d'une séance désignée dans un lien du site par son
+  /// identifiant public (uuid) : la fiche pour une séance d'enseignement,
+  /// sinon la liste des cours de la personne. Null si elle n'y a pas accès.
+  Future<int?> resolveRef(VisioType type, String ref) async {
+    try {
+      if (type == VisioType.seance) {
+        final res = await _api.dio.get('/visio/seance/${Uri.encodeComponent(ref)}');
+        return (_data(res.data)['id'] as num?)?.toInt();
+      }
+      final res = await _api.dio.get('/visio/mes-cours');
+      final body = res.data;
+      final list = body is Map ? body['data'] : body;
+      if (list is! List) return null;
+      final cible = ref.toLowerCase();
+      for (final j in list.whereType<Map>()) {
+        if (j['type']?.toString() == type.name && j['publicId']?.toString().toLowerCase() == cible) {
+          return (j['id'] as num?)?.toInt();
+        }
+      }
+      return null;
+    } on DioException {
+      return null;
+    }
+  }
+
   /// Fiche d'une séance. [VisioException] notFound si elle n'existe pas.
   Future<ApiLiveSession> session(int id) async {
     try {
